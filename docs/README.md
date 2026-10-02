@@ -14,6 +14,8 @@ recuerdes por qué tomaste una decisión.
 | Archivo | Contenido |
 |---|---|
 | [`fase-0-entorno.md`](./fase-0-entorno.md) | Entorno de desarrollo y creación del proyecto |
+| [`infraestructura.md`](./infraestructura.md) | Dominio, cuentas y servicios contratados |
+| [`errores-comunes.md`](./errores-comunes.md) | Cómo leer errores + catálogo de los ya resueltos |
 | `_plantilla-apuntes.md` | Plantilla para tus apuntes diarios |
 | `apuntes/` | Tus apuntes, uno por sesión de trabajo |
 

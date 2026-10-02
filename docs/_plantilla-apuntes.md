@@ -1,3 +1,27 @@
+<!--
+CÓMO USAR ESTA PLANTILLA
+
+· Un archivo por SESIÓN de trabajo, no por ejercicio.
+  Una sesión es un bloque continuo de trabajo, típicamente de 1 a 3 horas.
+  Los ejercicios van dentro, como subsecciones de "Qué hice".
+
+· Nombre del archivo:  apuntes/AAAA-MM-DD-tema.md
+  Ejemplo: apuntes/2026-10-02-fase-0-entorno.md
+  La fecha delante los ordena solos.
+
+· Copia este archivo, no lo edites. Cada sesión parte de una copia limpia:
+  cp docs/_plantilla-apuntes.md docs/apuntes/2026-10-02-tema.md
+
+· Los apuntes NO se reescriben. Si más adelante entiendes mejor algo que hoy
+  anotaste a medias, escríbelo en el apunte NUEVO. El diario conserva la
+  trayectoria, y ver cómo evolucionó tu comprensión vale más que tener cada
+  archivo "correcto".
+
+· Escribe con tus palabras. Si tienes que mirar el informe para redactar la
+  sección 5, ese punto todavía no estaba entendido: vuelve, léelo, cierra el
+  informe y escríbelo de memoria.
+-->
+
 # [Tema de la sesión]
 
 **Fecha:** AAAA-MM-DD

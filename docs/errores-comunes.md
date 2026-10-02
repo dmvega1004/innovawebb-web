@@ -1,0 +1,171 @@
+# Errores comunes y cómo leerlos
+
+Registro de los errores que han aparecido en el proyecto, qué significaban y cómo
+se resolvieron. Crece con cada fase.
+
+Antes de buscar un error concreto, conviene tener claro el método de lectura.
+
+---
+
+## Cómo leer un error en la terminal
+
+### 1. Lee de arriba abajo, no solo la última línea
+
+La última línea suele ser el *efecto*; la causa está más arriba. El instinto de
+mirar solo el final es el error más común al empezar.
+
+### 2. Distingue los símbolos
+
+| Símbolo | Significa | ¿Rompe algo? |
+|---|---|---|
+| `✓` | Éxito | No |
+| `⚠` | Aviso | Normalmente no |
+| `⨯` | Error | Sí |
+| `ℹ` | Información | No |
+
+Muchos avisos son informativos. Si entras en pánico con el primer `⚠`, vas a
+perder tiempo persiguiendo algo que no estaba roto.
+
+### 3. Busca el bloque de datos concretos
+
+Los errores bien escritos incluyen el "dónde": PID, ruta de archivo, número de
+línea, puerto, nombre de la variable. Esa es la parte accionable.
+
+### 4. Mira si el error propone la solución
+
+Sorprende cuántas veces el propio mensaje trae el comando exacto. Léelo entero
+antes de buscar en internet.
+
+### 5. Lee el código de salida
+
+En la terminal, **0 significa éxito** y **cualquier otro número, fallo**. Una
+línea como `exit code 1` al final confirma que el comando terminó mal.
+
+### 6. Si te atascas más de 90 minutos
+
+Para y escribe en tu apunte: qué esperabas, qué pasó, qué probaste. La mitad de
+las veces la solución aparece mientras lo redactas.
+
+---
+
+## Catálogo de errores
+
+### `Another next dev server is already running`
+
+**Fase:** F0 · **Visto el:** 2 de octubre de 2026
+
+```
+⚠ Port 3000 is in use by process 4288, using available port 3001 instead.
+▲ Next.js 16.3.8 (Turbopack)
+✓ Ready in 275ms
+⨯ Another next dev server is already running.
+
+- Local:  http://localhost:3000
+- PID:    4288
+- Dir:    /Users/davidvega/Documents/INNOVAWEBB/innovawebb-web
+
+You can access the existing server at http://localhost:3000,
+or run kill 4288 to stop it and start a new one.
+
+[ELIFECYCLE] Command failed with exit code 1.
+```
+
+**Qué significa.** Había un servidor de desarrollo anterior todavía vivo sobre la
+misma carpeta. Next se negó a arrancar un segundo porque dos procesos escribiendo
+en `.next/` a la vez corromperían la compilación.
+
+Fíjate en que el aviso del puerto (`⚠`) **no** era el problema: Next ya se había
+movido solo al 3001 y hasta había arrancado (`✓ Ready`). El error real (`⨯`)
+vino después y era otro.
+
+**Solución.**
+
+```sh
+kill 4288        # el PID cambia cada vez; léelo del mensaje
+pnpm dev
+```
+
+**Si no sabes el PID:**
+
+```sh
+lsof -i :3000    # muestra qué proceso ocupa el puerto
+```
+
+#### Si `kill` no surte efecto
+
+Pasó en este proyecto: tras `kill 4288` el servidor seguía ahí. **No escales a
+`kill -9` sin verificar primero** — diagnosticar antes de actuar.
+
+```sh
+ps -p 4288        # ¿sigue vivo el proceso?
+lsof -i :3000     # ¿quién ocupa el puerto?
+```
+
+**Si `ps` muestra el proceso** → sigue vivo, el `kill` educado no bastó:
+
+```sh
+kill -9 4288
+ps -p 4288        # verificar que murió
+pnpm dev
+```
+
+**Si `ps` no muestra nada** → el proceso ya murió y lo que queda es un archivo de
+bloqueo obsoleto en `.next/dev/`:
+
+```sh
+rm -rf .next      # seguro: es contenido derivado, se regenera
+pnpm dev
+```
+
+**Si `lsof` muestra un PID distinto** → hay otro proceso en juego; mata ese.
+
+#### Cómo leer la salida de `lsof`
+
+```
+node  4288  davidvega  17u  IPv6  ...  TCP *:hbci (LISTEN)
+node  4288  davidvega  26u  IPv6  ...  TCP localhost:hbci->localhost:50131 (CLOSED)
+```
+
+- **`LISTEN`** es la línea que importa: ese proceso retiene el puerto
+- **`CLOSED`** son conexiones viejas del navegador, ya terminadas. Ruido
+- **`hbci`** es el nombre simbólico del puerto 3000. macOS guarda estos nombres
+  en `/etc/services` y `lsof` los traduce. Para ver números: `lsof -i :3000 -P`
+- **`ttys002`** (en la salida de `ps`) es la terminal desde la que se lanzó. Si
+  esa pestaña sigue abierta, `Ctrl+C` ahí es la salida más limpia
+
+#### Por qué a veces `kill` no basta
+
+`kill` envía **SIGTERM**: una petición educada de cierre que el proceso atiende
+cuando puede. Un servidor con varios hilos de trabajo —Turbopack los usa— puede
+quedarse colgado si alguno no responde.
+
+`kill -9` envía **SIGKILL**, que el proceso no puede ignorar ni atender: el
+sistema lo corta en seco. Funciona siempre, pero no da oportunidad de cerrar
+archivos ni liberar recursos. Por eso es el último recurso y no el primero.
+
+**Causa raíz.** El servidor anterior nunca se detuvo. Casi siempre es una de dos:
+
+- Se cerró la ventana de la terminal sin pulsar `Ctrl+C`
+- Se pulsó `Ctrl+Z` en lugar de `Ctrl+C`
+
+> **`Ctrl+C` vs `Ctrl+Z`**
+> `Ctrl+C` **termina** el proceso — es lo que quieres.
+> `Ctrl+Z` lo **suspende**: sigue vivo y ocupando el puerto, solo que congelado.
+> Para recuperar un proceso suspendido: `fg`. Para listarlos: `jobs`.
+
+**Prevención.** Detén siempre el servidor con `Ctrl+C` antes de cerrar la
+terminal. Si necesitas la terminal para otra cosa mientras el servidor corre,
+abre una pestaña nueva con `Cmd+T` en lugar de suspenderlo.
+
+---
+
+## Conceptos que aparecen aquí
+
+| Término | Definición |
+|---|---|
+| **Proceso** | Un programa en ejecución |
+| **PID** | Número único que el sistema asigna a cada proceso. Cambia en cada ejecución |
+| **Puerto** | Puerta numerada de la máquina. Solo un programa puede ocupar cada una |
+| **Código de salida** | Número que devuelve un comando al terminar. 0 = éxito |
+| **SIGTERM** | Señal que envía `kill`. Pide al proceso que cierre ordenadamente |
+| **SIGKILL** | Señal que envía `kill -9`. Corta el proceso sin avisarle. Último recurso |

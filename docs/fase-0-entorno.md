@@ -297,13 +297,13 @@ Lo que hay ahora en la carpeta, archivo por archivo:
 Respóndelas **por escrito y sin mirar arriba**. Si alguna se te atasca, esa parte
 no está consolidada.
 
-1. Tienes dos versiones de Node instaladas. ¿Cómo decide el sistema cuál usar?
+    1. Tienes dos versiones de Node instaladas. ¿Cómo decide el sistema cuál usar?
 2. ¿Por qué Node 25 era un problema si cumplía el mínimo que pide Next.js?
 3. Explica "paridad entre desarrollo y producción" con un ejemplo propio.
 4. Cambiaste una línea en `~/.zshrc` y no pasó nada. ¿Por qué?
 5. ¿Qué pasaría si subieras `id_ed25519` (sin `.pub`) a GitHub por error?
 6. ¿Por qué `node_modules/` no se sube a Git, si el proyecto lo necesita?
-7. ¿Para qué sirve `pnpm-lock.yaml` y por qué nunca se edita a mano?
+    7. ¿Para qué sirve `pnpm-lock.yaml` y por qué nunca se edita a mano?
 8. ¿Qué diferencia hay entre `pnpm dev` y `pnpm build`?
 9. ¿Por qué el archivo `.nvmrc` tiene que estar dentro del repositorio?
 10. ¿Qué harías si mañana un proyecto viejo tuyo falla por la versión de Node?
@@ -316,13 +316,43 @@ no está consolidada.
 Ejecuta `echo $PATH | tr ':' '\n'` y `which -a node`. Explica en tu apunte por
 qué gana el de fnm.
 
+¿Qué hace echo $PATH | tr ':' '\n'?
+echo $PATH: imprime el valor de la variable de entorno PATH, es una lista de las carpetas donde el sistema operativo de macOS busca los programas cuando ejecuto un comando en el terminal,esta linea por lo general es una linea larga donde cada ruta esta separada por dos puntos
+| (pipe): Toma el resultado del comando de la izquierda y se lo envia como entrada al comando de la deracha
+tr ':' '\n': Toma el texto y reemplaza ("traduce") todos los dos puntos (:) por saltos de línea (\n).
+El resutado me muestra el PATH como como una lista vertical y ordendada y en el orden exacto, en las que mi Mac busca comandos.
+
+¿Qué hace which -a node?
+which: Busca la ruta del archivo ejecutable que corre cuando escribo un comando en este caso node
+-a (All): Le indica a la terminal que no se detenga al encontrar el primer ejecutable, sino que busque en todo el PATH y te liste todas las instalaciones de node que encuentre.
+El resultado mi Mac me esta diciendo que tengo Node instalado en dos lugares diferentes
+
+¿Por qué gana el de fnm?
+Gana por una regla del terminal: La jerarquia del PATH funciona de arriba hacia abajo. Cuando escribo node en el terminal, el sistema no sabe donde esta. lo que hace es ir a la lista del PATH y buscar en la posicion del numero 1. Si no lo encuentra, pasa a la posición 2, luego a la 3, y así sucesivamente. En el momento exacto en que encuentra un archivo llamado node, lo ejecuta y deja de buscar.
+el resultado del primer comando, la carpeta de fnm (/Users/davidvega/.local/state/fnm_multishells/.../bin) está en la línea 1 de la lista. La carpeta de Homebrew (/opt/homebrew/bin) está en la línea 4.
+
+En conclusión: fnm "gana" porque, al configurarlo, modificó tu archivo ~/.zshrc para inyectar su propia carpeta al principio absoluto del PATH. Esto es un comportamiento intencional de los gestores de versiones: secuestran la prioridad para garantizar que cuando pidas usar node, se ejecute la versión dinámica que ellos controlan y se ignore cualquier versión global de tu sistema.
+
 **Ejercicio 2 — Comprobar el cambio automático de versión.**
 Ejecuta `node -v` dentro de `innovawebb-web` y luego en tu carpeta personal
 (`cd ~`). Anota qué cambia y por qué.
 
+comandos ejecutados:
+davidvega@MacBook-Air-de-David innovawebb-web % node -v
+v24.21.0
+davidvega@MacBook-Air-de-David innovawebb-web % cd ~
+davidvega@MacBook-Air-de-David ~ % node -v
+v24.21.0
+al ejecutar el comando el número de versión no cambió (ambas mostraron v24.21.0), pero sí cambió el motivo por el cual se usó esa versión.
+Dentro de la carpeta innovawebb-web, fnm usó la versión 24 estrictamente porque el archivo .nvmrc se lo ordenó al entrar.
+Al salir a la carpeta personal (~), como no hay un archivo .nvmrc, fnm simplemente mantuvo su propia versión global por defecto. No regresó automáticamente al Node viejo de Homebrew porque, para hacer eso, hay que pedírselo manualmente ejecutando fnm use system.   
+
 **Ejercicio 3 — Tocar la página de inicio.**
 Abre `src/app/page.tsx`, cambia cualquier texto visible y guarda sin recargar el
 navegador. Describe qué ocurrió y cómo crees que funciona.
+ejecute el comando para arrancar el servidor pnpm run dev abri el enlace localhost:3000 y me aparecio la pagina de defecto de Next.js, en la pagina src/app/page.tsx cambie el siguiente texto  <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50"> To get started, edit the(" ") por el siguiente:  <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
+            Prueba, ejercicio 3 {" "}
+al guardar la pagina del cambio que realice paso lo que esperaba y es que cambio el texto que mostraba en la pagina web de localhost:3000
 
 **Ejercicio 4 — Provocar un error a propósito.**
 En ese mismo archivo borra una llave `}` y guarda. Lee el error completo en el
@@ -331,10 +361,44 @@ Luego deshaz el cambio.
 *Este es el ejercicio más valioso de los cuatro: aprender a leer errores es la
 mitad del oficio.*
 
+ocurrio un error al arrancar el servidor ejecute pnpm run dev Arrancó en el 3001, avisó de que el 3000 estaba ocupado, y después falló con Another next dev server is already running. Había un servidor anterior que nunca se detuvo.
+el servidor en una sesion previa siempre estuvo corriendo y no se cerro correctamente
+lo que realice en orden:
+pnpm dev → falla
+Leer el error entero y localizar el PID (4288)
+kill 4288 → aparentemente nada, el error se repite
+Verificar en vez de escalar a ciegas: ps -p 4288 y lsof -i :3000
+Confirmado que seguía vivo y en LISTEN sobre el puerto
+kill -9 4288
+ps -p 4288 para comprobar que murió
+pnpm dev → funciona
+
+Lo que aprendí
+
+Tres cosas, y la segunda es la que más va a volver:
+
+El ⚠ del puerto no era el problema. Next ya se había movido solo al 3001 y hasta había arrancado (✓ Ready). El error real era el ⨯, que vino después y era otro asunto: dos servidores sobre la misma carpeta corromperían .next/.
+
+Verificar antes de escalar. Cuando kill no funcionó, el impulso era probar kill -9 de inmediato. Diagnosticar primero costó treinta segundos y habría evitado un camino equivocado si el proceso hubiera estado muerto — en ese caso el problema habría sido un archivo de bloqueo obsoleto y kill -9 no habría servido de nada.
+
+El error traía la solución escrita. Decía literalmente or run kill 4288 to stop it. Leer el mensaje entero antes de buscar en internet.
+
+Lo que todavía no entiendo
+1. porque ocurrio el error y el servidor quedo pegado si yo lo habia detenido con control c
+2. el comando kill que significa y que diferencia tiene con el comando kill-9
+
 **Ejercicio 5 — Inventario.**
 Abre `package.json` y escribe, sin buscar en internet, qué crees que hace cada
 dependencia. Después compáralo con la tabla de arriba.
 
+**Resolución del Ejercicio 5 (Inventario):**
+*   `next`: Esta dependencia es el farmwork. **Realidad:** Efectivamente, es el farmwork de este proyecto
+*   `react`: No recuerdo bien que es esta dpendencia, debe ser un tipo de listado o algo relacionado. **Realidad:** Es la libreria de la interfaz
+*   `react-dom`: Pensé que era lo mismo que React. **Realidad:** Es la librería específica para aplicar React dentro del navegador web.
+*   `eslint`: No recuerdo la funcion de esta dependencia **Realidad:** dependencia encargada en la calidad del codigo
+*   `eslint-config-next`: No tengo la informacion completa y detallada de esta dependencia pero puede estar relacionado a la calidad del codigo
+*   `tailwindcss`: esta dependencia esta dedicada al estilo del sitio **Realidad** Estilo
+*   `typescript`: es el tipado pero no se el dato exacto de lo que significa **Realidad** Tipado
 ---
 
 ## 6. Qué sigue
