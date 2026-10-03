@@ -53,8 +53,9 @@ paleta por defecto de Tailwind.
 
 | Token | HEX | Uso |
 |---|---|---|
-| Cian InnovaWebb | `#00B7D0` | Primario: isotipo, acentos, iconos, subrayados |
-| Cian Profundo | `#0091A6` | Cian sobre blanco cuando es texto de párrafo |
+| Cian InnovaWebb | `#00B7D0` | Marca: isotipo, fondos, iconos, gráficos, subrayados. **Nunca texto sobre blanco** |
+| Cian Interacción | `#0091A6` | Estados hover y pressed de elementos cian |
+| Cian Texto | `#007A8C` | Cian cuando es **texto** sobre fondo claro |
 | Azul Tinta | `#0B1F2E` | Titulares, texto, fondos oscuros. Sustituye al negro |
 | Magenta Acción | `#E8256B` | Acento único: botones principales y CTA. Uso escaso |
 | Gris Acero | `#5F7285` | Texto secundario, etiquetas |
@@ -66,10 +67,31 @@ El error típico es usar el color de marca en todo; el cian pierde fuerza si cub
 media pantalla, y si el magenta aparece dos veces en una pantalla ya no señala
 nada.
 
-**Contraste obligatorio:**
-- Cian `#00B7D0` sobre blanco: solo texto de 18 pt o mayor, iconos y gráficos.
-  Para texto de párrafo usar Cian Profundo `#0091A6`.
-- Nunca texto cian sobre tinta, ni magenta sobre cian: ambos fallan.
+### Contraste — reglas verificadas
+
+Medidas reales de contraste WCAG sobre blanco. El mínimo AA es **4,5:1** para
+texto normal y **3:1** para texto grande (24 px o 18,66 px en negrita).
+
+| Color | Contraste sobre blanco | Texto normal | Texto grande |
+|---|---|---|---|
+| Cian `#00B7D0` | 2,42:1 | ❌ | ❌ |
+| Cian Interacción `#0091A6` | 3,75:1 | ❌ | ✅ |
+| Cian Texto `#007A8C` | 5,05:1 | ✅ | ✅ |
+| Gris Acero `#5F7285` | 4,96:1 | ✅ | ✅ |
+| Azul Tinta `#0B1F2E` | 16,80:1 | ✅ | ✅ |
+
+**Reglas de obligado cumplimiento:**
+
+- **El cian de marca `#00B7D0` nunca se usa como color de texto sobre fondo
+  claro.** Es para rellenos, iconos, gráficos, subrayados y fondos.
+- Para texto en cian sobre blanco, usar siempre **`#007A8C`**.
+- **Sobre fondo cian `#00B7D0` se escribe en tinta `#0B1F2E` (6,95:1), nunca en
+  blanco (2,42:1).** Es la combinación más intuitiva y la que más falla.
+- Nunca magenta sobre cian ni cian sobre tinta.
+
+Si dudas del contraste de una combinación nueva, mídela antes de usarla. La
+percepción visual no sirve: el blanco sobre cian parece perfectamente legible y
+no lo es.
 
 ### Tipografía
 

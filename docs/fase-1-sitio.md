@@ -159,6 +159,107 @@ que decidir antes el sistema de diseño completo.
 
 ---
 
+## Sprint 1.2 · Sistema de diseño
+
+**Objetivo:** que los colores y las tipografías del proyecto sean los de
+InnovaWebb, declarados **una sola vez** y disponibles en todo el sitio.
+
+**Decisión tomada:** sin modo oscuro en F1. Se evalúa en F2, con el sitio ya
+publicado. Duplicar el diseño y las revisiones de contraste antes de haber
+lanzado es trabajo que no acerca la fecha de publicación.
+
+### Concepto 1 · Token de diseño
+
+Un **token** es un valor de diseño con nombre: `--color-brand-cyan` en lugar de
+`#00B7D0` suelto por todas partes.
+
+La diferencia no es cosmética. Si el cian aparece escrito a mano en cuarenta
+sitios y algún día cambia, hay que encontrar los cuarenta — y siempre se escapa
+uno. Con un token se cambia en un lugar.
+
+Y hay un efecto secundario más importante: los tokens **hacen explícito el
+sistema**. Si para poner un color hay que elegir entre siete tokens con nombre,
+es difícil inventarse un octavo color por accidente.
+
+### Concepto 2 · Tailwind v4 y `@theme`
+
+En Tailwind v3 la configuración vivía en `tailwind.config.js`. **En la v4 vive
+dentro del propio CSS**, en un bloque `@theme`:
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-brand-cyan: #00B7D0;
+  --font-display: var(--font-poppins), sans-serif;
+}
+```
+
+Y Tailwind **genera las clases automáticamente** a partir de esos nombres:
+
+| Token declarado | Clases que genera |
+|---|---|
+| `--color-brand-cyan` | `bg-brand-cyan`, `text-brand-cyan`, `border-brand-cyan`… |
+| `--font-display` | `font-display` |
+
+El prefijo del token (`--color-`, `--font-`, `--spacing-`) le dice a Tailwind qué
+familia de utilidades construir. Es un sistema de nombres, no magia.
+
+### Concepto 3 · Cómo carga las fuentes Next.js
+
+`next/font/google` **descarga la fuente durante la compilación** y la sirve desde
+tu propio dominio. El visitante nunca pide nada a los servidores de Google.
+
+Tres beneficios concretos:
+
+- **Velocidad.** Una conexión menos a otro dominio en cada visita
+- **Privacidad.** Los datos de tus visitantes no pasan por Google
+- **Estabilidad visual.** Next reserva el espacio de la fuente antes de que
+  cargue, lo que evita el salto de maquetación que penaliza Core Web Vitals
+
+Poppins y Lato no son fuentes variables, así que hay que declarar **exactamente
+los pesos que se usan**. Cada peso extra es un archivo más que descargar.
+
+```ts
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["500", "700"],   // solo los que usamos
+  display: "swap",
+});
+```
+
+`display: "swap"` significa: muestra el texto con una fuente de sistema mientras
+la real carga, y cámbiala al llegar. La alternativa sería texto invisible durante
+unos milisegundos, que es peor.
+
+### Concepto 4 · La cascada y el error de la plantilla
+
+En `globals.css` la plantilla trae esto:
+
+```css
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+```
+
+Mientras tanto, `layout.tsx` carga fuentes y crea variables CSS para usarlas.
+**Gana Arial**, porque esa regla es más específica y se aplica después.
+
+Es un error real que viene de fábrica, y es un buen ejemplo de cómo funciona la
+cascada en CSS: cuando dos reglas afectan al mismo elemento, no gana la primera
+que escribiste — gana la que el navegador considera más específica.
+
+### Verificación del sprint
+
+Una página temporal en `/estilos` que muestre todos los tokens: cada color con su
+nombre y su HEX, y cada estilo de texto con su tipografía y su tamaño.
+
+No es decoración. Es la forma de comprobar de un vistazo que el sistema está bien
+montado, y la referencia a la que volverás cada vez que dudes qué clase usar.
+
+---
+
 ## Lo que hace falta de tu parte
 
 El código va a estar listo mucho antes que el contenido. Esto es lo que bloquea
