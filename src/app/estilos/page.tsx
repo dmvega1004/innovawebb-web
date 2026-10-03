@@ -19,7 +19,7 @@ const colorTokens: ColorToken[] = [
   { name: "Cian Texto", className: "bg-brand-cyan-text", hex: "#007A8C" },
   { name: "Azul Tinta", className: "bg-brand-ink", hex: "#0B1F2E" },
   { name: "Tinta Suave", className: "bg-brand-ink-soft", hex: "#16354A" },
-  { name: "Magenta Acción", className: "bg-brand-magenta", hex: "#E8256B" },
+  { name: "Magenta Acción", className: "bg-brand-magenta", hex: "#D81B60" },
   { name: "Gris Acero", className: "bg-brand-steel", hex: "#5F7285" },
   { name: "Gris Bruma", className: "bg-brand-mist", hex: "#F4F8FA" },
 ];
@@ -78,11 +78,12 @@ const contrastRows: ContrastRow[] = [
   { hex: "#0091A6", swatchClassName: "bg-brand-cyan-hover", ratio: "3,75:1", normalText: false, largeText: true },
   { hex: "#007A8C", swatchClassName: "bg-brand-cyan-text", ratio: "5,05:1", normalText: true, largeText: true },
   { hex: "#5F7285", swatchClassName: "bg-brand-steel", ratio: "4,96:1", normalText: true, largeText: true },
+  { hex: "#D81B60", swatchClassName: "bg-brand-magenta", ratio: "4,95:1", normalText: true, largeText: true },
 ];
 
 export default function StylesPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-8">
+    <div className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-8">
       <h1 className="font-display text-3xl font-bold">Sistema de diseño</h1>
       <p className="mt-2 text-brand-steel">
         Página interna de verificación. No está enlazada desde el sitio.
@@ -179,6 +180,6 @@ export default function StylesPage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

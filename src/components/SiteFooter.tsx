@@ -1,0 +1,74 @@
+import Image from "next/image";
+import Link from "next/link";
+import { mainNavLinks } from "@/lib/navigation";
+
+// Sobre tinta, el foco usa el cian de marca (6,95:1) en vez del Cian Texto global.
+const footerLinkClass =
+  "text-brand-mist hover:text-white hover:underline focus-visible:outline-brand-cyan";
+
+export function SiteFooter() {
+  // Las páginas se generan al compilar, así que el año se fija en cada despliegue.
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-brand-ink text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-8 md:grid-cols-3">
+        <div>
+          <Image
+            src="/logo-horizontal-negativo.svg"
+            alt="InnovaWebb"
+            width={213}
+            height={28}
+          />
+          <p className="mt-4 text-brand-mist">Tecnología que se ve en tu web.</p>
+        </div>
+
+        <nav aria-labelledby="footer-nav-title">
+          <h2
+            id="footer-nav-title"
+            className="font-display text-sm font-medium uppercase tracking-widest"
+          >
+            Navegación
+          </h2>
+          <ul className="mt-4 space-y-2">
+            {mainNavLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={footerLinkClass}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="font-display text-sm font-medium uppercase tracking-widest">
+            Contacto
+          </h2>
+          <ul className="mt-4 space-y-2">
+            <li>
+              {/* Enlaces externos: <a>, porque next/link es solo para rutas internas. */}
+              <a href="https://wa.me/573007594787" className={footerLinkClass}>
+                WhatsApp: +57 300 759 4787
+              </a>
+            </li>
+            <li>
+              <a href="mailto:innovawebb.info@gmail.com" className={footerLinkClass}>
+                innovawebb.info@gmail.com
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-brand-mist sm:flex-row sm:justify-between sm:px-8">
+          <p>© {currentYear} InnovaWebb</p>
+          <Link href="/privacidad" className={footerLinkClass}>
+            Política de privacidad
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

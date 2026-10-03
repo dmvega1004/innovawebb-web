@@ -6,7 +6,7 @@
   --color-brand-cyan-text: #007A8C;
   --color-brand-ink: #0B1F2E;
   --color-brand-ink-soft: #16354A;
-  --color-brand-magenta: #E8256B;
+  --color-brand-magenta: #D81B60;
   --color-brand-steel: #5F7285;
   --color-brand-mist: #F4F8FA;
 
@@ -18,4 +18,15 @@ body {
   background: var(--color-white);
   color: var(--color-brand-ink);
   font-family: var(--font-sans);
+}
+
+/* Foco visible en todo el sitio sin repetir clases en cada enlace.
+   Se usa Cian Texto porque el cian de marca sobre blanco (2,42:1) no llega al
+   3:1 que WCAG exige a los indicadores de foco. Va en la capa base para que
+   una clase de Tailwind pueda cambiarlo, como hace el pie sobre fondo tinta. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand-cyan-text);
+    outline-offset: 2px;
+  }
 }

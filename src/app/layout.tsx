@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Lato, Poppins } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -23,11 +25,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // suppressHydrationWarning: algunas extensiones del navegador (traductores,
+    // gestores de contraseñas, modo oscuro) añaden atributos a <html> antes de
+    // que React hidrate, y eso dispara un aviso falso de diferencia con el
+    // servidor. Solo afecta a los atributos de esta etiqueta, no a sus hijos.
     <html
       lang="es"
+      suppressHydrationWarning
       className={`${poppins.variable} ${lato.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
