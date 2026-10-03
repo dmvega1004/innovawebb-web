@@ -159,6 +159,67 @@ abre una pestaña nueva con `Cmd+T` en lugar de suspenderlo.
 
 ---
 
+### `A tree hydrated but some attributes... didn't match`
+
+**Fase:** F1 · **Visto el:** 3 de octubre de 2026
+
+```
+A tree hydrated but some attributes of the server rendered HTML didn't
+match the client properties.
+...
+-   suppresshydrationwarning="true"
+-   data-lt-installed="true"
+src/app/layout.tsx (26:5) @ RootLayout
+```
+
+**Qué es la hidratación.** Ocurre en dos tiempos: el servidor envía el HTML ya
+construido y el navegador lo pinta (rápido, pero sin interactividad); después
+llega el JavaScript de React, mira ese HTML y se engancha a él para conectar
+clics, estado y menús. Ese enganche es la **hidratación**.
+
+Para que funcione, React tiene que encontrar exactamente el HTML que él generó
+en el servidor. Si lo que hay en el DOM no coincide, avisa — no puede saber cuál
+de las dos versiones es la buena.
+
+**Cómo se diagnostica.** El overlay muestra un diff con los atributos que
+sobran o faltan. Ahí está la pista:
+
+- `data-lt-installed` → extensión **LanguageTool**
+- `data-gr-*`, `data-new-gr-c-s-check-loaded` → **Grammarly**
+- `cz-shortcut-listen` → **ColorZilla**
+
+Si el atributo que sobra empieza por `data-` y no lo escribiste tú, casi siempre
+es una extensión del navegador.
+
+**Cómo confirmarlo.** Abrir la página en una ventana de incógnito
+(`Cmd+Shift+N`), donde las extensiones están desactivadas. Si el aviso
+desaparece, era la extensión.
+
+**Solución.** En `src/app/layout.tsx`, sobre la etiqueta `<html>`:
+
+```tsx
+<html lang="es" suppressHydrationWarning className={...}>
+```
+
+**Cuidado con el alcance:** `suppressHydrationWarning` silencia únicamente los
+atributos de **ese** elemento, no los de sus hijos. Por eso en `<html>` es
+seguro: tapa el ruido de las extensiones y deja intactos los avisos reales de
+dentro de la aplicación.
+
+Nunca la uses en un componente interno «para que deje de molestar». Ahí estarías
+tapando un problema de verdad.
+
+**Otras causas posibles** (si no es una extensión):
+
+- `Date.now()`, `Math.random()` o cualquier valor que cambia entre servidor y
+  cliente
+- Formateo de fechas según el idioma del visitante
+- `if (typeof window !== "undefined")` dentro del render
+- Anidamiento inválido de etiquetas HTML (`<p>` dentro de `<p>`, `<div>` dentro
+  de `<p>`)
+
+---
+
 ## Conceptos que aparecen aquí
 
 | Término | Definición |

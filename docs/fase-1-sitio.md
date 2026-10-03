@@ -260,6 +260,70 @@ montado, y la referencia a la que volverás cada vez que dudes qué clase usar.
 
 ---
 
+## Sprint 1.3 · Cabecera, pie y navegación
+
+**Objetivo:** el esqueleto que comparten todas las páginas, y el primer
+componente que se ejecuta en el navegador.
+
+### Concepto 1 · Dónde va realmente `"use client"`
+
+Hasta ahora todo tu código corría en el servidor. La cabecera rompe eso, porque
+dos cosas necesitan el navegador:
+
+- **El menú móvil**, que se abre y se cierra → necesita `useState`
+- **El enlace activo**, que resalta la página actual → necesita saber en qué URL
+  estás, con `usePathname`
+
+La tentación es marcar la cabecera entera con `"use client"`. **No lo hagas.**
+Esa directiva no marca un archivo: marca una **frontera**. Todo lo que cuelgue
+de un componente cliente se vuelve cliente también, y todo ese JavaScript acaba
+descargándose en cada visita.
+
+La regla es empujar la frontera lo más abajo posible:
+
+```
+SiteHeader          ← Server Component: logo, contenedor, botón de CTA
+  └── MainNav       ← "use client": solo los enlaces y el menú móvil
+```
+
+Así el visitante descarga el JavaScript de la navegación, no el de la cabecera
+entera.
+
+### Concepto 2 · `Link` en vez de `<a>`
+
+```tsx
+<a href="/servicios">Servicios</a>        // recarga la página entera
+<Link href="/servicios">Servicios</Link>  // cambia solo el contenido
+```
+
+Con `<a>`, el navegador tira a la basura la página actual y pide otra al
+servidor: pantalla en blanco, fuentes que se recargan, todo de cero.
+
+Con `Link`, Next.js reemplaza únicamente lo que cambia —el `{children}` del
+layout— y conserva lo demás. Además **precarga** la página destino cuando el
+enlace entra en pantalla, así que al hacer clic ya está descargada.
+
+Por eso la cabecera no parpadea al navegar: no se vuelve a construir.
+
+### Concepto 3 · Un menú accesible no es opcional
+
+Un menú que solo funciona con ratón deja fuera a quien navega con teclado y a
+quien usa lector de pantalla. Y es de las cosas que Lighthouse penaliza en la
+puntuación de accesibilidad, que es parte del criterio de cierre de la fase.
+
+Lo mínimo:
+
+| Requisito | Por qué |
+|---|---|
+| `aria-expanded` en el botón | Dice si el menú está abierto o cerrado |
+| `aria-controls` apuntando al menú | Conecta el botón con lo que controla |
+| `aria-label` descriptivo | El botón es un icono: sin texto no se entiende |
+| `Escape` cierra el menú | Es lo que cualquiera espera que ocurra |
+| Foco visible | Quien navega con teclado tiene que ver dónde está |
+| `aria-current="page"` | Marca el enlace de la página actual |
+
+---
+
 ## Lo que hace falta de tu parte
 
 El código va a estar listo mucho antes que el contenido. Esto es lo que bloquea
