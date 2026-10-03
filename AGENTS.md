@@ -7,3 +7,167 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+---
+
+# InnovaWebb · Convenciones del proyecto
+
+Sitio web corporativo de **InnovaWebb**, agencia colombiana de desarrollo de
+software, web y soluciones con IA. El sitio es a la vez la carta de presentación
+y la demostración técnica de lo que la agencia vende: si es lento o descuidado,
+el argumento comercial se cae.
+
+El autor está aprendiendo desarrollo. Prioriza código **claro y explicable** por
+encima de código ingenioso. Si hay dos formas de hacer algo y una es más legible,
+usa esa.
+
+## Stack
+
+| Capa | Tecnología |
+|---|---|
+| Framework | Next.js 16 · App Router |
+| UI | React 19 |
+| Lenguaje | TypeScript (modo estricto) |
+| Estilos | Tailwind CSS v4 (configuración en CSS con `@theme`) |
+| Paquetes | **pnpm** — nunca npm ni yarn en este repositorio |
+| Despliegue | Vercel |
+| Node | 24 LTS (fijado en `.nvmrc`) |
+
+## Idioma
+
+- **Textos visibles para el usuario: español de Colombia.** Sin anglicismos
+  innecesarios ni mayúsculas al estilo inglés (se escribe «Software a medida», no
+  «Software a Medida»).
+- **Identificadores de código en inglés**: nombres de variables, funciones,
+  componentes y archivos. Es la convención universal y evita mezclas feas con las
+  APIs de React.
+- **Comentarios en español**, y solo cuando expliquen el *porqué*. Si el código
+  necesita un comentario para explicar *qué* hace, reescríbelo.
+- **Mensajes de commit en español**, con prefijo convencional:
+  `feat:`, `fix:`, `style:`, `refactor:`, `docs:`, `chore:`
+
+## Identidad visual
+
+Estos son los únicos colores del proyecto. No inventes variantes ni uses la
+paleta por defecto de Tailwind.
+
+| Token | HEX | Uso |
+|---|---|---|
+| Cian InnovaWebb | `#00B7D0` | Primario: isotipo, acentos, iconos, subrayados |
+| Cian Profundo | `#0091A6` | Cian sobre blanco cuando es texto de párrafo |
+| Azul Tinta | `#0B1F2E` | Titulares, texto, fondos oscuros. Sustituye al negro |
+| Magenta Acción | `#E8256B` | Acento único: botones principales y CTA. Uso escaso |
+| Gris Acero | `#5F7285` | Texto secundario, etiquetas |
+| Gris Bruma | `#F4F8FA` | Fondos de sección y tarjetas |
+| Blanco | `#FFFFFF` | Fondo base |
+
+**Proporción:** 60% blanco y neutros · 25% tinta · 12% cian · 3% magenta.
+El error típico es usar el color de marca en todo; el cian pierde fuerza si cubre
+media pantalla, y si el magenta aparece dos veces en una pantalla ya no señala
+nada.
+
+**Contraste obligatorio:**
+- Cian `#00B7D0` sobre blanco: solo texto de 18 pt o mayor, iconos y gráficos.
+  Para texto de párrafo usar Cian Profundo `#0091A6`.
+- Nunca texto cian sobre tinta, ni magenta sobre cian: ambos fallan.
+
+### Tipografía
+
+- **Poppins** para titulares y etiquetas. Pesos 500 y 700 únicamente.
+- **Lato** para texto corrido. Pesos 400 y 700.
+- Se cargan con `next/font/google`, nunca con `<link>` a Google Fonts.
+- Máximo **tres tamaños de texto por pantalla**. La jerarquía se construye con
+  peso y espacio, no acumulando tamaños.
+
+### Marca
+
+- Nombre: **InnovaWebb** (dos bes). Nunca «Innova Webb» ni «InnovaWeb».
+- Descriptor del logo: `DESARROLLO WEB & IA`
+- Eslogan de campaña (fuera del logo): «Tecnología que se ve en tu web.»
+- Los archivos del logo viven en `public/`.
+
+## Arquitectura
+
+### Server y Client Components
+
+**Todo es Server Component por defecto.** Añade `"use client"` únicamente cuando
+el componente necesite estado, eventos del navegador, efectos o APIs del
+navegador — y pon la directiva en el componente **más pequeño posible**, nunca en
+una página entera.
+
+Si dudas, déjalo como Server Component: Next.js dará un error explícito si de
+verdad hace falta el cliente.
+
+### Estructura de carpetas
+
+```
+src/app/              rutas; cada carpeta es una URL
+src/components/ui/    piezas básicas reutilizables (botón, tarjeta, input)
+src/components/       bloques de sección (hero, lista de servicios, CTA)
+src/lib/              lógica, utilidades, validaciones
+public/               logos, favicons, imágenes estáticas
+content/              artículos del blog en MDX (fase 2)
+docs/                 documentación de estudio — no tocar sin pedirlo
+```
+
+### Convenciones de código
+
+- Archivos de componente en `PascalCase.tsx`; utilidades en `kebab-case.ts`.
+- Un componente por archivo. Export nombrado, salvo `page.tsx` y `layout.tsx`,
+  que exigen `export default`.
+- **Prohibido `any`.** Si el tipo no es obvio, decláralo explícitamente.
+- Importa siempre con el alias `@/`, nunca con rutas relativas largas (`../../`).
+- Imágenes con `next/image`, nunca `<img>`.
+- Enlaces internos con `next/link`, nunca `<a href>`.
+
+## Calidad obligatoria
+
+Todo lo que se genere debe cumplir esto antes de darse por hecho:
+
+- Funciona en móvil (360 px de ancho) y en escritorio.
+- Navegable con teclado; foco visible.
+- Imágenes con `alt` descriptivo, no genérico.
+- Un solo `<h1>` por página, y jerarquía de encabezados sin saltos.
+- Cero errores y cero avisos en la consola.
+- `pnpm build` pasa sin errores de TypeScript.
+
+## Qué NO hacer
+
+- **Nunca texto de relleno tipo *lorem ipsum*.** Si falta contenido real, escribe
+  un marcador evidente: `[PENDIENTE: resumen del caso TAELCO]`.
+- **No instalar dependencias sin preguntar.** Cada paquete es código ajeno que
+  habrá que mantener. Si crees que hace falta uno, propónlo y explica qué
+  problema resuelve y por qué no se puede resolver con poco código propio.
+- **Nunca claves ni tokens en el código.** Van en `.env.local`, que Git ignora.
+  Recuerda que las variables con prefijo `NEXT_PUBLIC_` acaban visibles para
+  cualquier visitante.
+- No añadir animaciones llamativas ni degradados que no estén en el sistema
+  visual.
+- No tocar `docs/` salvo petición explícita: es material de estudio del autor.
+- No reformatear archivos enteros al hacer un cambio pequeño; el diff debe
+  mostrar solo lo que cambió.
+
+## Tono de los textos
+
+Concreto, técnico sin ser opaco, y honesto sobre el tamaño de la agencia. La
+cercanía es una ventaja competitiva frente a agencias grandes: no hay que
+disimularla inflando el lenguaje.
+
+| Sí | No |
+|---|---|
+| «Tu web carga en 1.4 s. La de tu competencia, en 6.» | «Optimizamos la experiencia de usuario.» |
+| «Construido en Next.js con hosting en Vercel.» | «Usamos tecnología de última generación.» |
+| «Te escribo yo, no un bot.» | «Nuestro equipo de account management.» |
+| «Con este presupuesto llegamos hasta aquí.» | «Resultados garantizados.» |
+
+Evita: «soluciones digitales», «alto impacto», «aliado estratégico», «sinergia»,
+«llevamos tu negocio al siguiente nivel». Son frases que cualquier competidor
+podría firmar.
+
+## Cómo trabajar con el autor
+
+- Explica **por qué** haces algo, no solo qué haces. El proyecto es también
+  material de estudio.
+- Cambios pequeños y revisables antes que entregas grandes.
+- Si una decisión tiene alternativas razonables, nómbralas y recomienda una con
+  su motivo, en lugar de elegir en silencio.
