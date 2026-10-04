@@ -55,11 +55,34 @@ cumplr los objetivos y que la pagina en esta primera fase quede publicada y func
 para esta fase se esta generando sprints donde cada sprint termina con algo verificable el siguiente no se empiesa hasta que el anterior este bien hecho y commiteado,hasta e momento se ejecuto lo siguiente:
 sprint 1.1 Entender el código que ya existe y adaptarlo, lo primero fue leer, analizar e interpretar lo que el generador creo son dos archivos especificos 
 `src/app/layout.tsx`
+layout.tsx define la estructura base y global de la aplicación. Aquí se configuran los metadatos, las fuentes, los estilos globales y los elementos que deben aparecer en todas las páginas, como el Header y el Footer. El contenido específico de cada página se inserta mediante {children}.
 para entender este archivo layout.tsx basicamente este archivo es la estructura general y sirve para definir contenido una sola vez y evitar repetirlo. Al estar en la carpeta raíz, Next.js toma cualquier página nueva (page.tsx) que este creado y la envuelve por defecto dentro de este layout. Es como una plantilla permanente que abraza automáticamente todo lo que construyas por debajo de ella.
 y globals.css Contiene las reglas visuales que afectan a toda la aplicación. Cuando hablamos de "estilos" en el desarrollo web, nos referimos exactamente al maquillaje y la decoración: colores de fondo, tipografías (tipos de letra), tamaños de texto, márgenes, bordes de los botones y sombras.
 
 sprint 1.2 sistema de diseño aqui se definio que los colores y las tipografías del proyecto sean los de InnovaWebb, declarados **una sola vez** y disponibles en todo el sitio. se tomo la desicion de sin modo oscuro en esta fase 1 con el sitio ya publicado en la fase 2 se define si se mantiene asi o se pone en modo oscuro. para este sprint se definieron los siguientes conceptos: Token de diseño, Tailwind v4 y `@theme`, Cómo carga las fuentes Next.js, La cascada y el error de la plantilla
+se contruyo una pagina temporal en /estilos que muestra los tokens cada color con su nombre y su HEX
 
+Sprint 1.3 · Cabecera, pie y navegación
+aqui diseñamos la cabecera y el pie de pagina del sitio web 
+La cabecera, el pie y las seis páginas marcador funcionan, y las cinco comprobaciones pasan
+Servidor o cliente, y por qué ahí
+
+┌───────────────────────────┬──────────┬─────────────────────────────────────────────────────────────────────────────┐
+│        Componente         │   Tipo   │                                   Motivo                                    │
+├───────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────────────────┤
+│ SiteHeader                │ Servidor │ El logo, el CTA y el contenedor no cambian nunca: no necesitan JavaScript   │
+│                           │          │ en el navegador.                                                            │
+├───────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────────────────┤
+│ MainNav                   │ Cliente  │ Necesita estado (menú abierto o cerrado), eventos (clic, Escape) y          │
+│                           │          │ usePathname(), que solo existe en el cliente.                               │
+├───────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────────────────┤
+│ SiteFooter                │ Servidor │ Es contenido fijo.                                                          │
+├───────────────────────────┼──────────┼─────────────────────────────────────────────────────────────────────────────┤
+│ PlaceholderPage y las 6   │ Servidor │ Son texto estático.                                                         │
+│ páginas                   │          │                                                                             │
+└───────────────────────────┴──────────┴─────────────────────────────────────────────────────────────────────────────┘
+
+La frontera va en MainNav porque es la pieza más pequeña que de verdad necesita el navegador. El JavaScript que se envía al visitante es solo el del menú. Si la directiva estuviera en SiteHeader, se enviaría también el logo y el CTA, sin ganar nada. Un Server Component sí puede renderizar dentro a un Client Component (SiteHeader contiene a MainNav); lo que no se puede es lo contrario: importar un componente de servidor desde uno de cliente.
 
 ---
 
@@ -127,6 +150,52 @@ tailwind reconoce que color - --color-brand-cyan
 apartir de ese nombre genera la utilidad correspondiente:
 <div className="bg-brand-cyan">
 para ese ejemplo significa Usa --color-brand-cyan como color de fondo. mientras <p className="text-brand-cyan"> significa Usa --color-brand-cyan como color del texto. y <div className="border-brand-cyan"> Usa --color-brand-cyan para el borde.
+
+navigation.ts: este archivo define  la lista de enlaces principales del menu como lo es servicios, casos, procesos, nosotros, contacto, donde export type NavLink = {... define que es lo que debe tener un enlace una ruta href y un texto label
+export const mainNavLinks: NavLink[] = [... define cuales deben ser esos enlaces
+layout.tsx aqui es basicamente la estructura que envuelve todas las paginas donde se realizan las importaciones de tipo metadata, importa las fuentes popins y lato
+despues se configuran const poppins = Poppins({
+se realiza las importacion de Header, Footer y CSS global que se van a utilizar en toda la pagina
+
+export const metadata: Metadata = {
+aqui se crea una constante llamada metada, aqui tenemos el titulo de la pagina y la describcion en el navegador 
+
+export default function RootLayout({ children }: LayoutProps<"/">) { se exporta y se crea el componente llamado RootLayout
+despues encontramos La etiqueta <html>  Aquí se configura el elemento HTML, lang="es", className
+
+despues tenemos el <body>Aquí empieza el contenido visible de la aplicación.
+<SiteHeader /> el header se utiliza el componente que importamos 
+lo mismo con el Footeres el componente del pie de página.
+Al igual que el Header, se coloca aquí para no tener que escribirlo manualmente en cada página.
+layout.tsx define la estructura base y global de la aplicación. Aquí se configuran los metadatos, las fuentes, los estilos globales y los elementos que deben aparecer en todas las páginas, como el Header y el Footer. El contenido específico de cada página se inserta mediante {children}.
+
+1. ¿Por qué "use client" va en MainNav y no en SiteHeader?
+
+Porque MainNav es el componente que necesita interactividad del navegador.
+¿Qué pasaría si pusieras "use client" en SiteHeader?
+El SiteHeader completo se convertiría en un Client Component.
+Eso significa que estarías haciendo cliente un componente más grande de lo necesario.
+
+2. ¿Cuál es la línea que demuestra físicamente que MainNav.tsx necesita ejecutarse en el cliente?
+const [isOpen, setIsOpen] = useState(false);
+
+3. ¿Qué diferencia hay entre <Link> y <a>?
+<a>
+Es el enlace HTML tradicional
+<Link>Link está diseñado para la navegación interna de una aplicación Next.js
+
+¿Y por qué la cabecera no parpadea?
+
+Porque el cambio de una ruta interna mediante Link no implica necesariamente volver a cargar todo el documento desde cero.
+
+4. Los cinco casos del patrón «el nombre es la configuración» que ya has visto en Next.js
+1. layout.tsx: app/layout.tsx nombre layout Este archivo define un layout para esta parte de la aplicación.
+2. page.tsx: app/page.tsx nombre page.tsx Este archivo representa una página/ruta.
+3. globals.css: app/globals.css se utiliza como hoja de estilos global.
+En layout.tsx tenemos
+import "./globals.css";
+y esos estilos quedan disponibles globalmente.
+4. loading.tsx: app/loading.tsx Next.js interpreta ese archivo como la interfaz de carga para una ruta mientras se está cargando su contenido.
 
 ## 6. Lo que todavía no entiendo
 
