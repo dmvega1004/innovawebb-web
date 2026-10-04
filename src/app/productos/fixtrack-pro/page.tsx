@@ -21,7 +21,7 @@ function screenshotLayout(image: ProductImage) {
 }
 
 export default function FixtrackProPage() {
-  const { hero, problem, stats, steps, features, ai, testimonial, technology, cta } =
+  const { hero, overview, problem, stats, steps, features, ai, testimonial, technology, cta } =
     fixtrackPro;
 
   return (
@@ -29,6 +29,16 @@ export default function FixtrackProPage() {
       {/* 1. Encabezado */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-8 md:grid-cols-2 md:py-20">
         <div>
+          {/* 800 × 184 a 200 px de ancho dan 46 de alto. Está arriba del todo, así
+              que se carga de inmediato en vez de esperar a la carga diferida. */}
+          <Image
+            src={hero.logo.src}
+            width={200}
+            height={46}
+            alt={hero.logo.alt}
+            loading="eager"
+            className="mb-6"
+          />
           <p className="font-display text-sm font-medium text-brand-steel">{hero.tag}</p>
           <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">
             {hero.title}
@@ -48,6 +58,40 @@ export default function FixtrackProPage() {
         />
       </section>
 
+      {/* Alcance: toda la operación en un solo sistema */}
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
+        <section
+          aria-labelledby="alcance"
+          className="grid items-center gap-10 rounded-2xl bg-brand-mist p-6 md:grid-cols-2 md:p-10"
+        >
+          <div>
+            <h2 id="alcance" className="font-display text-3xl font-bold">
+              {overview.title}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed">{overview.description}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {overview.modules.map((module) => (
+                <li
+                  key={module}
+                  className="rounded-full border border-brand-ink/10 bg-white px-4 py-1 font-display text-sm font-medium"
+                >
+                  {module}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* Borde y sombra para que se lea como una ventana de aplicación. */}
+          <Image
+            src={overview.image.src}
+            width={overview.image.width}
+            height={overview.image.height}
+            alt={overview.image.alt}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="h-auto w-full rounded-xl border border-brand-ink/10 shadow-lg shadow-brand-ink/10"
+          />
+        </section>
+      </div>
+
       {/* 2. El problema */}
       <section aria-labelledby="problema" className="bg-brand-mist">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
@@ -58,7 +102,12 @@ export default function FixtrackProPage() {
             <blockquote className="font-display text-2xl font-medium leading-snug">
               <p>«{problem.quote}»</p>
             </blockquote>
-            <figcaption className="mt-4 text-brand-steel">{problem.quoteAuthor}</figcaption>
+            {/* El contexto va en tinta y no en gris: es la prueba de que el
+                producto lo construyó quien sufría el problema, y tiene que leerse. */}
+            <figcaption className="mt-4">
+              <p className="font-bold">{problem.quoteAuthor}</p>
+              <p className="mt-1">{problem.quoteAuthorContext}</p>
+            </figcaption>
           </figure>
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {problem.costs.map((cost) => (
@@ -192,19 +241,19 @@ export default function FixtrackProPage() {
       </section>
 
       {/* 7. Testimonio */}
-      {/* ⚠️ PENDIENTE DE APROBACIÓN ESCRITA de Jhon Rangel (TAELCO SYSTEMS).
-          No publicar el texto del testimonio ni su nombre hasta tenerla. */}
       <section aria-labelledby="testimonio" className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
         <h2 id="testimonio" className="font-display text-3xl font-bold">
           {testimonial.title}
         </h2>
         <figure className="mt-8 border-l-4 border-brand-cyan pl-6">
           <blockquote className="text-lg leading-relaxed">
-            <p>{testimonial.quote}</p>
+            <p>«{testimonial.quote}»</p>
           </blockquote>
           <figcaption className="mt-4">
-            <span className="font-bold">{testimonial.author}</span>
-            <span className="text-brand-steel"> · {testimonial.company}</span>
+            <p className="font-bold">{testimonial.author}</p>
+            <p className="text-brand-steel">
+              {testimonial.role}, {testimonial.company}
+            </p>
           </figcaption>
         </figure>
       </section>

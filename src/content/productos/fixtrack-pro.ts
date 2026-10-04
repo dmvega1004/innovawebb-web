@@ -30,15 +30,23 @@ export type ProductStat = {
 export type ProductPage = {
   metadata: { title: string; description: string };
   hero: {
+    logo: ProductImage;
     tag: string;
     title: string;
     subtitle: string;
+    image: ProductImage;
+  };
+  overview: {
+    title: string;
+    description: string;
+    modules: string[];
     image: ProductImage;
   };
   problem: {
     title: string;
     quote: string;
     quoteAuthor: string;
+    quoteAuthorContext: string;
     costs: string[];
   };
   stats: { title: string; items: ProductStat[] };
@@ -54,6 +62,7 @@ export type ProductPage = {
     title: string;
     quote: string;
     author: string;
+    role: string;
     company: string;
   };
   technology: { title: string; items: string[] };
@@ -70,6 +79,12 @@ export const fixtrackPro: ProductPage = {
   },
 
   hero: {
+    logo: {
+      src: `${imageBase}/logo-fixtrack-pro.png`,
+      width: 800,
+      height: 184,
+      alt: "FixTrack Pro",
+    },
     tag: "Producto propio de InnovaWebb · En producción desde julio de 2026",
     title: "El historial de cada equipo, pegado al equipo.",
     subtitle:
@@ -82,10 +97,24 @@ export const fixtrackPro: ProductPage = {
     },
   },
 
+  overview: {
+    title: "Toda la operación en un solo sistema",
+    description:
+      "FixTrack Pro es una plataforma SaaS de gestión de mantenimiento y servicio técnico. Reúne en un solo sistema los clientes, sus equipos, las órdenes de trabajo, las cotizaciones, el inventario y la cartera. Y funciona sin señal, porque los cuartos de máquinas no tienen cobertura.",
+    modules: ["Clientes", "Equipos", "Órdenes", "Cotizaciones", "Inventario", "Cartera"],
+    image: {
+      src: `${imageBase}/dashboard.png`,
+      width: 1920,
+      height: 1205,
+      alt: "Panel principal de FixTrack Pro con órdenes activas, cartera por cobrar y actividad reciente",
+    },
+  },
+
   problem: {
     title: "El problema",
     quote: "Me pasaba los domingos, o incluso mi tiempo libre, armando informes.",
-    quoteAuthor: "[PENDIENTE: nombre y cargo de quien lo dijo]",
+    quoteAuthor: "David Vega — fundador de InnovaWebb.",
+    quoteAuthorContext: "Antes de construir FixTrack Pro, armaba esos informes él mismo.",
     costs: [
       "El informe se escribía de memoria, horas después de la visita. Lo que no se anotó en el momento se perdía.",
       "Ningún equipo tenía historial. Cada visita empezaba de cero, sin saber qué se le hizo la vez anterior.",
@@ -170,13 +199,13 @@ export const fixtrackPro: ProductPage = {
       {
         title: "Una etiqueta QR por equipo",
         description:
-          "La etiqueta se imprime desde el sistema y se pega en el equipo. Escanearla lleva directo a su ficha y a todo lo que se le ha hecho.",
+          "La etiqueta se imprime desde el sistema y se pega en el equipo. Nadie tiene que recordar su serial ni dónde está instalado.",
         images: [],
       },
       {
         title: "Funciona sin señal",
         description:
-          "En sótanos y cuartos de bombas no hay cobertura. La app sigue funcionando con los últimos datos y guarda las operaciones en cola hasta que vuelve la conexión.",
+          "La app sigue funcionando con los últimos datos descargados y guarda cada operación en cola hasta que vuelve la conexión. El técnico no tiene que salir a buscar señal para cerrar la orden.",
         images: [
           {
             src: `${imageBase}/sin-conexion.png`,
@@ -189,7 +218,7 @@ export const fixtrackPro: ProductPage = {
       {
         title: "Firma en el sitio",
         description:
-          "El cliente firma en el celular del técnico al terminar. No hay papel que escanear ni firma que perseguir después.",
+          "No hay papel que escanear ni firma que perseguir días después. Si el cliente discute un trabajo, su firma está en la orden.",
         images: [],
       },
       {
@@ -230,8 +259,10 @@ export const fixtrackPro: ProductPage = {
 
   testimonial: {
     title: "Lo que dice el primer cliente",
-    quote: "[PENDIENTE: texto del testimonio de Jhon Rangel]",
+    quote:
+      "Llevamos meses usando la plataforma para el control de clientes y la parte contable, para saber cuánto queda en cada trabajo. El técnico de campo levanta las órdenes y yo las veo en tiempo real desde la administración. Ahora sé qué se le hizo a cada equipo en la última visita sin preguntarle a nadie. Me ha ahorrado tiempo y me dio control sobre mis clientes y mis trabajos.",
     author: "Jhon Rangel",
+    role: "Representante legal y administrador",
     company: "TAELCO SYSTEMS",
   },
 
