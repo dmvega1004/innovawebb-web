@@ -1,0 +1,296 @@
+// Contenido de la página /servicios, separado de la presentación.
+// Fuente: content/borradores/servicios.md. Para cambiar un precio o un texto
+// se edita este archivo; el JSX no se toca.
+
+import type { RichText } from "@/content/rich-text";
+
+export type ServiceTier = {
+  name: string;
+  description?: string;
+  // Precios como texto ya formateado: se muestran tal cual, no se calculan.
+  // Sin priceFrom, el nivel no tiene precio de referencia y se cotiza aparte.
+  priceFrom?: string;
+  timeline: string;
+};
+
+export type Service = {
+  // Sirve de ancla en la URL (/servicios#desarrollo-web) y de id del título.
+  id: string;
+  title: string;
+  forWhom: string;
+  whatWeBuild: RichText;
+  tiers: ServiceTier[];
+  tiersNote?: string;
+  includedTitle: string;
+  included: RichText[];
+  excluded: string[];
+  // Bloque extra que solo tiene IA y automatización; va antes de la prueba.
+  approach?: { title: string; text: RichText };
+  proof: RichText;
+};
+
+export type ServicesPage = {
+  metadata: { title: string; description: string };
+  hero: { title: string; intro: string };
+  pricingNote: RichText;
+  labels: {
+    forWhom: string;
+    whatWeBuild: string;
+    tiers: string;
+    excluded: string;
+    proof: string;
+    priceFrom: string;
+    price: string;
+    quote: string;
+    timeline: string;
+  };
+  services: Service[];
+  support: {
+    title: string;
+    scope: string;
+    description: string;
+    priceFrom: string;
+    period: string;
+    includedTitle: string;
+    included: string[];
+    guarantee: string;
+    noLockIn: { title: string; text: string };
+  };
+  cta: { title: string; text: string; label: string; href: string };
+};
+
+export const servicesPage: ServicesPage = {
+  metadata: {
+    title: "Servicios y precios: web, software a medida, apps e IA | InnovaWebb",
+    description:
+      "Desarrollo web desde $1.800.000, software a medida desde $12.000.000, apps móviles desde $9.000.000 e IA y automatización desde $3.500.000. Qué incluye cada nivel, qué no y en cuánto tiempo.",
+  },
+
+  hero: {
+    title: "Cuatro servicios. Uno solo si es lo que necesitas.",
+    intro:
+      "No vendemos paquetes cerrados. La mayoría de proyectos empieza por uno de estos cuatro y crece desde ahí, cuando hay una razón para crecer. Los precios son de referencia: el valor exacto sale del diagnóstico, que no cuesta nada.",
+  },
+
+  pricingNote: [
+    { strong: "Todas las cifras son valores «desde», sin IVA." },
+    " El valor exacto sale del diagnóstico y queda cerrado por escrito antes de empezar a construir. Nada de facturas que crecen mientras avanza el proyecto.",
+  ],
+
+  // Los seis apartados se titulan igual en los cuatro servicios: la repetición
+  // es deliberada, para poder compararlos de un vistazo.
+  labels: {
+    forWhom: "Para quién es",
+    whatWeBuild: "Qué construimos",
+    tiers: "Niveles y precio",
+    excluded: "Qué no incluye",
+    proof: "Cómo lo comprobamos",
+    priceFrom: "Desde",
+    price: "Precio",
+    quote: "Cotización",
+    timeline: "Plazo",
+  },
+
+  services: [
+    {
+      id: "desarrollo-web",
+      title: "Desarrollo web",
+      forWhom:
+        "Empresas cuyo sitio actual es lento, no aparece en Google o no representa lo que son. También para quien no tiene sitio y necesita el primero.",
+      whatWeBuild:
+        "Sitios con Next.js y React. No con plantillas ni constructores visuales: eso es lo que hace que un sitio cargue en seis segundos.",
+      tiers: [
+        {
+          name: "Landing de conversión",
+          description: "Una página, para campañas y lanzamientos.",
+          priceFrom: "$1.800.000",
+          timeline: "10–15 días",
+        },
+        {
+          name: "Sitio corporativo",
+          description: "Hasta 8 secciones, con blog y panel de edición.",
+          priceFrom: "$4.500.000",
+          timeline: "3–5 semanas",
+        },
+        {
+          name: "Tienda en línea",
+          description: "Catálogo, carrito y pasarelas colombianas.",
+          priceFrom: "$7.000.000",
+          timeline: "5–8 semanas",
+        },
+      ],
+      includedTitle: "Qué incluye en todos los niveles",
+      included: [
+        "Diseño y desarrollo a medida, adaptado a móvil desde el primer boceto",
+        "SEO técnico: estructura, metadatos, sitemap, datos estructurados y velocidad",
+        "Formularios conectados a WhatsApp y correo",
+        "Analítica configurada para saber de dónde viene cada contacto",
+        "Dominio, despliegue y certificado de seguridad",
+        "Capacitación para que edites contenido sin depender de nosotros",
+      ],
+      excluded: [
+        "La redacción de todos los textos. Te acompañamos y proponemos, pero el conocimiento del negocio es tuyo",
+        "Fotografía y vídeo profesional",
+        "Gestión de campañas de pauta",
+        "Dominio y alojamiento anuales, que van a tu nombre y se pagan aparte (entre $60.000 y $130.000 el dominio; el alojamiento de un sitio como estos suele quedar en el plan gratuito)",
+      ],
+      proof: [
+        "Este mismo sitio puntúa ",
+        { strong: "por encima de 90 en rendimiento y 100 en accesibilidad" },
+        " en Lighthouse de Google. Puedes verificarlo tú mismo ahora mismo.",
+      ],
+    },
+    {
+      id: "software-a-medida",
+      title: "Software a medida",
+      forWhom:
+        "Empresas con un proceso propio que ya no cabe en hojas de cálculo, grupos de WhatsApp y la memoria de alguien. Cuando el sistema que necesitas no existe, o existe y cuesta más adaptarte a él que construir el tuyo.",
+      whatWeBuild:
+        "Plataformas de gestión completas: la información, quién puede verla, qué se hace con ella y qué documentos salen al final.",
+      tiers: [
+        {
+          name: "Sistema interno",
+          description: "Un proceso, un equipo, una empresa.",
+          priceFrom: "$12.000.000",
+          timeline: "6–12 semanas",
+        },
+        {
+          name: "Plataforma multiempresa",
+          description: "Varias empresas usando el mismo sistema, tipo SaaS.",
+          timeline: "desde 12 semanas",
+        },
+      ],
+      tiersNote: "Por sprints, con entregas parciales que puedes revisar mientras se construye.",
+      includedTitle: "Qué incluye",
+      included: [
+        "Análisis del proceso real, no del que está escrito en un manual",
+        "Diseño del modelo de datos y arquitectura",
+        "Desarrollo con roles y permisos",
+        "Integraciones con las herramientas que ya usas",
+        "Infraestructura, respaldos y despliegue",
+        "Capacitación al equipo",
+      ],
+      excluded: [
+        "Módulos no contemplados en la fase de descubrimiento",
+        "Licencias de software de terceros",
+        "Equipos ni hardware",
+        "La infraestructura mensual, que va a tu nombre y se paga al proveedor",
+      ],
+      proof: [
+        "FixTrack Pro: plataforma multiempresa en producción desde julio de 2026, con ",
+        { strong: "84 órdenes de trabajo reales emitidas" },
+        " y 41 cambios de base de datos aplicados sin pérdida de datos.",
+      ],
+    },
+    {
+      id: "apps-moviles",
+      title: "Apps móviles",
+      forWhom:
+        "Negocios donde el trabajo ocurre lejos de un escritorio: en campo, en bodega, en ruta, en casa del cliente. Si tu gente necesita registrar algo en el momento en que pasa, necesita el celular.",
+      whatWeBuild:
+        "Aplicaciones Android que usan de verdad lo que el teléfono tiene: cámara, ubicación, firma en pantalla, lector de QR y funcionamiento sin cobertura.",
+      tiers: [
+        {
+          name: "Frontend sobre tu backend existente",
+          description: "Si ya tienes el sistema y le falta la app.",
+          priceFrom: "$9.000.000",
+          timeline: "4–8 semanas",
+        },
+        {
+          name: "App completa con backend propio",
+          priceFrom: "$20.000.000",
+          timeline: "8–12 semanas",
+        },
+      ],
+      includedTitle: "Qué incluye",
+      included: [
+        "App Android instalable, firmada y distribuida",
+        "Funcionamiento sin conexión, con sincronización automática al recuperar señal",
+        "Uso de cámara, GPS, lector de códigos y captura de firma",
+        "Panel web para administrar desde la oficina",
+        "Actualizaciones sin que el usuario haga nada",
+      ],
+      excluded: [
+        "Las cuentas de desarrollador de Google Play o App Store, que van a nombre del cliente",
+        "Versión iOS, salvo que se acuerde aparte",
+      ],
+      proof:
+        "La app de FixTrack Pro se usa a diario en cuartos de máquinas y sótanos sin cobertura, y nada se pierde ni se duplica al volver la señal.",
+    },
+    {
+      id: "ia-y-automatizacion",
+      title: "IA y automatización",
+      forWhom:
+        "Equipos que repiten todos los días una tarea que consume horas: redactar informes, clasificar solicitudes, responder las mismas preguntas, pasar datos de un sistema a otro.",
+      whatWeBuild: [
+        "Asistentes que trabajan sobre ",
+        { strong: "tu" },
+        " información, no sobre internet. Y automatizaciones que eliminan el paso manual, no que lo disimulan.",
+      ],
+      tiers: [
+        {
+          name: "Automatización puntual",
+          description: "Un flujo, un asistente, una integración.",
+          priceFrom: "$3.500.000",
+          timeline: "2–3 semanas",
+        },
+        {
+          name: "Agente integrado en tu sistema",
+          description: "Con acceso a tus datos y reglas propias.",
+          priceFrom: "$9.000.000",
+          timeline: "4–6 semanas",
+        },
+      ],
+      includedTitle: "Qué incluye",
+      included: [
+        "Asistentes que responden sobre tu propia documentación",
+        "Redacción asistida con el estilo y el formato de tu empresa",
+        "Automatización de procesos entre sistemas",
+        ["Reglas y límites definidos contigo ", { strong: "antes" }, " de construir nada"],
+      ],
+      excluded: [
+        "El consumo del modelo, que se paga por uso y se factura aparte. Suele quedar entre unos pocos dólares y decenas al mes, según el volumen",
+        "Decisiones automáticas sin revisión humana, cuando hay dinero o responsabilidad legal de por medio",
+      ],
+      approach: {
+        title: "La diferencia está en cómo se hace",
+        text: [
+          "Una herramienta que completa un informe con un dato plausible que nadie verificó no es un atajo: es un riesgo con apariencia de productividad. En nuestros sistemas el modelo ",
+          { strong: "no puede escribir ningún dato que no esté en la información de origen" },
+          ". Si falta algo, lo pide; no lo inventa.",
+        ],
+      },
+      proof:
+        "El asistente de redacción de FixTrack Pro: el técnico dicta sus apuntes y recibe un borrador con el diagnóstico, las observaciones y las recomendaciones redactadas con el estilo de la empresa. Nada se guarda sin que una persona lo revise.",
+    },
+  ],
+
+  support: {
+    title: "Soporte y evolución",
+    scope: "Aplica a cualquiera de los cuatro servicios",
+    description:
+      "Lo que construimos no se entrega y se abandona. La primera versión nunca es la definitiva, y el valor de estos sistemas aparece en el segundo y el tercer mes de uso real.",
+    priceFrom: "$600.000",
+    period: "al mes",
+    includedTitle: "Qué incluye",
+    included: [
+      "Correcciones y ajustes sobre lo entregado",
+      "Actualizaciones de seguridad y de dependencias",
+      "Respaldos verificados",
+      "Un informe periódico con los números acordados",
+      "Una bolsa de horas mensual para mejoras pequeñas",
+    ],
+    guarantee: "Los primeros 30 días tras la entrega van sin costo, en garantía.",
+    noLockIn: {
+      title: "Sin permanencia.",
+      text: "Se renueva mes a mes. Si dejamos de aportar valor, lo lógico es que puedas irte — y llevarte todos tus accesos.",
+    },
+  },
+
+  cta: {
+    title: "¿No sabes cuál necesitas?",
+    text: "El diagnóstico inicial es gratuito. Revisamos tu operación y te decimos qué conviene atacar primero — aunque la respuesta sea que todavía no necesitas contratarnos.",
+    label: "Pide un diagnóstico",
+    href: "/contacto",
+  },
+};

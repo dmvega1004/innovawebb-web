@@ -57,7 +57,7 @@ paleta por defecto de Tailwind.
 | Cian Interacción | `#0091A6` | Estados hover y pressed de elementos cian |
 | Cian Texto | `#007A8C` | Cian cuando es **texto** sobre fondo claro |
 | Azul Tinta | `#0B1F2E` | Titulares, texto, fondos oscuros. Sustituye al negro |
-| Magenta Acción | `#E8256B` | Acento único: botones principales y CTA. Uso escaso |
+| Magenta Acción | `#D81B60` | Acento único: botones principales y CTA. Uso escaso |
 | Gris Acero | `#5F7285` | Texto secundario, etiquetas |
 | Gris Bruma | `#F4F8FA` | Fondos de sección y tarjetas |
 | Blanco | `#FFFFFF` | Fondo base |
@@ -79,6 +79,13 @@ texto normal y **3:1** para texto grande (24 px o 18,66 px en negrita).
 | Cian Texto `#007A8C` | 5,05:1 | ✅ | ✅ |
 | Gris Acero `#5F7285` | 4,96:1 | ✅ | ✅ |
 | Azul Tinta `#0B1F2E` | 16,80:1 | ✅ | ✅ |
+
+Y para el magenta, que se usa como **fondo** de botón con texto blanco encima:
+
+| Fondo | Texto blanco encima | AA |
+|---|---|---|
+| Magenta `#D81B60` | 4,95:1 | ✅ |
+| ~~`#E8256B`~~ (valor anterior, retirado) | 4,28:1 | ❌ |
 
 **Reglas de obligado cumplimiento:**
 
