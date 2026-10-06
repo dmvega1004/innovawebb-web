@@ -61,6 +61,15 @@ paleta por defecto de Tailwind.
 | Gris Acero | `#5F7285` | Texto secundario, etiquetas |
 | Gris Bruma | `#F4F8FA` | Fondos de sección y tarjetas |
 | Blanco | `#FFFFFF` | Fondo base |
+| Rojo Error | `#B91C1C` | **Solo** mensajes de error de formulario (6,47:1) |
+
+**El magenta nunca se usa para errores.** Es el color de la acción: si el botón
+de enviar y el mensaje de error comparten color, el usuario no distingue qué es
+qué. Por eso existe un token aparte.
+
+**Y el color nunca es la única señal de un error.** Todo error lleva además
+icono y texto, porque hay gente que no distingue el rojo del gris. Es un
+requisito de accesibilidad (WCAG 1.4.1), no una preferencia.
 
 **Proporción:** 60% blanco y neutros · 25% tinta · 12% cian · 3% magenta.
 El error típico es usar el color de marca en todo; el cian pierde fuerza si cubre

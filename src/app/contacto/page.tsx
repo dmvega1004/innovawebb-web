@@ -1,20 +1,78 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/PlaceholderPage";
+import { ContactForm } from "@/components/ContactForm";
+import { contactPage } from "@/content/contacto";
 
-export const metadata: Metadata = {
-  title: "Contacto | InnovaWebb",
-  description: "[PENDIENTE: descripción de la página de contacto]",
-};
+export const metadata: Metadata = contactPage.metadata;
 
 export default function ContactPage() {
+  const { hero, channels, nextSteps } = contactPage;
+
+  // Tres tamaños: text-5xl en el h1, text-3xl en los h2 y text-lg en el resto.
+  // La página no tiene que convencer: quien llega ya decidió escribir. Por eso
+  // el formulario va primero y los demás canales, al lado.
   return (
-    <PlaceholderPage
-      title="Contacto"
-      pendingItems={[
-        "formulario de contacto",
-        "tiempo de respuesta habitual",
-        "horario de atención",
-      ]}
-    />
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 md:py-20">
+      <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
+        {hero.title}
+      </h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed">{hero.intro}</p>
+
+      <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
+        <ContactForm />
+
+        <aside aria-labelledby="otros-canales" className="space-y-10">
+          <section>
+            <h2 id="otros-canales" className="font-display text-3xl font-bold">
+              {channels.title}
+            </h2>
+            <dl className="mt-6 space-y-4 text-lg">
+              {channels.items.map((channel) => (
+                <div key={channel.label}>
+                  <dt className="text-brand-steel">{channel.label}</dt>
+                  <dd className="font-bold">
+                    {/* Enlaces externos (wa.me, mailto): <a>, no next/link. */}
+                    {channel.href ? (
+                      <a
+                        href={channel.href}
+                        className="break-words text-brand-cyan-text underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-brand-ink"
+                      >
+                        {channel.value}
+                      </a>
+                    ) : (
+                      channel.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section aria-labelledby="despues" className="rounded-lg bg-brand-mist p-6">
+            <h2 id="despues" className="font-display text-3xl font-bold">
+              {nextSteps.title}
+            </h2>
+            <ol className="mt-6 space-y-4 text-lg leading-relaxed">
+              {nextSteps.steps.map((step, index) => (
+                <li key={step.title} className="flex gap-4">
+                  {/* Tinta sobre cian (6,95:1), nunca blanco sobre cian. */}
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-cyan font-display text-lg font-bold text-brand-ink"
+                  >
+                    {index + 1}
+                  </span>
+                  <p>
+                    <strong>{step.title}</strong> {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 border-t border-brand-ink/10 pt-6 text-lg leading-relaxed">
+              {nextSteps.closing}
+            </p>
+          </section>
+        </aside>
+      </div>
+    </div>
   );
 }

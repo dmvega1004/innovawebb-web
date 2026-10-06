@@ -5,12 +5,16 @@ import { usePathname } from "next/navigation";
 
 // Componente de cliente solo porque necesita saber en qué página está: la
 // cabecera es compartida y, como Server Component, no conoce la ruta actual.
+
+// Rutas donde el botón sobra: en la portada, el del encabezado ya es la acción
+// principal y este duplicaría el magenta en la misma pantalla; en /contacto,
+// enlazaría a la página en la que ya está el visitante.
+const hiddenOnPaths = ["/", "/contacto"];
+
 export function HeaderCta() {
   const pathname = usePathname();
 
-  // En la portada, el botón del encabezado ya es la acción principal: este
-  // duplicaría el magenta en la misma pantalla.
-  if (pathname === "/") {
+  if (hiddenOnPaths.includes(pathname)) {
     return null;
   }
 

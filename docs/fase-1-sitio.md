@@ -324,6 +324,100 @@ Lo mínimo:
 
 ---
 
+## Sprint 1.5 · Formulario de contacto
+
+**Objetivo:** que alguien escriba desde el sitio y el mensaje te llegue al
+correo. Suena simple y es el sprint con más conceptos nuevos de la fase.
+
+Hasta ahora el sitio solo **mostraba** información. A partir de aquí **recibe**
+datos de desconocidos, y eso cambia las reglas: aparecen la validación, el
+spam, los secretos y la ley.
+
+### Concepto 1 · Server Actions
+
+Antes, enviar un formulario exigía crear una API aparte, escribir código en el
+navegador que la llamara con `fetch`, y manejar la respuesta a mano. Tres
+piezas que mantener sincronizadas.
+
+Una **Server Action** es una función que escribes en tu proyecto, marcada con
+`"use server"`, que **se ejecuta en el servidor pero se llama desde el
+formulario como si fuera local**:
+
+```tsx
+// Esto corre en el servidor. El navegador nunca ve este código.
+"use server";
+
+export async function enviarContacto(formData: FormData) {
+  // validar, guardar, enviar correo…
+}
+```
+
+Next.js se encarga de todo lo que hay en medio. Y lo importante: **las claves
+que uses aquí nunca llegan al navegador**, porque este archivo no se descarga.
+
+> Es el espejo de `"use client"`. Una directiva marca lo que va al navegador;
+> la otra, lo que se queda en el servidor.
+
+### Concepto 2 · Validar dos veces, con un solo esquema
+
+El navegador valida para **ayudar al usuario**: avisa de que falta el correo
+antes de enviar. El servidor valida para **protegerse**: cualquiera puede saltar
+tu formulario y mandar datos directamente con una herramienta.
+
+Nunca confíes en la validación del navegador. Pero tampoco escribas las reglas
+dos veces, porque se desincronizan.
+
+La solución es **Zod**: defines el esquema una vez y lo usan los dos lados.
+
+```ts
+export const contactoSchema = z.object({
+  nombre: z.string().min(2, "Dinos cómo te llamas"),
+  email: z.string().email("Ese correo no parece válido"),
+  mensaje: z.string().min(20, "Cuéntanos un poco más"),
+});
+```
+
+### Concepto 3 · Los secretos
+
+La clave de Resend va en `.env.local`, que Git ignora. **Nunca en el código.**
+
+Y recuerda la regla que ya viste en el documento de metodología: si una variable
+empieza por `NEXT_PUBLIC_`, acaba dentro del JavaScript que descarga el
+visitante y cualquiera puede leerla. Una clave de API con ese prefijo es una
+clave publicada.
+
+En producción, las variables van en el panel de Vercel, no en un archivo.
+
+### Concepto 4 · El spam llega siempre
+
+Un formulario público recibe spam automatizado a los pocos días de publicarse.
+Dos defensas baratas:
+
+**Campo trampa.** Un campo oculto que una persona nunca ve ni llena, pero que
+los robots completan automáticamente. Si viene lleno, se descarta en silencio —
+sin avisar, para que el robot no aprenda.
+
+**Límite por tiempo.** Si la misma dirección IP envía cinco mensajes en un
+minuto, no es una persona interesada.
+
+### Concepto 5 · La Ley 1581 no es opcional
+
+En el momento en que guardas un correo de alguien, en Colombia pasas a ser
+**responsable del tratamiento de sus datos personales**. Eso te obliga a:
+
+- Pedir consentimiento **explícito** — una casilla que el usuario marca, nunca
+  marcada por defecto
+- Publicar una política de tratamiento de datos accesible desde el formulario
+- Decir para qué usarás los datos y cuánto tiempo los conservarás
+- Dar un canal para que pidan conocerlos, corregirlos o borrarlos
+- **Declarar las transferencias internacionales.** Resend opera en Estados
+  Unidos: sus datos salen del país y hay que decirlo
+
+No es burocracia: es lo que distingue a una empresa de software seria de una
+que improvisa.
+
+---
+
 ## Lo que hace falta de tu parte
 
 El código va a estar listo mucho antes que el contenido. Esto es lo que bloquea

@@ -10,6 +10,11 @@
   --color-brand-steel: #5F7285;
   --color-brand-mist: #F4F8FA;
 
+  /* Solo para errores de formulario (6,47:1 sobre blanco). No lleva el
+     prefijo brand porque no es un color de marca: el magenta es la acción,
+     y si el error compartiera color con el botón de enviar se confundirían. */
+  --color-error: #B91C1C;
+
   --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
