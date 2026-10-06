@@ -4,10 +4,10 @@ export type NavLink = {
 };
 
 // Una sola lista para la cabecera y el pie: si se añade una página, se añade aquí.
+// /casos y /nosotros existen pero no están aquí hasta que tengan contenido
+// real; mientras tanto también llevan robots: { index: false }.
 export const mainNavLinks: NavLink[] = [
   { href: "/servicios", label: "Servicios" },
-  { href: "/casos", label: "Casos" },
   { href: "/proceso", label: "Proceso" },
-  { href: "/nosotros", label: "Nosotros" },
   { href: "/contacto", label: "Contacto" },
 ];
