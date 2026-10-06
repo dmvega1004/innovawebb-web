@@ -59,6 +59,12 @@ export type ServicesPage = {
   cta: { title: string; text: string; label: string; href: string };
 };
 
+// El precio de entrada de un servicio es el del primer nivel que tiene uno;
+// los niveles que se cotizan aparte no cuentan. Lo usan /servicios y la portada.
+export function getStartingPrice(service: Service): string | undefined {
+  return service.tiers.find((tier) => tier.priceFrom)?.priceFrom;
+}
+
 export const servicesPage: ServicesPage = {
   metadata: {
     title: "Servicios y precios: web, software a medida, apps e IA | InnovaWebb",
@@ -73,8 +79,9 @@ export const servicesPage: ServicesPage = {
   },
 
   pricingNote: [
-    { strong: "Todas las cifras son valores «desde», sin IVA." },
-    " El valor exacto sale del diagnóstico y queda cerrado por escrito antes de empezar a construir. Nada de facturas que crecen mientras avanza el proyecto.",
+    "Todas las cifras son valores «desde», en pesos colombianos. InnovaWebb opera como persona natural ",
+    { strong: "no responsable de IVA" },
+    ": el valor que ves es el valor final, sin impuestos adicionales. El valor exacto sale del diagnóstico y queda cerrado por escrito antes de empezar a construir. Nada de facturas que crecen mientras avanza el proyecto.",
   ],
 
   // Los seis apartados se titulan igual en los cuatro servicios: la repetición

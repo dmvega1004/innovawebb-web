@@ -263,7 +263,7 @@ export const fixtrackPro: ProductPage = {
       "Llevamos meses usando la plataforma para el control de clientes y la parte contable, para saber cuánto queda en cada trabajo. El técnico de campo levanta las órdenes y yo las veo en tiempo real desde la administración. Ahora sé qué se le hizo a cada equipo en la última visita sin preguntarle a nadie. Me ha ahorrado tiempo y me dio control sobre mis clientes y mis trabajos.",
     author: "Jhon Rangel",
     role: "Representante legal y administrador",
-    company: "TAELCO SYSTEMS",
+    company: "TAELCO SYSTEMS S.A.S.",
   },
 
   technology: {

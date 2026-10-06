@@ -229,9 +229,11 @@ lógico es que puedas irte — y llevarte todos tus accesos.
 decimos qué conviene atacar primero — aunque la respuesta sea que todavía no
 necesitas contratarnos.
 
-**Nota sobre los precios:** Todas las cifras son valores «desde», sin IVA. El
-valor exacto sale del diagnóstico y queda cerrado por escrito antes de empezar
-a construir. Nada de facturas que crecen mientras avanza el proyecto.
+**Nota sobre los precios:** Todas las cifras son valores «desde», en pesos
+colombianos. InnovaWebb opera como persona natural **no responsable de IVA**:
+el valor que ves es el valor final, sin impuestos adicionales. El valor exacto
+sale del diagnóstico y queda cerrado por escrito antes de empezar a construir.
+Nada de facturas que crecen mientras avanza el proyecto.
 
 **Botón:** Pide un diagnóstico → `/contacto`
 

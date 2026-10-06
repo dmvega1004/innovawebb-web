@@ -37,6 +37,40 @@ tenerlos localizados): `fixtrackpro.com` (vence 2027-08-23) y `taelcosystems.com
 
 ---
 
+## Datos legales
+
+Para el pie del sitio, la política de tratamiento de datos y las cuentas de
+cobro.
+
+| Dato | Valor | ¿Público? |
+|---|---|---|
+| Razón social | David Mateo Vega Cortés | Sí |
+| NIT | 1098800301-2 | Sí |
+| Nombre comercial | InnovaWebb (registrado en el RUT) | Sí |
+| Ciudad | Bucaramanga, Santander, Colombia | Sí |
+| Tipo de contribuyente | Persona natural | Sí |
+| Responsabilidad tributaria | **49 — No responsable de IVA** | Sí |
+| Actividad económica principal | 6201 — Desarrollo de sistemas informáticos | — |
+| Dirección | Residencial | **No publicar** |
+
+**Por qué la dirección no se publica:** es un domicilio particular. Un cliente
+corporativo necesita el NIT para crearte como proveedor, no la calle. La
+dirección completa va en la cuenta de cobro, que es donde corresponde.
+
+**Consecuencia en los precios:** al no ser responsable de IVA, no se cobra. La
+nota de precios no debe decir «sin IVA» —que se lee como «le sumarán 19%»—
+sino que el valor mostrado es el final.
+
+### Pendiente de consultar con un contador
+
+- Porcentaje de **retención en la fuente** que aplicarán los clientes empresa, y
+  si los precios publicados se entienden antes o después de retenciones
+- **Topes anuales** para mantener la condición de no responsable de IVA
+- Cuándo conviene constituirse como S.A.S. en vez de seguir como persona
+  natural
+
+---
+
 ## Repositorio
 
 | Dato | Valor |

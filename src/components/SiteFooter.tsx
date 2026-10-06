@@ -63,7 +63,13 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-brand-mist sm:flex-row sm:justify-between sm:px-8">
-          <p>© {currentYear} InnovaWebb</p>
+          {/* Datos legales sin dirección: el domicilio es particular. */}
+          <div>
+            <p>© {currentYear} InnovaWebb</p>
+            <p className="mt-1">
+              David Mateo Vega Cortés · NIT 1098800301-2 · Bucaramanga, Santander, Colombia
+            </p>
+          </div>
           <Link href="/privacidad" className={footerLinkClass}>
             Política de privacidad
           </Link>

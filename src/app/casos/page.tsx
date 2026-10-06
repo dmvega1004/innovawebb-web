@@ -11,7 +11,7 @@ export default function CasesPage() {
     <PlaceholderPage
       title="Casos"
       pendingItems={[
-        "resumen del caso TAELCO",
+        "resumen del caso TAELCO SYSTEMS",
         "otros casos con permiso del cliente",
         "métricas medidas antes y después",
       ]}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RichTextContent } from "@/components/ui/RichTextContent";
-import { servicesPage } from "@/content/servicios";
+import { getStartingPrice, servicesPage } from "@/content/servicios";
 
 export const metadata: Metadata = servicesPage.metadata;
 
@@ -39,10 +39,8 @@ export default function ServicesPage() {
               >
                 <span className="font-display text-lg font-bold">{service.title}</span>
                 <span className="mt-2 text-lg text-brand-steel">{labels.priceFrom}</span>
-                {/* El precio de entrada es el del primer nivel que tiene uno;
-                    los que se cotizan aparte no cuentan. */}
                 <span className="font-display text-3xl font-bold">
-                  {service.tiers.find((tier) => tier.priceFrom)?.priceFrom}
+                  {getStartingPrice(service)}
                 </span>
               </Link>
             </li>

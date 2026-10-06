@@ -108,9 +108,20 @@ no lo es.
 - Máximo **tres tamaños de texto por pantalla**. La jerarquía se construye con
   peso y espacio, no acumulando tamaños.
 
-### Marca
+### Marca y nombres propios
 
 - Nombre: **InnovaWebb** (dos bes). Nunca «Innova Webb» ni «InnovaWeb».
+- **TAELCO SYSTEMS** en texto corrido; **TAELCO SYSTEMS S.A.S.** solo en la
+  atribución del testimonio, donde se nombra a la entidad legal.
+- **FixTrack Pro** — dos palabras, con la T mayúscula. Nunca «Fixtrack».
+- Razón social de InnovaWebb: **David Mateo Vega Cortés** · NIT 1098800301-2 ·
+  Bucaramanga, Santander. **Nunca publicar la dirección**: es un domicilio
+  particular.
+
+### Trato al lector
+
+**Todo el sitio tutea.** Sin excepciones y sin mezclar: «el valor que ves», no
+«el valor que ve». Si un texto de origen viene en usted, se convierte.
 - Descriptor del logo: `DESARROLLO WEB & IA`
 - Eslogan de campaña (fuera del logo): «Tecnología que se ve en tu web.»
 - Los archivos del logo viven en `public/`.

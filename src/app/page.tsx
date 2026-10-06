@@ -1,69 +1,229 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { RichTextContent } from "@/components/ui/RichTextContent";
+import { homePage } from "@/content/portada";
 
-export default function Home() {
+export const metadata: Metadata = homePage.metadata;
+
+// Cada sección de la portada termina llevando a otra página con este enlace.
+// Cian Texto (5,05:1) para el texto; el cian de marca solo en el subrayado.
+const sectionLinkClass =
+  "inline-flex font-display text-lg font-medium text-brand-cyan-text underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-brand-ink";
+
+// Botón secundario: mismo tamaño que el principal, pero sin relleno, para que
+// el magenta siga siendo lo único que destaca.
+const secondaryButtonClass =
+  "inline-flex rounded-full border-2 border-brand-ink px-6 py-3 font-display text-lg font-medium hover:bg-brand-mist";
+
+const primaryButtonClass =
+  "inline-flex rounded-full bg-brand-magenta px-6 py-3 font-display text-lg font-medium text-white hover:brightness-90";
+
+export default function HomePage() {
+  const { hero, proof, difference, services, product, testimonial, process, cta } = homePage;
+
+  // Escala de texto: text-5xl en el h1 y las cifras, text-3xl en títulos de
+  // sección y precios, text-lg en todo lo demás.
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Prueba, ejercicio 3{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      {/* 1. Encabezado. Sin imagen a propósito: el titular es lo primero que se
+          pinta y no espera a que baje ningún archivo pesado. */}
+      <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-8 md:pt-20">
+        <p className="font-display text-lg font-medium text-brand-steel">{hero.tag}</p>
+        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
+          {hero.title}
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed">{hero.subtitle}</p>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <Link href={hero.primaryCta.href} className={primaryButtonClass}>
+            {hero.primaryCta.label}
+          </Link>
+          <Link href={hero.secondaryCta.href} className={secondaryButtonClass}>
+            {hero.secondaryCta.label}
+          </Link>
+        </div>
+      </section>
+
+      {/* 2. La prueba, antes del discurso */}
+      <section aria-labelledby="prueba" className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
+        <h2 id="prueba" className="sr-only">
+          {proof.title}
+        </h2>
+        {/* <dl>: cada cifra (dd) con lo que mide (dt), leídas en pareja. */}
+        <dl className="grid gap-8 md:grid-cols-3">
+          {proof.stats.map((stat) => (
+            <div
+              key={stat.value}
+              className="flex flex-col-reverse border-t-4 border-brand-cyan pt-4"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <dt className="mt-2 text-lg leading-relaxed text-brand-steel">{stat.label}</dt>
+              <dd className="font-display text-4xl font-bold md:text-5xl">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-10 max-w-3xl text-lg font-bold leading-relaxed">{proof.closing}</p>
+      </section>
+
+      {/* 3. La diferencia */}
+      <section aria-labelledby="diferencia" className="bg-brand-mist">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
+          <h2 id="diferencia" className="font-display text-3xl font-bold">
+            {difference.title}
+          </h2>
+          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed">
+            {difference.paragraphs.map((paragraph, index) => (
+              <p key={index}>
+                <RichTextContent text={paragraph} />
+              </p>
+            ))}
+          </div>
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {difference.pillars.map((pillar) => (
+              <li key={pillar.title} className="rounded-lg bg-white p-6">
+                <h3 className="font-display text-lg font-bold">{pillar.title}</h3>
+                <p className="mt-2 text-lg leading-relaxed">{pillar.text}</p>
+              </li>
+            ))}
+          </ul>
+          {/* El cuarto bloque va aparte y sin tarjeta: es una voz más personal,
+              no un argumento más de la lista. */}
+          <p className="mt-10 max-w-3xl border-l-4 border-brand-cyan pl-6 font-display text-lg font-medium leading-relaxed">
+            {difference.personalNote}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 4. Servicios */}
+      <section aria-labelledby="servicios" className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
+        <h2 id="servicios" className="font-display text-3xl font-bold">
+          {services.title}
+        </h2>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {services.items.map((service) => (
+            <li key={service.href}>
+              {/* Toda la tarjeta es el enlace: es un objetivo táctil grande y
+                  lleva directo a la sección del servicio en /servicios. */}
+              <Link
+                href={service.href}
+                className="flex h-full flex-col rounded-lg border border-brand-ink/10 border-t-4 border-t-brand-cyan p-6 hover:border-brand-ink/30 hover:border-t-brand-cyan-hover"
+              >
+                <h3 className="font-display text-lg font-bold">{service.title}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-brand-steel">
+                  {service.forWhom}
+                </p>
+                <p className="mt-auto pt-6 text-lg text-brand-steel">
+                  {services.priceFromLabel}
+                  <span className="block font-display text-3xl font-bold text-brand-ink">
+                    {service.priceFrom}
+                  </span>
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href={services.link.href} className={`mt-8 ${sectionLinkClass}`}>
+          {services.link.label}
+          <span aria-hidden="true">&nbsp;→</span>
+        </Link>
+      </section>
+
+      {/* 5. Producto propio */}
+      <section aria-labelledby="producto" className="bg-brand-mist">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-8 md:grid-cols-2">
+          <div>
+            <p className="font-display text-lg font-medium text-brand-steel">{product.tag}</p>
+            <h2 id="producto" className="mt-2 font-display text-3xl font-bold">
+              {product.title}
+            </h2>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed">
+              {product.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p>
+                <strong>{product.whyItMatters.lead}</strong> {product.whyItMatters.text}
+              </p>
+            </div>
+            <Link href={product.link.href} className={`mt-8 ${sectionLinkClass}`}>
+              {product.link.label}
+              <span aria-hidden="true">&nbsp;→</span>
+            </Link>
+          </div>
+          {/* Está bajo el pliegue: se deja la carga diferida por defecto para
+              que no compita con el titular. sizes le dice al navegador que
+              nunca se muestra a más de 560 px (la mitad del contenedor), así
+              no descarga la versión de 1920 en escritorio. */}
+          <Image
+            src={product.image.src}
+            width={product.image.width}
+            height={product.image.height}
+            alt={product.image.alt}
+            sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
+            className="h-auto w-full rounded-xl border border-brand-ink/10 shadow-lg shadow-brand-ink/10"
+          />
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 6. Testimonio */}
+      <section aria-labelledby="testimonio" className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
+        <h2 id="testimonio" className="font-display text-3xl font-bold">
+          {testimonial.title}
+        </h2>
+        <figure className="mt-8 max-w-4xl border-l-4 border-brand-cyan pl-6">
+          <blockquote className="text-lg leading-relaxed">
+            <p>«{testimonial.quote}»</p>
+          </blockquote>
+          <figcaption className="mt-4 text-lg">
+            <p className="font-bold">{testimonial.author}</p>
+            <p className="text-brand-steel">
+              {testimonial.role}, {testimonial.company}
+            </p>
+          </figcaption>
+        </figure>
+        <p className="mt-8 text-lg font-bold">{testimonial.followUp}</p>
+      </section>
+
+      {/* 7. Proceso */}
+      <section aria-labelledby="proceso" className="border-t border-brand-ink/10">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
+          <h2 id="proceso" className="font-display text-3xl font-bold">
+            {process.title}
+          </h2>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {process.steps.map((step, index) => (
+              <li key={step.title} className="border-t-4 border-brand-cyan pt-4">
+                <p className="font-display text-lg font-medium text-brand-steel">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="font-display text-lg font-bold">{step.title}</h3>
+                <p className="mt-2 text-lg leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href={process.link.href} className={`mt-10 ${sectionLinkClass}`}>
+            {process.link.label}
+            <span aria-hidden="true">&nbsp;→</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 8. Cierre */}
+      <section aria-labelledby="cta" className="bg-brand-mist">
+        <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-8">
+          <h2 id="cta" className="font-display text-3xl font-bold">
+            {cta.title}
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed">{cta.text}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link href={cta.primary.href} className={primaryButtonClass}>
+              {cta.primary.label}
+            </Link>
+            {/* Enlace externo: <a>, porque next/link es solo para rutas internas. */}
+            <a href={cta.whatsapp.href} className={secondaryButtonClass}>
+              {cta.whatsapp.label}
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
