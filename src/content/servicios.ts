@@ -142,8 +142,8 @@ export const servicesPage: ServicesPage = {
         "Dominio y alojamiento anuales, que van a tu nombre y se pagan aparte (entre $60.000 y $130.000 el dominio; el alojamiento de un sitio como estos suele quedar en el plan gratuito)",
       ],
       proof: [
-        "Este mismo sitio puntúa ",
-        { strong: "por encima de 90 en rendimiento y 100 en accesibilidad" },
+        "Cada página de este sitio puntúa ",
+        { strong: "como mínimo 97 en rendimiento y 100 en accesibilidad" },
         " en Lighthouse de Google. Puedes verificarlo tú mismo ahora mismo.",
       ],
     },
