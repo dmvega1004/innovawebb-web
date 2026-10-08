@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +6,7 @@ import { CaseBlockContent } from "@/components/CaseBlockContent";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { caseStudies, getCaseStudy } from "@/content/casos";
 import { isPortrait } from "@/lib/image-orientation";
+import { pageMetadata } from "@/lib/metadata";
 
 // Al compilar, Next.js llama a esta función y genera un HTML por cada slug.
 export function generateStaticParams() {
@@ -16,9 +17,10 @@ export function generateStaticParams() {
 // intentar renderizar la página en el servidor en el momento de la visita.
 export const dynamicParams = false;
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/casos/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/casos/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const caseStudy = getCaseStudy(slug);
   if (!caseStudy) {
@@ -28,10 +30,14 @@ export async function generateMetadata({
   // Google muestra de una descripción sin cortarla.
   // El titular termina en punto, que en un <title> sobra.
   const headline = caseStudy.hero.title.replace(/\.$/, "");
-  return {
-    title: `${headline} | ${caseStudy.name} | InnovaWebb`,
-    description: caseStudy.card.summary,
-  };
+  return pageMetadata(
+    {
+      title: `${headline} | ${caseStudy.name} | InnovaWebb`,
+      description: caseStudy.card.summary,
+      path: `/casos/${caseStudy.slug}`,
+    },
+    parent,
+  );
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/casos/[slug]">) {

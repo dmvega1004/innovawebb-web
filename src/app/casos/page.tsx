@@ -1,14 +1,17 @@
-import type { Metadata } from "next";
+import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { caseStudies, casesIndex } from "@/content/casos";
 import { isPortrait } from "@/lib/image-orientation";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Casos de clientes | InnovaWebb",
-  description: casesIndex.intro,
-};
+export function generateMetadata(_props: PageProps<"/casos">, parent: ResolvingMetadata) {
+  return pageMetadata(
+    { title: "Casos de clientes | InnovaWebb", description: casesIndex.intro, path: "/casos" },
+    parent,
+  );
+}
 
 export default function CasesPage() {
   const { title, intro, ownProduct } = casesIndex;

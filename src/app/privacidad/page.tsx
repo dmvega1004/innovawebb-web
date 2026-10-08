@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { ResolvingMetadata } from "next";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { privacyPage, type LegalBlock } from "@/content/privacidad";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = privacyPage.metadata;
+export function generateMetadata(_props: PageProps<"/privacidad">, parent: ResolvingMetadata) {
+  return pageMetadata({ ...privacyPage.metadata, path: "/privacidad" }, parent);
+}
 
 // Un switch sobre «type»: TypeScript sabe qué campos tiene cada bloque en cada
 // caso, y si mañana se añade un tipo nuevo sin dibujarlo aquí, el build falla.

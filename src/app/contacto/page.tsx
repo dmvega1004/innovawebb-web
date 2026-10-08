@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { ResolvingMetadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { contactPage } from "@/content/contacto";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = contactPage.metadata;
+export function generateMetadata(_props: PageProps<"/contacto">, parent: ResolvingMetadata) {
+  return pageMetadata({ ...contactPage.metadata, path: "/contacto" }, parent);
+}
 
 export default function ContactPage() {
   const { hero, channels, nextSteps } = contactPage;

@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import type { ResolvingMetadata } from "next";
 import Link from "next/link";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { processPage } from "@/content/proceso";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = processPage.metadata;
+export function generateMetadata(_props: PageProps<"/proceso">, parent: ResolvingMetadata) {
+  return pageMetadata({ ...processPage.metadata, path: "/proceso" }, parent);
+}
 
 export default function ProcessPage() {
   const { hero, labels, phases, commitments, cta } = processPage;

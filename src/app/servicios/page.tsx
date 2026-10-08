@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import type { ResolvingMetadata } from "next";
 import Link from "next/link";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { getStartingPrice, servicesPage } from "@/content/servicios";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = servicesPage.metadata;
+export function generateMetadata(_props: PageProps<"/servicios">, parent: ResolvingMetadata) {
+  return pageMetadata({ ...servicesPage.metadata, path: "/servicios" }, parent);
+}
 
 // Viñetas hechas con CSS en vez de iconos: el título de cada lista ya dice si
 // es lo que incluye o lo que no, así que la marca es solo apoyo visual.

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Lato, Poppins } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { sharedOpenGraph } from "@/lib/metadata";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -18,9 +20,27 @@ const lato = Lato({
   display: "swap",
 });
 
+const title = "InnovaWebb | Software a medida, web y soluciones con IA";
+const description =
+  "¿Tu web es lenta o sigues con procesos manuales? Construimos sitios y software a medida con tecnología moderna. Diagnóstico gratuito, sin compromiso.";
+
+// La imagen para compartir no se declara aquí: Next la toma de
+// src/app/opengraph-image.png por convención de nombre. metadataBase es lo que
+// convierte su ruta en una URL absoluta, que es lo único que leen WhatsApp,
+// LinkedIn o Slack.
+// Sin url a propósito: esto solo lo heredan las páginas que no usan
+// pageMetadata (/estilos, /nosotros, el 404), y ninguna de ellas es la portada.
+// Sin og:url, la plataforma usa la dirección que se compartió.
 export const metadata: Metadata = {
-  title: "InnovaWebb | Software a medida, web y soluciones con IA",
-  description: "¿Tu web es lenta o sigues con procesos manuales? Construimos sitios y software a medida con tecnología moderna. Diagnóstico gratuito, sin compromiso."
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: { ...sharedOpenGraph, title, description },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -220,6 +220,102 @@ tapando un problema de verdad.
 
 ---
 
+### Mediciones que no cuadran: un servidor viejo sigue respondiendo
+
+**Fase:** F1 · **Visto en:** sprint 1.4 y sprint 1.8 (7 de octubre de 2026)
+
+Este no da un error visible en tu terminal. La única pista se queda en la salida
+de un `pnpm start` que nadie mira, porque lo lanzaste en segundo plano:
+
+```
+$ next start -p 3000
+⨯ Failed to start server
+Error: listen EADDRINUSE: address already in use :::3000
+    at <unknown> (Error: listen EADDRINUSE: address already in use :::3000)
+    at new Promise (<anonymous>) {
+  code: 'EADDRINUSE',
+  errno: -48,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+[ELIFECYCLE] Command failed with exit code 1.
+```
+
+**Qué se ve.** Números que no cambian cuando deberían, o que cambian sin motivo.
+Mediciones que no cuadran con el código. Las dos veces fue así:
+
+- **Sprint 1.4:** una auditoría de accesibilidad dio 96 en lugar de 100. El
+  servidor viejo servía el CSS de otro build, y con los estilos equivocados el
+  contraste fallaba.
+- **Sprint 1.8:** dos optimizaciones del LCP se midieron contra un servidor que
+  llevaba más de veinte minutos vivo. Los resultados eran ruido y hubo que
+  repetir todas las mediciones.
+
+**Por qué pasa.** El comando es `pnpm start`, pero el proceso que queda escuchando
+en el puerto se llama **`next-server`**. Un `pkill -f "next start"` busca un
+nombre que no existe, no mata nada y no avisa. Después:
+
+1. `pnpm build` reescribe `.next/` mientras el servidor viejo sigue vivo
+2. El `pnpm start` nuevo falla porque el puerto está ocupado (el error de arriba)
+3. El viejo sigue respondiendo con una mezcla de lo que tenía en memoria y lo que
+   lee del disco, que ahora es de otro build
+
+> **¿Es un «proceso zombi»?** En el día a día lo llamamos así, pero en Unix un
+> zombi es otra cosa: un proceso que ya murió y que su padre aún no ha
+> recogido. Este estaba bien vivo y respondiendo, que es justo lo peligroso.
+
+**Cómo detectarlo.** Dos preguntas: ¿quién ocupa el puerto? y ¿desde cuándo?
+
+```sh
+lsof -nP -iTCP:3000 -sTCP:LISTEN      # qué proceso escucha en el 3000 y su PID
+ps -o pid,lstart,command -p 3723      # cuándo arrancó (cambia 3723 por tu PID)
+stat -f "%Sm" .next/BUILD_ID          # cuándo terminó el último build
+```
+
+Si el servidor **arrancó antes** que el último build, está sirviendo algo viejo.
+
+Para ver el nombre real del proceso, el que no conocías:
+
+```sh
+pgrep -fl next                        # muestra «next-server (v16.3.8)»
+```
+
+**Cómo arreglarlo.** Mata por **puerto**, no por nombre, y comprueba que el puerto
+queda libre antes de seguir:
+
+```sh
+kill $(lsof -ti tcp:3000)             # -t devuelve solo el PID
+lsof -ti tcp:3000 || echo "libre"     # si imprime un número, sigue ocupado
+pnpm build
+pnpm start
+```
+
+Si después del `kill` el puerto sigue ocupado, sigue los pasos de
+[Si `kill` no surte efecto](#si-kill-no-surte-efecto).
+
+**Cómo verificar que el servidor nuevo sirve el build nuevo.** Este es el paso
+que faltó las dos veces. No basta con que la página responda: también respondía
+el viejo.
+
+1. **El proceso es posterior al build.** Repite `lsof` y `ps -o lstart`: el PID
+   tiene que ser otro y la hora de arranque, posterior a la de `.next/BUILD_ID`.
+2. **El servidor sirve algo que solo existe en el build nuevo.** Pide algo que
+   cambiaste y comprueba que está:
+
+   ```sh
+   curl -s localhost:3000/robots.txt             # una ruta nueva: 200, no 404
+   curl -s localhost:3000/ | grep "97"           # un texto que cambiaste
+   ```
+
+   Si añadiste una ruta, el código pasa de 404 a 200. Si cambiaste un texto,
+   tiene que aparecer el nuevo. Si no ves tu cambio, no midas.
+
+**La lección.** Una medición contra un proceso que no sabes cuándo arrancó no es
+una medición.
+
+---
+
 ## Conceptos que aparecen aquí
 
 | Término | Definición |
@@ -230,3 +326,4 @@ tapando un problema de verdad.
 | **Código de salida** | Número que devuelve un comando al terminar. 0 = éxito |
 | **SIGTERM** | Señal que envía `kill`. Pide al proceso que cierre ordenadamente |
 | **SIGKILL** | Señal que envía `kill -9`. Corta el proceso sin avisarle. Último recurso |
+| **`BUILD_ID`** | Archivo en `.next/` con un identificador nuevo en cada `pnpm build`. Su fecha dice cuándo terminó el último build |

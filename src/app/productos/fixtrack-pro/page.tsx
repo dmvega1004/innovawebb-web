@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { fixtrackPro, type ProductImage } from "@/content/productos/fixtrack-pro";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = fixtrackPro.metadata;
+export function generateMetadata(_props: PageProps<"/productos/fixtrack-pro">, parent: ResolvingMetadata) {
+  return pageMetadata({ ...fixtrackPro.metadata, path: "/productos/fixtrack-pro" }, parent);
+}
 
 // Las capturas de celular son verticales: a todo el ancho ocuparían varias
 // pantallas de alto, así que se limitan a 240 px. Las de escritorio llenan su columna.

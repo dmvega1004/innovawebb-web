@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { homePage } from "@/content/portada";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = homePage.metadata;
+export function generateMetadata(_props: PageProps<"/">, parent: ResolvingMetadata) {
+  return pageMetadata({ ...homePage.metadata, path: "/" }, parent);
+}
 
 // Cada sección de la portada termina llevando a otra página con este enlace.
 // Cian Texto (5,05:1) para el texto; el cian de marca solo en el subrayado.
