@@ -64,13 +64,14 @@ segundos.
   (entre $60.000 y $130.000 el dominio; el alojamiento de un sitio como estos
   suele quedar en el plan gratuito)
 
-**Cómo lo comprobamos.** Este mismo sitio puntúa **por encima de 90 en
+**Cómo lo comprobamos.** Cada página de este sitio puntúa **como mínimo 97 en
 rendimiento y 100 en accesibilidad** en Lighthouse de Google. Puedes
 verificarlo tú mismo ahora mismo.
 
-<!-- Sustituir por la cifra exacta medida contra producción en el sprint 1.6.
-     Hasta entonces, un rango: un número concreto que no coincida al
-     verificarlo es peor que no dar ninguno. -->
+<!-- Cifras medidas el 2026-10-07: mediana de 5 ejecuciones de Lighthouse 13.5.0
+     en perfil móvil sobre las ocho páginas públicas, y se publica el mínimo.
+     El 97 sale de /casos/conta y /casos/taelco. Si se vuelve a medir y baja,
+     se baja aquí y en src/content/servicios.ts. -->
 
 
 ---

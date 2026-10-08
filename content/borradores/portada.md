@@ -36,7 +36,7 @@ Colombia
 
 | Cifra | Qué es |
 |---|---|
-| **90+** | Rendimiento de este mismo sitio en Lighthouse de Google. Verifícalo ahora |
+| **97** | Rendimiento en Lighthouse de Google de la página más lenta de este sitio. Verifícalo ahora |
 | **17 días** | Del primer commit a producción en nuestro propio producto |
 | **84** | Órdenes de trabajo reales emitidas por un cliente en FixTrack Pro |
 

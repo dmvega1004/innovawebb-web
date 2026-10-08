@@ -104,8 +104,10 @@ export const homePage: HomePage = {
     title: "Cifras que puedes comprobar",
     stats: [
       {
-        value: "90+",
-        label: "Rendimiento de este mismo sitio en Lighthouse de Google. Verifícalo ahora",
+        // Es el mínimo de las ocho páginas públicas, nunca el máximo ni el
+        // promedio: quien lo compruebe en cualquier página debe ver esto o más.
+        value: "97",
+        label: "Rendimiento en Lighthouse de Google de la página más lenta de este sitio. Verifícalo ahora",
       },
       { value: "17 días", label: "Del primer commit a producción en nuestro propio producto" },
       { value: "84", label: "Órdenes de trabajo reales emitidas por un cliente en FixTrack Pro" },
