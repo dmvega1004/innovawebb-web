@@ -4,14 +4,15 @@ import { siteUrl } from "@/lib/site";
 
 // Páginas fijas que se indexan. No se reutiliza el menú (mainNavLinks): una
 // página puede quedar fuera del menú y seguir siendo pública, como /privacidad.
-// /estilos y /nosotros no están porque llevan robots: { index: false }, y una
-// página que no se indexa no se anuncia.
+// /estilos no está porque lleva robots: { index: false }, y una página que no
+// se indexa no se anuncia.
 const staticPaths = [
   "/",
   "/servicios",
   "/proceso",
   "/casos",
   "/productos/fixtrack-pro",
+  "/nosotros",
   "/contacto",
   "/privacidad",
 ];
