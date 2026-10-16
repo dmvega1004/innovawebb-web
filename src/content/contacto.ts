@@ -4,6 +4,11 @@
 
 export type ContactLink = { label: string; href: string };
 
+// Fuente única del correo y la ciudad: /nosotros, /privacidad y el pie los
+// leen de aquí. Si cambian, se cambian solo en este archivo.
+export const contactEmail = "innovawebb.info@gmail.com";
+export const contactCity = "Bucaramanga, Santander";
+
 // Valores del selector «¿Qué necesitas?». El value viaja en el formulario y lo
 // valida el esquema; el label es lo que ve el visitante y lo que llega en el aviso.
 export const serviceOptions = [
@@ -80,12 +85,12 @@ export const contactPage = {
       { label: "WhatsApp", value: "+57 300 759 4787", href: "https://wa.me/573007594787" },
       {
         label: "Correo",
-        value: "innovawebb.info@gmail.com",
-        href: "mailto:innovawebb.info@gmail.com",
+        value: contactEmail,
+        href: `mailto:${contactEmail}`,
       },
       {
         label: "Dónde estamos",
-        value: "Bucaramanga, Santander. Trabajamos en remoto para toda Colombia",
+        value: `${contactCity}. Trabajamos en remoto para toda Colombia`,
       },
     ],
   },

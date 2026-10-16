@@ -2,6 +2,8 @@
 // Fuente: content/borradores/privacidad.md, redactado según la Ley 1581 de
 // 2012 y el Decreto 1377 de 2013. Pendiente de revisión por un abogado.
 
+import { contactEmail } from "@/content/contacto";
+import { legalCity, legalName, taxId } from "@/content/legal";
 import type { RichText } from "@/content/rich-text";
 
 // Un texto legal mezcla párrafos, listas y subtítulos sin un orden fijo.
@@ -23,8 +25,6 @@ export type PrivacyPage = {
   lastUpdated: { label: string; value: string };
   sections: LegalSection[];
 };
-
-const contactEmail = "innovawebb.info@gmail.com";
 
 export const privacyPage: PrivacyPage = {
   metadata: {
@@ -49,7 +49,7 @@ export const privacyPage: PrivacyPage = {
         {
           type: "paragraph",
           text: [
-            { strong: "David Mateo Vega Cortés" },
+            { strong: legalName },
             ", persona natural que opera bajo el nombre comercial ",
             { strong: "InnovaWebb" },
             ".",
@@ -58,8 +58,8 @@ export const privacyPage: PrivacyPage = {
         {
           type: "list",
           items: [
-            "NIT: 1098800301-2",
-            "Ciudad: Bucaramanga, Santander, Colombia",
+            `NIT: ${taxId}`,
+            `Ciudad: ${legalCity}`,
             ["Correo de contacto: ", { strong: contactEmail }],
             "WhatsApp: +57 300 759 4787",
           ],
