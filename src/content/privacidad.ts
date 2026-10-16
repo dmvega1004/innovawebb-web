@@ -2,7 +2,7 @@
 // Fuente: content/borradores/privacidad.md, redactado según la Ley 1581 de
 // 2012 y el Decreto 1377 de 2013. Pendiente de revisión por un abogado.
 
-import { contactEmail } from "@/content/contacto";
+import { contactEmail, contactPhone } from "@/content/contacto";
 import { legalCity, legalName, taxId } from "@/content/legal";
 import type { RichText } from "@/content/rich-text";
 
@@ -61,7 +61,7 @@ export const privacyPage: PrivacyPage = {
             `NIT: ${taxId}`,
             `Ciudad: ${legalCity}`,
             ["Correo de contacto: ", { strong: contactEmail }],
-            "WhatsApp: +57 300 759 4787",
+            `WhatsApp: ${contactPhone}`,
           ],
         },
         {

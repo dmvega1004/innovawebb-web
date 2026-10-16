@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contactEmail } from "@/content/contacto";
+import { contactEmail, contactPhone, whatsappUrl } from "@/content/contacto";
 import { legalCity, legalName, taxId } from "@/content/legal";
 import { mainNavLinks } from "@/lib/navigation";
 
@@ -50,8 +50,8 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2">
             <li>
               {/* Enlaces externos: <a>, porque next/link es solo para rutas internas. */}
-              <a href="https://wa.me/573007594787" className={footerLinkClass}>
-                WhatsApp: +57 300 759 4787
+              <a href={whatsappUrl} className={footerLinkClass}>
+                WhatsApp: {contactPhone}
               </a>
             </li>
             <li>

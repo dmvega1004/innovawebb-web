@@ -4,10 +4,16 @@
 
 export type ContactLink = { label: string; href: string };
 
-// Fuente única del correo y la ciudad: /nosotros, /privacidad y el pie los
-// leen de aquí. Si cambian, se cambian solo en este archivo.
+// Fuente única del correo, el teléfono y la ciudad: /nosotros, /privacidad,
+// la portada y el pie los leen de aquí. Si cambian, se cambian solo en este
+// archivo.
 export const contactEmail = "innovawebb.info@gmail.com";
+export const contactPhone = "+57 300 759 4787";
 export const contactCity = "Bucaramanga, Santander";
+
+// wa.me exige el número solo con dígitos: sin «+», sin espacios. Se calcula
+// del visible para que el enlace no pueda quedarse con un número viejo.
+export const whatsappUrl = `https://wa.me/${contactPhone.replace(/\D/g, "")}`;
 
 // Valores del selector «¿Qué necesitas?». El value viaja en el formulario y lo
 // valida el esquema; el label es lo que ve el visitante y lo que llega en el aviso.
@@ -25,7 +31,7 @@ export const contactPage = {
   metadata: {
     title: "Contacto: pide un diagnóstico gratuito | InnovaWebb",
     description:
-      "Cuéntanos qué necesitas y te respondemos en menos de 24 horas hábiles. Diagnóstico gratuito y sin compromiso. También por WhatsApp: +57 300 759 4787.",
+      `Cuéntanos qué necesitas y te respondemos en menos de 24 horas hábiles. Diagnóstico gratuito y sin compromiso. También por WhatsApp: ${contactPhone}.`,
   },
 
   hero: {
@@ -69,7 +75,7 @@ export const contactPage = {
     tooLong: "Es demasiado largo. Resúmelo un poco",
     invalidOption: "Elige una de las opciones de la lista",
     server:
-      "No pudimos enviar tu mensaje. Escríbenos por WhatsApp al +57 300 759 4787 y lo resolvemos",
+      `No pudimos enviar tu mensaje. Escríbenos por WhatsApp al ${contactPhone} y lo resolvemos`,
   },
 
   success: {
@@ -77,12 +83,12 @@ export const contactPage = {
     text: "Te respondemos en menos de 24 horas hábiles al correo que nos dejaste. Si es urgente, escríbenos por WhatsApp y lo vemos de una vez.",
   },
 
-  whatsapp: { label: "Escribir por WhatsApp", href: "https://wa.me/573007594787" },
+  whatsapp: { label: "Escribir por WhatsApp", href: whatsappUrl },
 
   channels: {
     title: "O escríbenos directo",
     items: [
-      { label: "WhatsApp", value: "+57 300 759 4787", href: "https://wa.me/573007594787" },
+      { label: "WhatsApp", value: contactPhone, href: whatsappUrl },
       {
         label: "Correo",
         value: contactEmail,
@@ -127,7 +133,7 @@ export const contactPage = {
         "",
         "Recibimos tu mensaje. Te respondemos en menos de 24 horas hábiles al correo desde el que nos escribiste.",
         "",
-        "Si necesitas algo antes, escríbenos por WhatsApp al +57 300 759 4787.",
+        `Si necesitas algo antes, escríbenos por WhatsApp al ${contactPhone}.`,
         "",
         "— InnovaWebb",
         "innovawebb.com",
