@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { contactEmail, contactPhone, whatsappUrl } from "@/content/contacto";
+import { legalCity, legalName, taxId } from "@/content/legal";
 import { mainNavLinks } from "@/lib/navigation";
 
 // Sobre tinta, el foco usa el cian de marca (6,95:1) en vez del Cian Texto global.
@@ -48,13 +50,13 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2">
             <li>
               {/* Enlaces externos: <a>, porque next/link es solo para rutas internas. */}
-              <a href="https://wa.me/573007594787" className={footerLinkClass}>
-                WhatsApp: +57 300 759 4787
+              <a href={whatsappUrl} className={footerLinkClass}>
+                WhatsApp: {contactPhone}
               </a>
             </li>
             <li>
-              <a href="mailto:innovawebb.info@gmail.com" className={footerLinkClass}>
-                innovawebb.info@gmail.com
+              <a href={`mailto:${contactEmail}`} className={footerLinkClass}>
+                {contactEmail}
               </a>
             </li>
           </ul>
@@ -67,7 +69,7 @@ export function SiteFooter() {
           <div>
             <p>© {currentYear} InnovaWebb</p>
             <p className="mt-1">
-              David Mateo Vega Cortés · NIT 1098800301-2 · Bucaramanga, Santander, Colombia
+              {legalName} · NIT {taxId} · {legalCity}
             </p>
           </div>
           <Link href="/privacidad" className={footerLinkClass}>
