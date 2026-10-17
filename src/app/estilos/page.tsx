@@ -84,7 +84,10 @@ const typeSamples: TypeSample[] = [
   },
   {
     label: "Cifra destacada",
-    className: "font-display text-5xl font-bold text-brand-cyan",
+    // fg-accent y no el cian de marca: sobre blanco, el cian de marca da
+    // 2,42:1 y falla incluso como texto grande. fg-accent da 5,05:1 en claro
+    // (Cian Texto) y 6,95:1 en oscuro (cian de marca).
+    className: "font-display text-5xl font-bold text-fg-accent",
     text: "1.4 s",
   },
 ];
