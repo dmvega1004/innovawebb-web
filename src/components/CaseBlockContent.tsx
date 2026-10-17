@@ -40,7 +40,7 @@ export function CaseBlockContent({ block }: CaseBlockContentProps) {
       return (
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {block.items.map((item) => (
-            <li key={item.title} className="rounded-lg border border-brand-ink/10 bg-white p-6">
+            <li key={item.title} className="rounded-lg border border-fg/10 bg-surface p-6">
               <h3 className="font-display font-bold">{item.title}</h3>
               <p className="mt-2 leading-relaxed">{item.text}</p>
             </li>
@@ -52,10 +52,10 @@ export function CaseBlockContent({ block }: CaseBlockContentProps) {
       // <dl>: cada descripción (dd) junto a lo que describe (dt), para que un
       // lector de pantalla las lea emparejadas.
       return (
-        <dl className="mt-6 max-w-3xl divide-y divide-brand-ink/10">
+        <dl className="mt-6 max-w-3xl divide-y divide-fg/10">
           {block.items.map((item) => (
             <div key={item.term} className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
-              <dt className="font-display font-medium text-brand-steel">{item.term}</dt>
+              <dt className="font-display font-medium text-fg-muted">{item.term}</dt>
               <dd className="leading-relaxed">{item.description}</dd>
             </div>
           ))}

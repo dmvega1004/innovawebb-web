@@ -13,7 +13,7 @@ export function generateMetadata(_props: PageProps<"/servicios">, parent: Resolv
 const includedItemClass =
   "relative pl-6 before:absolute before:left-0 before:top-[0.55em] before:size-2.5 before:rounded-full before:bg-brand-cyan";
 const excludedItemClass =
-  "relative pl-6 before:absolute before:left-0 before:top-[0.8em] before:h-0.5 before:w-3 before:bg-brand-steel";
+  "relative pl-6 before:absolute before:left-0 before:top-[0.8em] before:h-0.5 before:w-3 before:bg-fg-muted";
 
 export default function ServicesPage() {
   const { hero, pricingNote, labels, services, support, cta } = servicesPage;
@@ -38,10 +38,10 @@ export default function ServicesPage() {
             <li key={service.id}>
               <Link
                 href={`#${service.id}`}
-                className="flex h-full flex-col rounded-lg border border-brand-ink/10 border-t-4 border-t-brand-cyan px-5 py-4 hover:border-brand-ink/30 hover:border-t-brand-cyan-hover"
+                className="flex h-full flex-col rounded-lg border border-fg/10 border-t-4 border-t-brand-cyan px-5 py-4 hover:border-fg/30 hover:border-t-brand-cyan-hover"
               >
                 <span className="font-display text-lg font-bold">{service.title}</span>
-                <span className="mt-2 text-lg text-brand-steel">{labels.priceFrom}</span>
+                <span className="mt-2 text-lg text-fg-muted">{labels.priceFrom}</span>
                 <span className="font-display text-3xl font-bold">
                   {getStartingPrice(service)}
                 </span>
@@ -50,7 +50,7 @@ export default function ServicesPage() {
           ))}
         </ul>
 
-        <p className="mt-6 rounded-lg border-l-4 border-brand-cyan bg-brand-mist p-5 text-lg leading-relaxed">
+        <p className="mt-6 rounded-lg border-l-4 border-brand-cyan bg-surface-muted p-5 text-lg leading-relaxed">
           <RichTextContent text={pricingNote} />
         </p>
       </section>
@@ -63,10 +63,10 @@ export default function ServicesPage() {
           aria-labelledby={`${service.id}-titulo`}
           // scroll-mt: al saltar desde el índice, la cabecera fija (64 px)
           // no tapa el título de la sección.
-          className="scroll-mt-16 border-t border-brand-ink/10"
+          className="scroll-mt-16 border-t border-fg/10"
         >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-            <p className="font-display text-lg font-medium text-brand-steel">
+            <p className="font-display text-lg font-medium text-fg-muted">
               {String(index + 1).padStart(2, "0")}
             </p>
             <h2 id={`${service.id}-titulo`} className="font-display text-3xl font-bold">
@@ -94,11 +94,11 @@ export default function ServicesPage() {
               {service.tiers.map((tier) => (
                 <li
                   key={tier.name}
-                  className="flex flex-col rounded-lg border-t-4 border-brand-cyan bg-brand-mist p-6"
+                  className="flex flex-col rounded-lg border-t-4 border-brand-cyan bg-surface-muted p-6"
                 >
                   <h4 className="font-display text-lg font-bold">{tier.name}</h4>
                   {tier.description && (
-                    <p className="mt-1 text-lg leading-relaxed text-brand-steel">
+                    <p className="mt-1 text-lg leading-relaxed text-fg-muted">
                       {tier.description}
                     </p>
                   )}
@@ -109,7 +109,7 @@ export default function ServicesPage() {
                       {/* Un nivel sin precio de referencia muestra «Cotización»
                           al mismo tamaño, para que la tarjeta siga alineada con
                           sus vecinas y se compare igual. */}
-                      <dt className="text-lg text-brand-steel">
+                      <dt className="text-lg text-fg-muted">
                         {tier.priceFrom ? labels.priceFrom : labels.price}
                       </dt>
                       <dd className="font-display text-3xl font-bold">
@@ -117,7 +117,7 @@ export default function ServicesPage() {
                       </dd>
                     </div>
                     <div className="mt-3 flex gap-2 text-lg">
-                      <dt className="text-brand-steel">{labels.timeline}:</dt>
+                      <dt className="text-fg-muted">{labels.timeline}:</dt>
                       <dd className="font-bold">{tier.timeline}</dd>
                     </div>
                   </dl>
@@ -125,7 +125,7 @@ export default function ServicesPage() {
               ))}
             </ul>
             {service.tiersNote && (
-              <p className="mt-4 text-lg text-brand-steel">{service.tiersNote}</p>
+              <p className="mt-4 text-lg text-fg-muted">{service.tiersNote}</p>
             )}
 
             <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -160,7 +160,7 @@ export default function ServicesPage() {
               </div>
             )}
 
-            <div className="mt-12 rounded-lg border border-brand-ink/10 p-6">
+            <div className="mt-12 rounded-lg border border-fg/10 p-6">
               <h3 className="font-display text-lg font-bold">{labels.proof}</h3>
               <p className="mt-2 text-lg leading-relaxed">
                 <RichTextContent text={service.proof} />
@@ -175,7 +175,7 @@ export default function ServicesPage() {
       <section
         id="soporte-y-evolucion"
         aria-labelledby="soporte-titulo"
-        className="scroll-mt-16 bg-brand-ink text-white"
+        className="scroll-mt-16 bg-surface-inverse text-white"
       >
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-8 md:grid-cols-2">
           <div>
@@ -206,10 +206,10 @@ export default function ServicesPage() {
               ))}
             </ul>
             <div className="mt-8 space-y-4">
-              <p className="rounded-lg bg-brand-ink-soft p-5 text-lg leading-relaxed font-bold">
+              <p className="rounded-lg bg-surface-inverse-raised p-5 text-lg leading-relaxed font-bold">
                 {support.guarantee}
               </p>
-              <p className="rounded-lg bg-brand-ink-soft p-5 text-lg leading-relaxed text-brand-mist">
+              <p className="rounded-lg bg-surface-inverse-raised p-5 text-lg leading-relaxed text-brand-mist">
                 <strong className="text-white">{support.noLockIn.title}</strong>{" "}
                 {support.noLockIn.text}
               </p>
@@ -220,13 +220,13 @@ export default function ServicesPage() {
 
       {/* 4. Cierre. La nota de precios se repite aquí a propósito: quien llega
           al final ya leyó las cifras y es cuando más la necesita. */}
-      <section aria-labelledby="cta" className="bg-brand-mist">
+      <section aria-labelledby="cta" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-8">
           <h2 id="cta" className="font-display text-3xl font-bold">
             {cta.title}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed">{cta.text}</p>
-          <p className="mx-auto mt-6 max-w-2xl rounded-lg bg-white p-5 text-lg leading-relaxed">
+          <p className="mx-auto mt-6 max-w-2xl rounded-lg bg-surface p-5 text-lg leading-relaxed">
             <RichTextContent text={pricingNote} />
           </p>
           <Link

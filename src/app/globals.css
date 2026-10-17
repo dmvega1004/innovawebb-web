@@ -15,23 +15,70 @@
      y si el error compartiera color con el botón de enviar se confundirían. */
   --color-error: #B91C1C;
 
+  /* Solo para el tema oscuro. Mismo tono que su original, con la luminosidad
+     justa para llegar a 5:1 sobre Tinta Suave, la superficie oscura más clara.
+     Sobre blanco no sirven: son demasiado claros para ser texto. */
+  --color-brand-steel-light: #95A4B3;
+  --color-error-light: #ED8686;
+
+  /* Tokens semánticos: nombran el papel, no el color. Los componentes usan
+     estos y no la paleta, porque el cian sigue siendo cian en los dos temas;
+     lo que cambia es qué color de la paleta hace cada papel. */
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-brand-mist);
+  /* Bandas de contraste y pie. Su texto es siempre claro (text-white,
+     text-brand-mist), porque este fondo es oscuro en los dos temas. */
+  --color-surface-inverse: var(--color-brand-ink);
+  --color-surface-inverse-raised: var(--color-brand-ink-soft);
+  --color-fg: var(--color-brand-ink);
+  --color-fg-muted: var(--color-brand-steel);
+  --color-fg-accent: var(--color-brand-cyan-text);
+  --color-focus: var(--color-brand-cyan-text);
+  --color-danger: var(--color-error);
+
   --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* El tema oscuro se decide aquí y solo aquí: se reasignan los papeles y los
+   componentes no se enteran. Contrastes medidos en AGENTS.md y en /estilos. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: var(--color-brand-ink);
+    --color-surface-muted: var(--color-brand-ink-soft);
+    /* Si las bandas siguieran en tinta serían iguales a la página. */
+    --color-surface-inverse: var(--color-brand-ink-soft);
+    --color-surface-inverse-raised: var(--color-brand-ink);
+    --color-fg: var(--color-white);
+    --color-fg-muted: var(--color-brand-steel-light);
+    /* Sobre tinta el cian de marca sí es texto (6,95:1); Cian Texto no (3,33:1). */
+    --color-fg-accent: var(--color-brand-cyan);
+    --color-focus: var(--color-brand-cyan);
+    --color-danger: var(--color-error-light);
+  }
+}
+
+/* color-scheme hace que el navegador pinte en oscuro lo que no controlan
+   estas clases: la lista desplegable del select, la casilla sin marcar y las
+   barras de desplazamiento. */
+:root {
+  color-scheme: light dark;
+}
+
 body {
-  background: var(--color-white);
-  color: var(--color-brand-ink);
+  background: var(--color-surface);
+  color: var(--color-fg);
   font-family: var(--font-sans);
 }
 
 /* Foco visible en todo el sitio sin repetir clases en cada enlace.
-   Se usa Cian Texto porque el cian de marca sobre blanco (2,42:1) no llega al
-   3:1 que WCAG exige a los indicadores de foco. Va en la capa base para que
-   una clase de Tailwind pueda cambiarlo, como hace el pie sobre fondo tinta. */
+   En claro es Cian Texto, porque el cian de marca sobre blanco (2,42:1) no
+   llega al 3:1 que WCAG exige a los indicadores de foco; en oscuro, el cian de
+   marca. Va en la capa base para que una clase de Tailwind pueda cambiarlo,
+   como hace el pie. */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-brand-cyan-text);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 }

@@ -43,7 +43,7 @@ export default function ProcessPage() {
               </div>
 
               <div className={isLast ? "" : "pb-16"}>
-                <p className="font-display text-lg font-medium text-brand-steel">
+                <p className="font-display text-lg font-medium text-fg-muted">
                   {labels.phase} {index + 1}
                 </p>
                 <h2 id={`${phase.id}-titulo`} className="font-display text-3xl font-bold">
@@ -56,18 +56,18 @@ export default function ProcessPage() {
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                   {/* Lo que se entrega va destacado: es la promesa de la página,
                       que cada fase acaba en algo que se puede revisar. */}
-                  <div className="rounded-lg border-t-4 border-brand-cyan bg-brand-mist p-6">
+                  <div className="rounded-lg border-t-4 border-brand-cyan bg-surface-muted p-6">
                     <h3 className="font-display text-lg font-bold">{labels.deliverable}</h3>
                     <p className="mt-2 text-lg leading-relaxed">
                       <RichTextContent text={phase.deliverable} />
                     </p>
                     {phase.deliverableNote && (
-                      <p className="mt-3 text-lg leading-relaxed text-brand-steel">
+                      <p className="mt-3 text-lg leading-relaxed text-fg-muted">
                         {phase.deliverableNote}
                       </p>
                     )}
                   </div>
-                  <div className="rounded-lg border border-brand-ink/10 p-6">
+                  <div className="rounded-lg border border-fg/10 p-6">
                     <h3 className="font-display text-lg font-bold">{phase.note.title}</h3>
                     <p className="mt-2 text-lg leading-relaxed">{phase.note.text}</p>
                   </div>
@@ -79,7 +79,7 @@ export default function ProcessPage() {
       </ol>
 
       {/* 3. Cierre: compromisos y llamada a la acción */}
-      <section aria-labelledby="compromisos" className="bg-brand-ink text-white">
+      <section aria-labelledby="compromisos" className="bg-surface-inverse text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
           <h2 id="compromisos" className="font-display text-3xl font-bold">
             {commitments.title}
@@ -88,7 +88,7 @@ export default function ProcessPage() {
             {commitments.items.map((item) => (
               <li
                 key={item}
-                className="rounded-lg bg-brand-ink-soft p-6 text-lg leading-relaxed text-brand-mist"
+                className="rounded-lg bg-surface-inverse-raised p-6 text-lg leading-relaxed text-brand-mist"
               >
                 {item}
               </li>

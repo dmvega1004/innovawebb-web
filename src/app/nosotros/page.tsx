@@ -40,7 +40,7 @@ export default function AboutPage() {
     <>
       {/* 1. Encabezado */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8 md:py-20">
-        <p className="font-display text-lg font-medium text-brand-steel">{hero.tag}</p>
+        <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
         <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
           {hero.title}
         </h1>
@@ -55,7 +55,7 @@ export default function AboutPage() {
         <p className="mt-4 max-w-3xl text-lg leading-relaxed">{team.intro}</p>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {team.roles.map((role) => (
-            <li key={role.title} className="rounded-lg border border-brand-ink/10 p-6">
+            <li key={role.title} className="rounded-lg border border-fg/10 p-6">
               <h3 className="font-display text-lg font-bold">{role.title}</h3>
               <p className="mt-2 text-lg leading-relaxed">{role.description}</p>
             </li>
@@ -71,7 +71,7 @@ export default function AboutPage() {
           queda ningún hueco. */}
       <section aria-labelledby="carta" className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
         <div
-          className={`rounded-lg border-l-4 border-brand-cyan bg-brand-mist p-6 sm:p-10 ${
+          className={`rounded-lg border-l-4 border-brand-cyan bg-surface-muted p-6 sm:p-10 ${
             letter.portrait ? "grid gap-8 md:grid-cols-[14rem_1fr] md:items-start" : ""
           }`}
         >
@@ -96,7 +96,7 @@ export default function AboutPage() {
             </div>
             <p className="mt-8 text-lg">
               <span className="font-display font-bold">{letter.signature.name}</span>
-              <span className="text-brand-steel"> · {letter.signature.role}</span>
+              <span className="text-fg-muted"> · {letter.signature.role}</span>
             </p>
           </div>
         </div>
@@ -132,7 +132,7 @@ export default function AboutPage() {
                     className={
                       portrait
                         ? "mx-auto h-auto w-full max-w-60 rounded-xl md:max-w-none"
-                        : "h-auto w-full rounded-lg border border-brand-ink/10"
+                        : "h-auto w-full rounded-lg border border-fg/10"
                     }
                   />
                   <figcaption id={captionId} className="mt-4 text-lg leading-relaxed">
@@ -144,7 +144,7 @@ export default function AboutPage() {
                 <Link
                   href={item.link.href}
                   aria-describedby={captionId}
-                  className="mt-2 inline-flex font-display text-lg font-medium text-brand-cyan-text underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-brand-ink"
+                  className="mt-2 inline-flex font-display text-lg font-medium text-fg-accent underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-fg"
                 >
                   {item.link.label}
                 </Link>
@@ -156,12 +156,12 @@ export default function AboutPage() {
 
       {/* 5. Las preguntas. La pregunta a la izquierda y la respuesta al lado,
           para que se lea primero lo que el visitante se está preguntando. */}
-      <section aria-labelledby="preguntas" className="bg-brand-mist">
+      <section aria-labelledby="preguntas" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
           <h2 id="preguntas" className="max-w-3xl font-display text-3xl font-bold">
             {faq.title}
           </h2>
-          <div className="mt-8 divide-y divide-brand-ink/10">
+          <div className="mt-8 divide-y divide-fg/10">
             {faq.items.map((item) => (
               <div key={item.id} className="grid gap-4 py-8 md:grid-cols-[18rem_1fr] md:gap-10">
                 <h3 className="font-display text-lg font-bold">{item.question}</h3>
@@ -181,18 +181,18 @@ export default function AboutPage() {
       <section aria-labelledby="datos-legales" className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
         <h2
           id="datos-legales"
-          className="font-display text-sm font-medium uppercase tracking-widest text-brand-steel"
+          className="font-display text-sm font-medium uppercase tracking-widest text-fg-muted"
         >
           {legal.title}
         </h2>
-        <dl className="mt-4 grid gap-x-8 gap-y-2 text-sm text-brand-steel sm:grid-cols-[auto_1fr]">
+        <dl className="mt-4 grid gap-x-8 gap-y-2 text-sm text-fg-muted sm:grid-cols-[auto_1fr]">
           {legal.items.map((item) => (
             <div key={item.term} className="contents">
               <dt className="font-bold">{item.term}</dt>
               <dd>
                 {/* mailto es un enlace externo: <a>, no next/link. */}
                 {item.href ? (
-                  <a href={item.href} className="underline underline-offset-4 hover:text-brand-ink">
+                  <a href={item.href} className="underline underline-offset-4 hover:text-fg">
                     {item.value}
                   </a>
                 ) : (
@@ -202,11 +202,11 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
-        <p className="mt-4 max-w-3xl text-sm text-brand-steel">{legal.note}</p>
+        <p className="mt-4 max-w-3xl text-sm text-fg-muted">{legal.note}</p>
       </section>
 
       {/* 7. Cierre */}
-      <section aria-labelledby="cierre" className="bg-brand-ink text-white">
+      <section aria-labelledby="cierre" className="bg-surface-inverse text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
           <h2 id="cierre" className="font-display text-3xl font-bold">
             {cta.title}

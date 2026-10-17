@@ -34,7 +34,7 @@ export function CaseImages({ images }: CaseImagesProps) {
                   height={image.height}
                   alt={image.alt}
                   sizes={isSingle ? "(min-width: 768px) 768px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-                  className="h-auto w-full rounded-lg border border-brand-ink/10"
+                  className="h-auto w-full rounded-lg border border-fg/10"
                 />
               </li>
             );
@@ -51,7 +51,7 @@ export function CaseImages({ images }: CaseImagesProps) {
                 height={image.height}
                 alt={image.alt}
                 sizes="240px"
-                className="h-auto w-full rounded-xl"
+                className="h-auto w-full rounded-xl border border-fg/10"
               />
             </li>
           ))}

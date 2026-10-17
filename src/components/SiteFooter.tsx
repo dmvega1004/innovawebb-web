@@ -4,7 +4,8 @@ import { contactEmail, contactPhone, whatsappUrl } from "@/content/contacto";
 import { legalCity, legalName, taxId } from "@/content/legal";
 import { mainNavLinks } from "@/lib/navigation";
 
-// Sobre tinta, el foco usa el cian de marca (6,95:1) en vez del Cian Texto global.
+// El pie es oscuro en los dos temas, así que el foco usa siempre el cian de
+// marca (6,95:1 sobre tinta, 5,29:1 sobre Tinta Suave) en vez del token global.
 const footerLinkClass =
   "text-brand-mist hover:text-white hover:underline focus-visible:outline-brand-cyan";
 
@@ -13,7 +14,10 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-brand-ink text-white">
+    // El filete superior separa el pie de una sección del mismo color: en
+    // claro pasa tras las bandas tinta de /proceso y /nosotros; en oscuro, tras
+    // los cierres en surface-muted, que también son Tinta Suave.
+    <footer className="border-t border-white/10 bg-surface-inverse text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-8 md:grid-cols-3">
         <div>
           <Image

@@ -30,18 +30,19 @@ const fieldOrder: ContactField[] = [
   "consent",
 ];
 
-// Borde en Gris Acero (4,96:1): WCAG pide 3:1 al contorno de un campo, y un
-// borde tinta transparente no llega.
+// Borde en fg-muted (4,96:1 en claro, 6,59:1 en oscuro): WCAG pide 3:1 al
+// contorno de un campo, y un borde fg/10 no llega.
 const inputClass =
-  "mt-2 block w-full rounded-lg border border-brand-steel bg-white px-4 py-3 text-lg placeholder:text-brand-steel aria-invalid:border-2 aria-invalid:border-error";
+  "mt-2 block w-full rounded-lg border border-fg-muted bg-surface px-4 py-3 text-lg placeholder:text-fg-muted aria-invalid:border-2 aria-invalid:border-danger";
 const labelClass = "block font-display text-lg font-medium";
-const hintClass = "mt-1 text-lg text-brand-steel";
-// Rojo Error (6,47:1), nunca magenta: el magenta es el botón de enviar. El
-// error lleva además icono y texto, para no depender solo del color.
-const errorClass = "mt-2 flex gap-2 text-lg font-bold text-error";
+const hintClass = "mt-1 text-lg text-fg-muted";
+// danger (6,47:1 en claro, 5,09:1 en oscuro), nunca magenta: el magenta es el
+// botón de enviar. El error lleva además icono y texto, para no depender solo
+// del color.
+const errorClass = "mt-2 flex gap-2 text-lg font-bold text-danger";
 const errorIconClass = "mt-1 size-5 shrink-0";
 const whatsappButtonClass =
-  "mt-6 inline-flex rounded-full border-2 border-brand-ink px-6 py-3 font-display text-lg font-medium hover:bg-white";
+  "mt-6 inline-flex rounded-full border-2 border-fg px-6 py-3 font-display text-lg font-medium hover:bg-surface";
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, initialState);
@@ -60,7 +61,7 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="rounded-lg border-t-4 border-brand-cyan bg-brand-mist p-6 sm:p-8">
+      <div className="rounded-lg border-t-4 border-brand-cyan bg-surface-muted p-6 sm:p-8">
         <h2 ref={successHeadingRef} tabIndex={-1} className="font-display text-3xl font-bold">
           {success.title}
         </h2>
@@ -138,7 +139,7 @@ export function ContactForm() {
   }
 
   const optional = (
-    <span className="font-sans font-normal text-brand-steel"> ({form.optionalLabel})</span>
+    <span className="font-sans font-normal text-fg-muted"> ({form.optionalLabel})</span>
   );
 
   return (
@@ -288,7 +289,7 @@ export function ContactForm() {
             defaultChecked={values?.consent ?? false}
             aria-invalid={errorFor("consent") ? true : undefined}
             aria-describedby={describedBy("consent", false)}
-            className="mt-1 size-5 shrink-0 accent-brand-cyan-text"
+            className="mt-1 size-5 shrink-0 accent-fg-accent"
           />
           <label htmlFor="consent" className="text-lg leading-relaxed">
             {form.consent.before}
@@ -296,7 +297,7 @@ export function ContactForm() {
             <Link
               href={form.consent.link.href}
               target="_blank"
-              className="font-bold text-brand-cyan-text underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-brand-ink"
+              className="font-bold text-fg-accent underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-fg"
             >
               {form.consent.link.label}
               <span className="sr-only">{form.consent.newTabNotice}</span>
@@ -310,9 +311,9 @@ export function ContactForm() {
       {/* Si el envío falla, el visitante no puede quedarse sin salida: el
           aviso trae el WhatsApp y el formulario conserva lo que escribió. */}
       {state.status === "error" && !pending && (
-        <div role="alert" className="rounded-lg border-l-4 border-error bg-brand-mist p-5">
+        <div role="alert" className="rounded-lg border-l-4 border-danger bg-surface-muted p-5">
           <p className="flex gap-2 text-lg font-bold leading-relaxed">
-            <ErrorIcon className={`${errorIconClass} text-error`} />
+            <ErrorIcon className={`${errorIconClass} text-danger`} />
             <span>{errors.server}</span>
           </p>
           <a href={whatsapp.href} className={whatsappButtonClass}>

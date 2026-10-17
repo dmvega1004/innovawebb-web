@@ -63,13 +63,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/casos/[slug]
         }`}
       >
         <div>
-          <p className="font-display font-medium text-brand-steel">{hero.tag}</p>
+          <p className="font-display font-medium text-fg-muted">{hero.tag}</p>
           <h1 className="mt-4 font-display text-4xl font-bold leading-tight">{hero.title}</h1>
           <p className="mt-6 max-w-xl leading-relaxed">{hero.intro}</p>
           {externalLink && (
             <ExternalLink
               href={externalLink.href}
-              className="mt-8 inline-flex items-center rounded-full border border-brand-ink/20 px-6 py-3 font-display font-medium hover:border-brand-cyan-hover"
+              className="mt-8 inline-flex items-center rounded-full border border-fg/20 px-6 py-3 font-display font-medium hover:border-brand-cyan-hover"
             >
               {externalLink.label}
             </ExternalLink>
@@ -87,7 +87,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/casos/[slug]
           className={
             heroIsPortrait
               ? "mx-auto h-auto w-full max-w-60 rounded-xl md:max-w-72"
-              : "h-auto w-full rounded-lg border border-brand-ink/10 shadow-lg shadow-brand-ink/10"
+              : "h-auto w-full rounded-lg border border-fg/10 shadow-lg shadow-brand-ink/10"
           }
         />
       </section>
@@ -97,7 +97,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/casos/[slug]
         <section
           key={section.id}
           aria-labelledby={section.id}
-          className={index % 2 === 0 ? "bg-brand-mist" : "bg-white"}
+          className={index % 2 === 0 ? "bg-surface-muted" : "bg-surface"}
         >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
             <h2 id={section.id} className="max-w-3xl font-display text-2xl font-bold">
@@ -113,7 +113,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/casos/[slug]
 
       {/* Llamada a la acción. El borde superior la separa de la última
           sección, que según el número de secciones puede ser gris o blanca. */}
-      <section aria-labelledby="cta" className="border-t border-brand-ink/10 bg-brand-mist">
+      <section aria-labelledby="cta" className="border-t border-fg/10 bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-8">
           <h2 id="cta" className="font-display text-2xl font-bold">
             {cta.title}

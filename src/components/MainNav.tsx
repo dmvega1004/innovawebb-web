@@ -52,8 +52,8 @@ export function MainNav() {
                 aria-current={isActive ? "page" : undefined}
                 className={
                   isActive
-                    ? "text-brand-ink underline decoration-brand-cyan decoration-2 underline-offset-8"
-                    : "text-brand-steel hover:text-brand-ink"
+                    ? "text-fg underline decoration-brand-cyan decoration-2 underline-offset-8"
+                    : "text-fg-muted hover:text-fg"
                 }
               >
                 {link.label}
@@ -66,7 +66,7 @@ export function MainNav() {
       <button
         ref={menuButtonRef}
         type="button"
-        className="flex h-11 w-11 items-center justify-center rounded-md text-brand-ink md:hidden"
+        className="flex h-11 w-11 items-center justify-center rounded-md text-fg md:hidden"
         aria-expanded={isOpen}
         aria-controls={mobileMenuId}
         aria-label="Menú de navegación"
@@ -95,7 +95,7 @@ export function MainNav() {
       <div
         id={mobileMenuId}
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-b border-brand-ink/10 bg-white md:hidden"
+        className="absolute inset-x-0 top-full border-b border-fg/10 bg-surface md:hidden"
       >
         <ul className="px-4 py-2">
           {mainNavLinks.map((link) => {
@@ -110,8 +110,8 @@ export function MainNav() {
                   onClick={() => setIsOpen(false)}
                   className={`block py-3 ${
                     isActive
-                      ? "font-bold text-brand-ink"
-                      : "text-brand-steel hover:text-brand-ink"
+                      ? "font-bold text-fg"
+                      : "text-fg-muted hover:text-fg"
                   }`}
                 >
                   {link.label}
