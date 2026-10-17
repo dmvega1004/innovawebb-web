@@ -12,12 +12,12 @@ export function generateMetadata(_props: PageProps<"/">, parent: ResolvingMetada
 // Cada sección de la portada termina llevando a otra página con este enlace.
 // Cian Texto (5,05:1) para el texto; el cian de marca solo en el subrayado.
 const sectionLinkClass =
-  "inline-flex font-display text-lg font-medium text-brand-cyan-text underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-brand-ink";
+  "inline-flex font-display text-lg font-medium text-fg-accent underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-fg";
 
 // Botón secundario: mismo tamaño que el principal, pero sin relleno, para que
 // el magenta siga siendo lo único que destaca.
 const secondaryButtonClass =
-  "inline-flex rounded-full border-2 border-brand-ink px-6 py-3 font-display text-lg font-medium hover:bg-brand-mist";
+  "inline-flex rounded-full border-2 border-fg px-6 py-3 font-display text-lg font-medium hover:bg-surface-muted";
 
 const primaryButtonClass =
   "inline-flex rounded-full bg-brand-magenta px-6 py-3 font-display text-lg font-medium text-white hover:brightness-90";
@@ -32,7 +32,7 @@ export default function HomePage() {
       {/* 1. Encabezado. Sin imagen a propósito: el titular es lo primero que se
           pinta y no espera a que baje ningún archivo pesado. */}
       <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-8 md:pt-20">
-        <p className="font-display text-lg font-medium text-brand-steel">{hero.tag}</p>
+        <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
         <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
           {hero.title}
         </h1>
@@ -59,7 +59,7 @@ export default function HomePage() {
               key={stat.value}
               className="flex flex-col-reverse border-t-4 border-brand-cyan pt-4"
             >
-              <dt className="mt-2 text-lg leading-relaxed text-brand-steel">{stat.label}</dt>
+              <dt className="mt-2 text-lg leading-relaxed text-fg-muted">{stat.label}</dt>
               <dd className="font-display text-4xl font-bold md:text-5xl">{stat.value}</dd>
             </div>
           ))}
@@ -68,7 +68,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. La diferencia */}
-      <section aria-labelledby="diferencia" className="bg-brand-mist">
+      <section aria-labelledby="diferencia" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
           <h2 id="diferencia" className="font-display text-3xl font-bold">
             {difference.title}
@@ -82,7 +82,7 @@ export default function HomePage() {
           </div>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {difference.pillars.map((pillar) => (
-              <li key={pillar.title} className="rounded-lg bg-white p-6">
+              <li key={pillar.title} className="rounded-lg bg-surface p-6">
                 <h3 className="font-display text-lg font-bold">{pillar.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed">{pillar.text}</p>
               </li>
@@ -108,15 +108,15 @@ export default function HomePage() {
                   lleva directo a la sección del servicio en /servicios. */}
               <Link
                 href={service.href}
-                className="flex h-full flex-col rounded-lg border border-brand-ink/10 border-t-4 border-t-brand-cyan p-6 hover:border-brand-ink/30 hover:border-t-brand-cyan-hover"
+                className="flex h-full flex-col rounded-lg border border-fg/10 border-t-4 border-t-brand-cyan p-6 hover:border-fg/30 hover:border-t-brand-cyan-hover"
               >
                 <h3 className="font-display text-lg font-bold">{service.title}</h3>
-                <p className="mt-2 text-lg leading-relaxed text-brand-steel">
+                <p className="mt-2 text-lg leading-relaxed text-fg-muted">
                   {service.forWhom}
                 </p>
-                <p className="mt-auto pt-6 text-lg text-brand-steel">
+                <p className="mt-auto pt-6 text-lg text-fg-muted">
                   {services.priceFromLabel}
-                  <span className="block font-display text-3xl font-bold text-brand-ink">
+                  <span className="block font-display text-3xl font-bold text-fg">
                     {service.priceFrom}
                   </span>
                 </p>
@@ -131,10 +131,10 @@ export default function HomePage() {
       </section>
 
       {/* 5. Producto propio */}
-      <section aria-labelledby="producto" className="bg-brand-mist">
+      <section aria-labelledby="producto" className="bg-surface-muted">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-8 md:grid-cols-2">
           <div>
-            <p className="font-display text-lg font-medium text-brand-steel">{product.tag}</p>
+            <p className="font-display text-lg font-medium text-fg-muted">{product.tag}</p>
             <h2 id="producto" className="mt-2 font-display text-3xl font-bold">
               {product.title}
             </h2>
@@ -161,7 +161,7 @@ export default function HomePage() {
             height={product.image.height}
             alt={product.image.alt}
             sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
-            className="h-auto w-full rounded-xl border border-brand-ink/10 shadow-lg shadow-brand-ink/10"
+            className="h-auto w-full rounded-xl border border-fg/10 shadow-lg shadow-brand-ink/10"
           />
         </div>
       </section>
@@ -177,7 +177,7 @@ export default function HomePage() {
           </blockquote>
           <figcaption className="mt-4 text-lg">
             <p className="font-bold">{testimonial.author}</p>
-            <p className="text-brand-steel">
+            <p className="text-fg-muted">
               {testimonial.role}, {testimonial.company}
             </p>
           </figcaption>
@@ -186,7 +186,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. Proceso */}
-      <section aria-labelledby="proceso" className="border-t border-brand-ink/10">
+      <section aria-labelledby="proceso" className="border-t border-fg/10">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
           <h2 id="proceso" className="font-display text-3xl font-bold">
             {process.title}
@@ -194,7 +194,7 @@ export default function HomePage() {
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {process.steps.map((step, index) => (
               <li key={step.title} className="border-t-4 border-brand-cyan pt-4">
-                <p className="font-display text-lg font-medium text-brand-steel">
+                <p className="font-display text-lg font-medium text-fg-muted">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="font-display text-lg font-bold">{step.title}</h3>
@@ -210,7 +210,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. Cierre */}
-      <section aria-labelledby="cta" className="bg-brand-mist">
+      <section aria-labelledby="cta" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-8">
           <h2 id="cta" className="font-display text-3xl font-bold">
             {cta.title}

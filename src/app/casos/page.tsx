@@ -31,12 +31,12 @@ export default function CasesPage() {
                   tarjeta es clicable, pero el nombre accesible del enlace es
                   solo el nombre del caso, no la tarjeta leída de corrido. */}
               <article
-                className={`relative grid items-center gap-8 rounded-2xl border border-brand-ink/10 bg-white p-6 hover:border-brand-cyan md:p-10 ${
+                className={`relative grid items-center gap-8 rounded-2xl border border-fg/10 bg-surface p-6 hover:border-brand-cyan md:p-10 ${
                   imageIsPortrait ? "md:grid-cols-[1fr_auto]" : "md:grid-cols-2"
                 }`}
               >
                 <div>
-                  <p className="font-display font-medium text-brand-steel">
+                  <p className="font-display font-medium text-fg-muted">
                     {caseStudy.projectType} · {caseStudy.year}
                   </p>
                   <h2 className="mt-2 font-display text-2xl font-bold">
@@ -49,7 +49,7 @@ export default function CasesPage() {
                   </h2>
                   <p className="mt-4 max-w-xl leading-relaxed">{caseStudy.card.summary}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <p aria-hidden="true" className="font-display font-medium text-brand-cyan-text">
+                    <p aria-hidden="true" className="font-display font-medium text-fg-accent">
                       Ver el caso →
                     </p>
                     {/* relative z-10: queda por encima del enlace que cubre la
@@ -57,7 +57,7 @@ export default function CasesPage() {
                     {caseStudy.externalLink && (
                       <ExternalLink
                         href={caseStudy.externalLink.href}
-                        className="relative z-10 text-brand-steel underline underline-offset-4 hover:text-brand-ink"
+                        className="relative z-10 text-fg-muted underline underline-offset-4 hover:text-fg"
                       >
                         {new URL(caseStudy.externalLink.href).hostname}
                       </ExternalLink>
@@ -75,7 +75,7 @@ export default function CasesPage() {
                   className={
                     imageIsPortrait
                       ? "mx-auto h-auto w-full max-w-48 rounded-xl md:max-w-56"
-                      : "h-auto w-full rounded-lg border border-brand-ink/10"
+                      : "h-auto w-full rounded-lg border border-fg/10"
                   }
                 />
               </article>
@@ -86,8 +86,8 @@ export default function CasesPage() {
 
       {/* Producto propio, no caso de cliente: fondo Gris Bruma, sin borde ni
           imagen y con etiqueta, para que la diferencia se vea sin leer. */}
-      <aside aria-labelledby="producto-propio" className="mt-16 rounded-2xl bg-brand-mist p-6 md:p-10">
-        <p className="inline-flex rounded-full bg-white px-4 py-1 font-display font-medium">
+      <aside aria-labelledby="producto-propio" className="mt-16 rounded-2xl bg-surface-muted p-6 md:p-10">
+        <p className="inline-flex rounded-full bg-surface px-4 py-1 font-display font-medium">
           {ownProduct.tag}
         </p>
         <h2 id="producto-propio" className="mt-4 font-display text-2xl font-bold">
@@ -96,7 +96,7 @@ export default function CasesPage() {
         <p className="mt-4 max-w-xl leading-relaxed">{ownProduct.text}</p>
         <Link
           href={ownProduct.href}
-          className="mt-6 inline-flex font-display font-medium text-brand-cyan-text underline underline-offset-4 hover:no-underline"
+          className="mt-6 inline-flex font-display font-medium text-fg-accent underline underline-offset-4 hover:no-underline"
         >
           {ownProduct.label} →
         </Link>

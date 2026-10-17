@@ -103,11 +103,88 @@ Y para el magenta, que se usa como **fondo** de botón con texto blanco encima:
 - Para texto en cian sobre blanco, usar siempre **`#007A8C`**.
 - **Sobre fondo cian `#00B7D0` se escribe en tinta `#0B1F2E` (6,95:1), nunca en
   blanco (2,42:1).** Es la combinación más intuitiva y la que más falla.
-- Nunca magenta sobre cian ni cian sobre tinta.
+- Nunca magenta sobre cian. El cian sobre tinta sí funciona (6,95:1): es el
+  color de los enlaces en el tema oscuro.
 
 Si dudas del contraste de una combinación nueva, mídela antes de usarla. La
 percepción visual no sirve: el blanco sobre cian parece perfectamente legible y
 no lo es.
+
+### Tokens semánticos y tema oscuro
+
+El sitio sigue el tema del sistema con `prefers-color-scheme`: sin interruptor,
+sin JavaScript y sin guardar preferencia.
+
+**Los componentes no usan la paleta para los papeles que cambian con el tema:
+usan tokens semánticos.** Se definen en `src/app/globals.css` dentro de
+`@theme`, y se reasignan una sola vez bajo
+`@media (prefers-color-scheme: dark)`. El cian sigue siendo cian en los dos
+temas; lo que cambia es qué color de la paleta hace cada papel.
+
+| Token | Papel | Claro | Oscuro |
+|---|---|---|---|
+| `surface` | Fondo de página | Blanco | Azul Tinta |
+| `surface-muted` | Secciones y tarjetas atenuadas | Gris Bruma | Tinta Suave |
+| `surface-inverse` | Pie y bandas de contraste | Azul Tinta | Tinta Suave |
+| `surface-inverse-raised` | Tarjetas dentro de una banda | Tinta Suave | Azul Tinta |
+| `fg` | Texto principal | Azul Tinta | Blanco |
+| `fg-muted` | Texto secundario, borde de campo | Gris Acero | Gris Acero Claro |
+| `fg-accent` | Enlaces y texto en cian | Cian Texto | Cian InnovaWebb |
+| `focus` | Indicador de foco | Cian Texto | Cian InnovaWebb |
+| `danger` | Errores de formulario | Rojo Error | Rojo Error Claro |
+
+Reglas de uso:
+
+- **Bordes finos: `border-fg/10`**, no un token propio. Es tinta al 10 % en
+  claro y blanco al 10 % en oscuro.
+- **Se queda en paleta** lo que no cambia de papel: cian de marca en rellenos,
+  bordes, subrayados y viñetas; el magenta del botón; tinta sobre fondo cian.
+- **Dentro de `surface-inverse` el texto es siempre claro** (`text-white`,
+  `text-brand-mist`), porque ese fondo es oscuro en los dos temas. No uses
+  `text-fg` ahí: en oscuro sería blanco, pero en claro sería tinta sobre tinta.
+- **`dark:` solo cuando ningún token lo resuelve**, y con un comentario que
+  diga por qué. Hoy hay un caso: el logo de la cabecera, porque un token de
+  color no puede cambiar un archivo SVG.
+- **Las capturas de producto no se alteran** en oscuro: ni filtros, ni brillo,
+  ni inversión. Llevan `border border-fg/10` para integrarse.
+
+Dos colores de paleta existen solo para el tema oscuro. Tienen el mismo tono que
+su original, con la luminosidad justa para llegar a 5:1 sobre Tinta Suave:
+
+| Token | HEX | Sobre blanco |
+|---|---|---|
+| Gris Acero Claro | `#95A4B3` | 2,55:1 ❌ — nunca en claro |
+| Rojo Error Claro | `#ED8686` | 2,51:1 ❌ — nunca en claro |
+
+#### Contraste — tema oscuro, medido
+
+El tema oscuro tiene dos superficies, Azul Tinta `#0B1F2E` y Tinta Suave
+`#16354A`. **Un color pasa solo si pasa sobre las dos.**
+
+| Color | Sobre tinta | Sobre Tinta Suave | Texto normal | Texto grande |
+|---|---|---|---|---|
+| Blanco `#FFFFFF` | 16,80:1 | 12,79:1 | ✅ | ✅ |
+| Gris Bruma `#F4F8FA` | 15,73:1 | 11,97:1 | ✅ | ✅ |
+| Cian `#00B7D0` | 6,95:1 | 5,29:1 | ✅ | ✅ |
+| Rojo Error Claro `#ED8686` | 6,69:1 | 5,09:1 | ✅ | ✅ |
+| Gris Acero Claro `#95A4B3` | 6,59:1 | 5,02:1 | ✅ | ✅ |
+| Cian Interacción `#0091A6` | 4,48:1 | 3,41:1 | ❌ | ✅ |
+| Magenta `#D81B60` | 3,40:1 | 2,59:1 | ❌ | ❌ |
+| Gris Acero `#5F7285` | 3,39:1 | 2,58:1 | ❌ | ❌ |
+| Cian Texto `#007A8C` | 3,33:1 | 2,53:1 | ❌ | ❌ |
+| Rojo Error `#B91C1C` | 2,60:1 | 1,98:1 | ❌ | ❌ |
+
+**Reglas del tema oscuro:**
+
+- **En oscuro el cian de marca sí es texto**, justo al revés que en claro. Cian
+  Texto `#007A8C`, en cambio, no llega: es un color para fondo claro.
+- **Gris Acero y Rojo Error no sirven sobre fondo oscuro.** Por eso existen sus
+  versiones claras, y por eso los componentes usan `fg-muted` y `danger`.
+- **El foco cambia de color con el tema**: Cian Texto sobre Tinta Suave da
+  2,53:1, por debajo del 3:1 que WCAG pide al indicador de foco.
+- **El magenta nunca es texto** en ningún tema. Como fondo de botón con texto
+  blanco da 4,95:1 en los dos, porque ese contraste no depende de la superficie.
+- La tabla viva de los dos temas está en `/estilos`.
 
 ### Tipografía
 

@@ -14,11 +14,11 @@ function screenshotLayout(image: ProductImage) {
   const isPortrait = image.height > image.width;
   return isPortrait
     ? {
-        className: "mx-auto h-auto w-full max-w-60 rounded-xl border border-brand-ink/10",
+        className: "mx-auto h-auto w-full max-w-60 rounded-xl border border-fg/10",
         sizes: "240px",
       }
     : {
-        className: "h-auto w-full rounded-lg border border-brand-ink/10",
+        className: "h-auto w-full rounded-lg border border-fg/10",
         sizes: "(min-width: 768px) 50vw, 100vw",
       };
 }
@@ -42,7 +42,7 @@ export default function FixtrackProPage() {
             loading="eager"
             className="mb-6"
           />
-          <p className="font-display text-sm font-medium text-brand-steel">{hero.tag}</p>
+          <p className="font-display text-sm font-medium text-fg-muted">{hero.tag}</p>
           <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">
             {hero.title}
           </h1>
@@ -65,7 +65,7 @@ export default function FixtrackProPage() {
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
         <section
           aria-labelledby="alcance"
-          className="grid items-center gap-10 rounded-2xl bg-brand-mist p-6 md:grid-cols-2 md:p-10"
+          className="grid items-center gap-10 rounded-2xl bg-surface-muted p-6 md:grid-cols-2 md:p-10"
         >
           <div>
             <h2 id="alcance" className="font-display text-3xl font-bold">
@@ -76,7 +76,7 @@ export default function FixtrackProPage() {
               {overview.modules.map((module) => (
                 <li
                   key={module}
-                  className="rounded-full border border-brand-ink/10 bg-white px-4 py-1 font-display text-sm font-medium"
+                  className="rounded-full border border-fg/10 bg-surface px-4 py-1 font-display text-sm font-medium"
                 >
                   {module}
                 </li>
@@ -90,13 +90,13 @@ export default function FixtrackProPage() {
             height={overview.image.height}
             alt={overview.image.alt}
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="h-auto w-full rounded-xl border border-brand-ink/10 shadow-lg shadow-brand-ink/10"
+            className="h-auto w-full rounded-xl border border-fg/10 shadow-lg shadow-brand-ink/10"
           />
         </section>
       </div>
 
       {/* 2. El problema */}
-      <section aria-labelledby="problema" className="bg-brand-mist">
+      <section aria-labelledby="problema" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
           <h2 id="problema" className="font-display text-3xl font-bold">
             {problem.title}
@@ -114,7 +114,7 @@ export default function FixtrackProPage() {
           </figure>
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {problem.costs.map((cost) => (
-              <li key={cost} className="rounded-lg bg-white p-6 leading-relaxed">
+              <li key={cost} className="rounded-lg bg-surface p-6 leading-relaxed">
                 {cost}
               </li>
             ))}
@@ -132,7 +132,7 @@ export default function FixtrackProPage() {
         <dl className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
           {stats.items.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse border-t-4 border-brand-cyan pt-4">
-              <dt className="mt-2 text-brand-steel">{stat.label}</dt>
+              <dt className="mt-2 text-fg-muted">{stat.label}</dt>
               <dd className="font-display text-4xl font-bold">{stat.value}</dd>
             </div>
           ))}
@@ -140,7 +140,7 @@ export default function FixtrackProPage() {
       </section>
 
       {/* 4. Cómo funciona */}
-      <section aria-labelledby="como-funciona" className="bg-brand-mist">
+      <section aria-labelledby="como-funciona" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
           <h2 id="como-funciona" className="font-display text-3xl font-bold">
             {steps.title}
@@ -151,7 +151,7 @@ export default function FixtrackProPage() {
               return (
                 <li key={step.title} className="grid items-center gap-8 md:grid-cols-2">
                   <div>
-                    <p className="font-display text-sm font-medium text-brand-steel">
+                    <p className="font-display text-sm font-medium text-fg-muted">
                       Paso {index + 1}
                     </p>
                     <h3 className="mt-2 font-display text-2xl font-bold">{step.title}</h3>
@@ -183,7 +183,7 @@ export default function FixtrackProPage() {
           {features.items.map((feature) => (
             <article
               key={feature.title}
-              className={`rounded-lg border border-brand-ink/10 p-6 ${
+              className={`rounded-lg border border-fg/10 p-6 ${
                 feature.images.length > 1 ? "md:col-span-2" : ""
               }`}
             >
@@ -204,7 +204,7 @@ export default function FixtrackProPage() {
                           className={layout.className}
                         />
                         {image.caption && (
-                          <figcaption className="mt-2 text-center text-sm text-brand-steel">
+                          <figcaption className="mt-2 text-center text-sm text-fg-muted">
                             {image.caption}
                           </figcaption>
                         )}
@@ -219,13 +219,13 @@ export default function FixtrackProPage() {
       </section>
 
       {/* 6. Redacción asistida con IA */}
-      <section aria-labelledby="ia" className="bg-brand-ink text-white">
+      <section aria-labelledby="ia" className="bg-surface-inverse text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
           <h2 id="ia" className="font-display text-3xl font-bold">
             {ai.title}
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-mist">{ai.intro}</p>
-          {/* El cian va solo en el borde: texto cian sobre tinta está prohibido. */}
+          {/* El cian va solo en el borde: en la banda, todo el texto va en claro. */}
           <blockquote className="mt-10 border-l-4 border-brand-cyan pl-6 font-display text-2xl font-medium leading-snug">
             <p>«{ai.quote}»</p>
           </blockquote>
@@ -234,7 +234,7 @@ export default function FixtrackProPage() {
             {ai.decisions.map((decision) => (
               <li
                 key={decision}
-                className="rounded-lg bg-brand-ink-soft p-6 text-lg leading-relaxed text-brand-mist"
+                className="rounded-lg bg-surface-inverse-raised p-6 text-lg leading-relaxed text-brand-mist"
               >
                 {decision}
               </li>
@@ -254,7 +254,7 @@ export default function FixtrackProPage() {
           </blockquote>
           <figcaption className="mt-4">
             <p className="font-bold">{testimonial.author}</p>
-            <p className="text-brand-steel">
+            <p className="text-fg-muted">
               {testimonial.role}, {testimonial.company}
             </p>
           </figcaption>
@@ -264,12 +264,12 @@ export default function FixtrackProPage() {
       {/* 8. Tecnología */}
       <section
         aria-labelledby="tecnologia"
-        className="mx-auto max-w-6xl border-t border-brand-ink/10 px-4 py-12 sm:px-8"
+        className="mx-auto max-w-6xl border-t border-fg/10 px-4 py-12 sm:px-8"
       >
-        <h2 id="tecnologia" className="font-display text-sm font-medium uppercase tracking-widest text-brand-steel">
+        <h2 id="tecnologia" className="font-display text-sm font-medium uppercase tracking-widest text-fg-muted">
           {technology.title}
         </h2>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-brand-steel">
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-fg-muted">
           {technology.items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -277,7 +277,7 @@ export default function FixtrackProPage() {
       </section>
 
       {/* 9. Llamada a la acción */}
-      <section aria-labelledby="cta" className="bg-brand-mist">
+      <section aria-labelledby="cta" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-8">
           <h2 id="cta" className="font-display text-3xl font-bold">
             {cta.title}

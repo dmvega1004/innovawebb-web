@@ -55,7 +55,7 @@ export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8 md:py-20">
       <h1 className="font-display text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
-      <p className="mt-6 text-lg text-brand-steel">
+      <p className="mt-6 text-lg text-fg-muted">
         {lastUpdated.label} {lastUpdated.value}
       </p>
 
@@ -63,10 +63,10 @@ export default function PrivacyPage() {
         <section
           key={section.id}
           aria-labelledby={section.id}
-          className="mt-12 border-t border-brand-ink/10 pt-8"
+          className="mt-12 border-t border-fg/10 pt-8"
         >
           <h2 id={section.id} className="font-display text-2xl font-bold">
-            <span className="text-brand-steel">{index + 1} · </span>
+            <span className="text-fg-muted">{index + 1} · </span>
             {section.title}
           </h2>
           <div className="mt-4 space-y-4 text-lg leading-relaxed">

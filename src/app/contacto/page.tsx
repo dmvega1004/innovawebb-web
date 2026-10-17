@@ -31,13 +31,13 @@ export default function ContactPage() {
             <dl className="mt-6 space-y-4 text-lg">
               {channels.items.map((channel) => (
                 <div key={channel.label}>
-                  <dt className="text-brand-steel">{channel.label}</dt>
+                  <dt className="text-fg-muted">{channel.label}</dt>
                   <dd className="font-bold">
                     {/* Enlaces externos (wa.me, mailto): <a>, no next/link. */}
                     {channel.href ? (
                       <a
                         href={channel.href}
-                        className="break-words text-brand-cyan-text underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-brand-ink"
+                        className="break-words text-fg-accent underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-fg"
                       >
                         {channel.value}
                       </a>
@@ -50,7 +50,7 @@ export default function ContactPage() {
             </dl>
           </section>
 
-          <section aria-labelledby="despues" className="rounded-lg bg-brand-mist p-6">
+          <section aria-labelledby="despues" className="rounded-lg bg-surface-muted p-6">
             <h2 id="despues" className="font-display text-3xl font-bold">
               {nextSteps.title}
             </h2>
@@ -70,7 +70,7 @@ export default function ContactPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 border-t border-brand-ink/10 pt-6 text-lg leading-relaxed">
+            <p className="mt-6 border-t border-fg/10 pt-6 text-lg leading-relaxed">
               {nextSteps.closing}
             </p>
           </section>
