@@ -1,8 +1,10 @@
 import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { caseStudies, casesIndex } from "@/content/casos";
+import { whatsappMessages } from "@/content/whatsapp";
 import { isPortrait } from "@/lib/image-orientation";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -101,6 +103,7 @@ export default function CasesPage() {
           {ownProduct.label} →
         </Link>
       </aside>
+      <WhatsAppButton message={whatsappMessages.cases} />
     </div>
   );
 }

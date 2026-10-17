@@ -1,6 +1,8 @@
 import type { ResolvingMetadata } from "next";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { privacyPage, type LegalBlock } from "@/content/privacidad";
+import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata(_props: PageProps<"/privacidad">, parent: ResolvingMetadata) {
@@ -74,6 +76,7 @@ export default function PrivacyPage() {
           </div>
         </section>
       ))}
+      <WhatsAppButton message={whatsappMessages.privacy} />
     </article>
   );
 }

@@ -15,6 +15,12 @@
      y si el error compartiera color con el botón de enviar se confundirían. */
   --color-error: #B91C1C;
 
+  /* Solo para el botón flotante de WhatsApp. Excepción deliberada a la paleta:
+     el verde es lo que hace reconocible el botón al instante. Tampoco lleva el
+     prefijo brand, porque es el color de otra marca. Glifo en tinta (8,47:1),
+     nunca en blanco (1,98:1). */
+  --color-whatsapp: #25D366;
+
   /* Solo para el tema oscuro. Mismo tono que su original, con la luminosidad
      justa para llegar a 5:1 sobre Tinta Suave, la superficie oscura más clara.
      Sobre blanco no sirven: son demasiado claros para ser texto. */

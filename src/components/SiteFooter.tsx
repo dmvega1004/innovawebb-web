@@ -67,8 +67,12 @@ export function SiteFooter() {
         </div>
       </div>
 
+      {/* pb-24 deja sitio al botón flotante de WhatsApp para que, al llegar al
+          final, no tape los datos legales ni la política de privacidad. Desde
+          xl el contenido ya no llega a la esquina y vuelve el padding normal.
+          En /contacto no hay botón y el hueco sobra, pero es solo espacio. */}
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-brand-mist sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 pt-6 pb-24 text-sm text-brand-mist sm:flex-row sm:justify-between sm:px-8 xl:pb-6">
           {/* Datos legales sin dirección: el domicilio es particular. */}
           <div>
             <p>© {currentYear} InnovaWebb</p>

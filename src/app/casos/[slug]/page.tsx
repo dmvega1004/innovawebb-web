@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseBlockContent } from "@/components/CaseBlockContent";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { caseStudies, getCaseStudy } from "@/content/casos";
+import { caseMessage } from "@/content/whatsapp";
 import { isPortrait } from "@/lib/image-orientation";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -127,6 +129,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/casos/[slug]
           </Link>
         </div>
       </section>
+      <WhatsAppButton message={caseMessage(caseStudy.name)} />
     </>
   );
 }
