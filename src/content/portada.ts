@@ -1,9 +1,10 @@
 // Contenido de la portada, separado de la presentación.
 // Fuente: content/borradores/portada.md.
 
-import { contactPhone, whatsappUrl } from "@/content/contacto";
+import { contactPhone, whatsappUrlWithText } from "@/content/contacto";
 import type { RichText } from "@/content/rich-text";
 import { getStartingPrice, servicesPage } from "@/content/servicios";
+import { whatsappMessages } from "@/content/whatsapp";
 
 export type HomeLink = { label: string; href: string };
 
@@ -220,6 +221,6 @@ export const homePage: HomePage = {
     title: "Empecemos por el diagnóstico. Es gratis.",
     text: "Escríbenos y en pocos días tendrás un informe con el estado real de tu operación y una recomendación concreta de por dónde empezar. Sin compromiso y sin discurso de venta — aunque la conclusión sea que todavía no nos necesitas.",
     primary: { label: "Pide un diagnóstico", href: "/contacto" },
-    whatsapp: { label: `WhatsApp ${contactPhone}`, href: whatsappUrl },
+    whatsapp: { label: `WhatsApp ${contactPhone}`, href: whatsappUrlWithText(whatsappMessages.home) },
   },
 };

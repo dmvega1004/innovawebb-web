@@ -1,7 +1,9 @@
 import type { ResolvingMetadata } from "next";
 import Link from "next/link";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { processPage } from "@/content/proceso";
+import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata(_props: PageProps<"/proceso">, parent: ResolvingMetadata) {
@@ -106,6 +108,7 @@ export default function ProcessPage() {
           </Link>
         </div>
       </section>
+      <WhatsAppButton message={whatsappMessages.process} />
     </>
   );
 }

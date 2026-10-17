@@ -2,6 +2,8 @@
 // formulario, separado de la presentación y de la lógica de envío.
 // Fuente: content/borradores/contacto.md.
 
+import { whatsappMessages } from "@/content/whatsapp";
+
 export type ContactLink = { label: string; href: string };
 
 // Fuente única del correo, el teléfono y la ciudad: /nosotros, /privacidad,
@@ -14,6 +16,16 @@ export const contactCity = "Bucaramanga, Santander";
 // wa.me exige el número solo con dígitos: sin «+», sin espacios. Se calcula
 // del visible para que el enlace no pueda quedarse con un número viejo.
 export const whatsappUrl = `https://wa.me/${contactPhone.replace(/\D/g, "")}`;
+
+// El mismo enlace con el mensaje ya escrito. encodeURIComponent convierte los
+// espacios, tildes y comas en algo que una URL puede llevar.
+export function whatsappUrlWithText(text: string): string {
+  return `${whatsappUrl}?text=${encodeURIComponent(text)}`;
+}
+
+// En /contacto no hay botón flotante: los enlaces de WhatsApp de la página
+// llevan su propio mensaje para que la medición siga completa.
+const contactWhatsappUrl = whatsappUrlWithText(whatsappMessages.contact);
 
 // Valores del selector «¿Qué necesitas?». El value viaja en el formulario y lo
 // valida el esquema; el label es lo que ve el visitante y lo que llega en el aviso.
@@ -83,12 +95,12 @@ export const contactPage = {
     text: "Te respondemos en menos de 24 horas hábiles al correo que nos dejaste. Si es urgente, escríbenos por WhatsApp y lo vemos de una vez.",
   },
 
-  whatsapp: { label: "Escribir por WhatsApp", href: whatsappUrl },
+  whatsapp: { label: "Escribir por WhatsApp", href: contactWhatsappUrl },
 
   channels: {
     title: "O escríbenos directo",
     items: [
-      { label: "WhatsApp", value: contactPhone, href: whatsappUrl },
+      { label: "WhatsApp", value: contactPhone, href: contactWhatsappUrl },
       {
         label: "Correo",
         value: contactEmail,

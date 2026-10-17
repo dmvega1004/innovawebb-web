@@ -1,8 +1,10 @@
 import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { homePage } from "@/content/portada";
+import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata(_props: PageProps<"/">, parent: ResolvingMetadata) {
@@ -227,6 +229,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <WhatsAppButton message={whatsappMessages.home} />
     </>
   );
 }

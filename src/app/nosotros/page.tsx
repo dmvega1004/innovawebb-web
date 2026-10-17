@@ -1,8 +1,10 @@
 import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { aboutPage, type AnswerBlock } from "@/content/nosotros";
+import { whatsappMessages } from "@/content/whatsapp";
 import { isPortrait } from "@/lib/image-orientation";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -220,6 +222,7 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
+      <WhatsAppButton message={whatsappMessages.about} />
     </>
   );
 }

@@ -76,6 +76,28 @@ El error típico es usar el color de marca en todo; el cian pierde fuerza si cub
 media pantalla, y si el magenta aparece dos veces en una pantalla ya no señala
 nada.
 
+### Excepción explicada: el verde de WhatsApp
+
+El botón flotante de WhatsApp usa **`#25D366`** (`bg-whatsapp`), un color que
+no es de la marca. Es una decisión deliberada, no un descuido: la función del
+botón es que se reconozca al instante, y nadie duda de qué hace un círculo verde
+con ese glifo. En tinta o en cian sería un botón más que hay que leer.
+
+La excepción es estrecha:
+
+- **Solo en `WhatsAppButton`.** Los demás enlaces a WhatsApp (pie, cierres,
+  `/contacto`) siguen con los colores del sitio.
+- **No es un segundo acento.** El magenta sigue siendo la única acción
+  principal de cada pantalla.
+- **Glifo en tinta, nunca en blanco**: tinta sobre verde da 8,47:1; blanco
+  sobre verde, 1,98:1.
+- **Anillo de 2 px en tinta** en los dos temas. Sobre fondo claro el verde solo
+  da 1,98:1 contra el blanco, y el anillo es lo que delimita el botón
+  (16,80:1); sobre fondo oscuro el borde verde/tinta ya da 8,47:1.
+- **Cada página le pasa su mensaje precargado** (`src/content/whatsapp.ts`).
+  Es la medición del sitio: el primer mensaje dice desde qué página llegó la
+  persona. Una página nueva necesita su mensaje propio.
+
 ### Contraste — reglas verificadas
 
 Medidas reales de contraste WCAG sobre blanco. El mínimo AA es **4,5:1** para

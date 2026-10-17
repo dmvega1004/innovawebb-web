@@ -1,7 +1,9 @@
 import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { fixtrackPro, type ProductImage } from "@/content/productos/fixtrack-pro";
+import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata(_props: PageProps<"/productos/fixtrack-pro">, parent: ResolvingMetadata) {
@@ -303,6 +305,7 @@ export default function FixtrackProPage() {
           </Link>
         </div>
       </section>
+      <WhatsAppButton message={whatsappMessages.fixtrack} />
     </>
   );
 }

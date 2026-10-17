@@ -1,7 +1,9 @@
 import type { ResolvingMetadata } from "next";
 import Link from "next/link";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { getStartingPrice, servicesPage } from "@/content/servicios";
+import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata(_props: PageProps<"/servicios">, parent: ResolvingMetadata) {
@@ -237,6 +239,7 @@ export default function ServicesPage() {
           </Link>
         </div>
       </section>
+      <WhatsAppButton message={whatsappMessages.services} />
     </>
   );
 }
