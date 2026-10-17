@@ -15,3 +15,13 @@ export const mainNavLinks: NavLink[] = [
   { href: "/nosotros", label: "Nosotros" },
   { href: "/contacto", label: "Contacto" },
 ];
+
+// Para reutilizar el nombre de una página del menú en otro sitio (las migas de
+// pan) sin escribirlo dos veces. Si la ruta no existe, el build falla.
+export function getNavLink(href: string): NavLink {
+  const link = mainNavLinks.find((navLink) => navLink.href === href);
+  if (!link) {
+    throw new Error(`No hay un enlace de navegación para ${href}`);
+  }
+  return link;
+}

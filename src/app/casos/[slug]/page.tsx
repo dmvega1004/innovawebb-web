@@ -5,10 +5,13 @@ import { notFound } from "next/navigation";
 import { CaseBlockContent } from "@/components/CaseBlockContent";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { ExternalLink } from "@/components/ui/ExternalLink";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { caseStudies, getCaseStudy } from "@/content/casos";
 import { caseMessage } from "@/content/whatsapp";
 import { isPortrait } from "@/lib/image-orientation";
 import { pageMetadata } from "@/lib/metadata";
+import { getNavLink } from "@/lib/navigation";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 // Al compilar, Next.js llama a esta función y genera un HTML por cada slug.
 export function generateStaticParams() {
@@ -129,6 +132,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/casos/[slug]
           </Link>
         </div>
       </section>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          getNavLink("/casos"),
+          { href: `/casos/${caseStudy.slug}`, label: caseStudy.name },
+        ])}
+      />
       <WhatsAppButton message={caseMessage(caseStudy.name)} />
     </>
   );

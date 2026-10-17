@@ -2,9 +2,11 @@ import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { fixtrackPro, type ProductImage } from "@/content/productos/fixtrack-pro";
 import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export function generateMetadata(_props: PageProps<"/productos/fixtrack-pro">, parent: ResolvingMetadata) {
   return pageMetadata({ ...fixtrackPro.metadata, path: "/productos/fixtrack-pro" }, parent);
@@ -305,6 +307,7 @@ export default function FixtrackProPage() {
           </Link>
         </div>
       </section>
+      <JsonLd data={breadcrumbJsonLd([{ href: "/productos/fixtrack-pro", label: "FixTrack Pro" }])} />
       <WhatsAppButton message={whatsappMessages.fixtrack} />
     </>
   );

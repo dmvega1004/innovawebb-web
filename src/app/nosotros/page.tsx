@@ -2,11 +2,14 @@ import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { aboutPage, type AnswerBlock } from "@/content/nosotros";
 import { whatsappMessages } from "@/content/whatsapp";
 import { isPortrait } from "@/lib/image-orientation";
 import { pageMetadata } from "@/lib/metadata";
+import { getNavLink } from "@/lib/navigation";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export function generateMetadata(_props: PageProps<"/nosotros">, parent: ResolvingMetadata) {
   return pageMetadata({ ...aboutPage.metadata, path: "/nosotros" }, parent);
@@ -222,6 +225,7 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
+      <JsonLd data={breadcrumbJsonLd([getNavLink("/nosotros")])} />
       <WhatsAppButton message={whatsappMessages.about} />
     </>
   );

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Lato, Poppins } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { sharedOpenGraph } from "@/lib/metadata";
 import { siteUrl } from "@/lib/site";
+import { businessJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -55,6 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${poppins.variable} ${lato.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Quién es InnovaWebb, en todas las páginas. Ver src/lib/structured-data.ts. */}
+        <JsonLd data={businessJsonLd()} />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
