@@ -15,6 +15,8 @@ recuerdes por qué tomaste una decisión.
 |---|---|
 | [`fase-0-entorno.md`](./fase-0-entorno.md) | Entorno de desarrollo y creación del proyecto |
 | [`fase-1-sitio.md`](./fase-1-sitio.md) | Sitio institucional: plan, sprints y conceptos |
+| [`fase-1-repaso-y-metodo.md`](./fase-1-repaso-y-metodo.md) | Repaso completo de la F1, método de apuntes, autoevaluación y material externo |
+| [`fase-2-contenido.md`](./fase-2-contenido.md) | Que te encuentren: SEO local, datos estructurados, blog y modo oscuro |
 | [`infraestructura.md`](./infraestructura.md) | Dominio, cuentas y servicios contratados |
 | [`errores-comunes.md`](./errores-comunes.md) | Cómo leer errores + catálogo de los ya resueltos |
 | `_plantilla-apuntes.md` | Plantilla para tus apuntes diarios |

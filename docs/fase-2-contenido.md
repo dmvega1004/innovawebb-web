@@ -1,0 +1,423 @@
+# Fase 2 · Que te encuentren
+
+**Estado:** en curso · iniciada el 16 de octubre de 2026
+**Objetivo:** que alguien en Santander que necesita lo que vendes **encuentre
+InnovaWebb en Google** sin que tú le hayas escrito primero.
+
+---
+
+## Por qué esta fase y no otra
+
+Al cerrar la fase 1 tienes un sitio técnicamente impecable: nueve páginas, 97
+de mínimo en Lighthouse, 100 en accesibilidad, sitemap, metadatos y tarjetas
+para compartir.
+
+Y **cero visitas**.
+
+Un sitio que nadie encuentra es un folleto caro. La fase 1 construyó el
+escaparate; la fase 2 pone el escaparate en una calle por la que pasa gente.
+
+> **La diferencia que ordena toda la fase:** la fase 1 se medía con Lighthouse,
+> que es un laboratorio y responde «¿está bien construido?». La fase 2 se mide
+> con Search Console, que es el mundo real y responde «¿alguien lo ve?».
+> Son preguntas distintas y la primera no implica la segunda.
+
+---
+
+## Criterio de cierre
+
+La fase termina cuando se cumplen estas seis condiciones:
+
+- [ ] **Google Search Console** verificado para `innovawebb.com`, con el sitemap
+      enviado y aceptado
+- [ ] **Las nueve páginas indexadas**, comprobado en el informe de cobertura
+- [ ] **Perfil de Google Business publicado y verificado**, configurado como
+      negocio de área de servicio (sin dirección pública)
+- [ ] **Datos estructurados** de organización y negocio local, validados sin
+      errores en la herramienta de Google
+- [ ] **El blog funcionando** con al menos **cuatro artículos publicados**
+- [ ] **Modo oscuro** implementado, con contraste verificado en ambos temas
+
+### Lo que deliberadamente NO es criterio de cierre
+
+**Posiciones en Google ni número de visitas.**
+
+No porque no importen, sino porque **no dependen de ti en el plazo de una
+fase**. Un dominio registrado hace dos semanas no compite todavía; el
+posicionamiento tarda meses y depende de factores que no controlas.
+
+Poner «aparecer primero en Google» como criterio de cierre sería repetir el
+error del LCP de la fase 1: fijar un número antes de entender el terreno, y
+después tener que moverlo.
+
+Lo que sí controlas es **estar correctamente presentado y medido**. Eso es lo
+que se exige aquí.
+
+### Nota sobre los datos de campo
+
+Al cerrar la fase 1 quedó escrito que el criterio de rendimiento pasaría a los
+datos de campo de Core Web Vitals, vía Search Console.
+
+**Se mantiene como herramienta de observación, no como condición de cierre.**
+Los datos de campo vienen de CrUX, que necesita un mínimo de visitantes reales
+para reportar. Con el tráfico actual es probable que el informe aparezca vacío
+durante meses. Exigir un dato que puede no existir no es un criterio: es una
+trampa.
+
+---
+
+## Los sprints
+
+| Sprint | Qué se construye | Qué aprendes |
+|---|---|---|
+| **2.1** | Search Console y Google Business Profile | Indexación, verificación de dominio, SEO local |
+| **2.2** | Modo oscuro | Tokens por tema, `prefers-color-scheme`, contraste doble |
+| **2.3** | Datos estructurados (JSON-LD) | Schema.org, cómo lee Google una página |
+| **2.4** | Páginas de intención comercial local | Intención de búsqueda, canibalización, enlazado interno |
+| **2.5** | Infraestructura del blog en MDX | MDX, rutas dinámicas con contenido, RSS |
+| **2.6** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots |
+| **2.7** | Medición y cierre | Leer Search Console, decidir con datos |
+
+### Por qué este orden
+
+**2.1 primero porque tiene reloj.** Entre que envías el sitemap y Google
+indexa pasan días o semanas. Cuanto antes arranque ese proceso, más datos
+tendrás al final de la fase para decidir.
+
+**2.2 antes que las páginas nuevas.** El modo oscuro toca el estilo de todo el
+sitio. Implementarlo con nueve páginas es trabajo acotado; implementarlo
+después de añadir páginas de servicio y artículos significa verificar el
+contraste en el doble de superficie. **Primero el sistema, luego lo que se
+construye sobre él** — es la misma lógica por la que en la fase 1 el sistema de
+diseño fue el sprint 1.2 y no el 1.6.
+
+**2.3 antes que el contenido** por la misma razón: los datos estructurados son
+un patrón que las páginas nuevas van a heredar.
+
+---
+
+## Conceptos de la fase
+
+### Indexado no es posicionado
+
+Son dos cosas distintas y confundirlas lleva a diagnósticos equivocados.
+
+- **Indexado**: Google conoce tu página y la tiene en su base de datos. Es
+  binario: está o no está. Lo compruebas en Search Console.
+- **Posicionado**: Google decide mostrarla, y en qué puesto, cuando alguien
+  busca algo. Es gradual y compite con todos los demás.
+
+Si no estás indexado, no hay nada que discutir sobre posiciones. Por eso la
+fase empieza por ahí.
+
+### Negocio de área de servicio
+
+Google Business Profile está pensado para negocios con local: una tienda, un
+consultorio, un restaurante. Pide una dirección y la publica en el mapa.
+
+Tú trabajas desde un domicilio particular, y **esa dirección no se publica
+nunca**. Google contempla este caso: los **negocios de área de servicio**
+declaran las zonas donde atienden y mantienen la dirección oculta.
+
+Es la configuración correcta para ti, y hay que elegirla **al crear el perfil**.
+Cambiarla después es más engorroso.
+
+### Datos estructurados
+
+Una página web le dice al navegador cómo pintar el contenido, pero no le dice
+a Google **qué significa**. Para un buscador, «InnovaWebb» es una palabra; no
+sabe que es el nombre de una empresa, ni dónde opera, ni qué vende.
+
+Los datos estructurados son un bloque de datos en formato JSON-LD, invisible
+para el visitante, que declara eso de forma explícita: esto es una
+organización, se llama así, atiende en esta zona, estos son sus servicios.
+
+No garantizan mejor posición. Lo que hacen es eliminar ambigüedad, y permiten
+que Google muestre resultados enriquecidos.
+
+### Intención de búsqueda
+
+Quien escribe «qué es Next.js» y quien escribe «desarrollo web Bucaramanga
+precio» no quieren lo mismo. El primero aprende; el segundo compra.
+
+**Una página solo posiciona si responde a la intención de quien busca.** Un
+artículo técnico excelente no va a traerte clientes si tus clientes no buscan
+eso. Y una página comercial no va a posicionar para una búsqueda informativa.
+
+Esta distinción decide qué se escribe en el sprint 2.4 y qué en el 2.6, y es la
+razón por la que el blog y las páginas de servicio son cosas separadas.
+
+### Canibalización
+
+Si dos páginas tuyas compiten por la misma búsqueda, Google no sabe cuál
+mostrar y ninguna de las dos posiciona bien. Es un error común al crear páginas
+por ciudad: terminas con cinco páginas casi idénticas peleando entre sí.
+
+La regla: **una intención, una página.** Si no puedes explicar en una frase qué
+busca alguien que debería llegar a esa página y no a otra, esa página no debe
+existir.
+
+---
+
+## Lo que hace falta de tu parte
+
+| Qué | Para qué | Cuándo |
+|---|---|---|
+| **Zona de cobertura real**: ¿solo Bucaramanga y su área metropolitana, todo Santander, toda Colombia? | Configurar el área de servicio en Google Business | Sprint 2.1 |
+| **Horario de atención** | Perfil de Google Business | Sprint 2.1 |
+| **Acceso a Search Console** con la cuenta de InnovaWebb | Verificar el dominio | Sprint 2.1 |
+| **Qué te preguntan los clientes** antes de contratar, con sus palabras | Páginas de intención comercial y preguntas frecuentes | Sprint 2.4 |
+| **Tus apuntes de `docs/apuntes/`** | Materia prima de los artículos | Sprint 2.6 |
+| **Logo en formato cuadrado** y una imagen de portada | Perfil de Google Business | Sprint 2.1 |
+
+### Sobre los artículos
+
+Te comprometiste a **dos a cuatro al mes**. Es un ritmo ambicioso para alguien
+que además desarrolla, y la mayoría de los blogs de agencia mueren en el cuarto
+artículo.
+
+La forma de que sea sostenible: **no empezar de cero cada vez**. Ya escribes.
+`docs/apuntes/` tiene tu diario de aprendizaje y `docs/casos/` las notas
+internas de cada proyecto. De ahí salen artículos con una reescritura, no con
+una investigación.
+
+> **Regla:** un artículo que no salga de algo que ya hiciste probablemente no
+> deberías escribirlo. No tienes tiempo de investigar temas ajenos, y lo que te
+> diferencia es justamente que escribes sobre lo que construiste.
+
+---
+
+## Pendientes heredados de la fase 1
+
+- [ ] **Brochure**: página 3 dice «por encima de 90», debe decir 97. Y el
+      documento trata de usted mientras el sitio tutea
+- [ ] **Política de privacidad**: revisión por un abogado **antes de la fase 3**
+- [ ] **Imágenes de Open Graph por caso**: hoy las nueve páginas comparten la
+      misma tarjeta. `opengraph-image.tsx` dentro de `casos/[slug]` permitiría
+      una por caso
+- [ ] **Retrato de David** para el bloque firmado de `/nosotros`. El diseño ya
+      lo admite sin rediseñar
+- [ ] **Autorización del socio y del desarrollador** para publicar sus nombres
+      en `/nosotros`
+
+---
+
+## Sprint 2.1 · Search Console y Google Business Profile
+
+**Este sprint casi no tiene código.** Es trabajo tuyo en dos paneles web, y eso
+es intencional: de nada sirve escribir más páginas si Google no sabe que
+existen las que ya tienes.
+
+Son dos partes independientes. La A no tiene ninguna contrapartida; la B exige
+una decisión tuya antes de empezar.
+
+---
+
+### Parte A · Google Search Console
+
+Search Console es el panel donde Google te dice qué sabe de tu sitio: qué
+páginas indexó, cuáles no y por qué, qué búsquedas te muestran y qué errores
+encuentra. Es gratis y es la única fuente fiable sobre tu presencia en Google.
+
+#### A1 · Crear la propiedad
+
+1. Entra a `search.google.com/search-console` con `innovawebb.info@gmail.com`
+2. **Add property**
+3. Elige **Domain**, no «URL prefix»
+
+> **Por qué «Domain» y no «URL prefix»:** la propiedad de dominio cubre `http`
+> y `https`, con y sin `www`, y todos los subdominios, en una sola propiedad.
+> La de prefijo solo cubre exactamente la URL que escribas, así que
+> `innovawebb.com` y `www.innovawebb.com` serían dos propiedades distintas con
+> datos separados. Se verifica por DNS, que es justo lo que sabes hacer.
+
+4. Escribe `innovawebb.com`
+
+#### A2 · Verificar por DNS
+
+Google te da un registro TXT del tipo
+`google-site-verification=xxxxxxxxxxxx`.
+
+En Porkbun, en `innovawebb.com`:
+
+| Campo | Valor |
+|---|---|
+| Tipo | TXT |
+| Host | *(vacío — la raíz del dominio)* |
+| Value | `google-site-verification=…` tal cual te lo dé Google |
+
+Es el mismo procedimiento que ya hiciste dos veces: para verificar el dominio
+en Resend y para la recuperación de la cuenta de Vercel.
+
+Espera unos minutos y comprueba desde tu terminal antes de darle a verificar:
+
+```bash
+dig +short TXT innovawebb.com
+```
+
+Debe aparecer entre las líneas. Entonces vuelve a Google y pulsa **Verify**.
+
+#### A3 · Enviar el sitemap
+
+1. Menú lateral → **Sitemaps**
+2. Escribe `sitemap.xml` en el campo
+3. **Submit**
+
+Debe quedar en estado *Success* y detectar **10 URLs**. Si dice otro número,
+algo no cuadra con lo que construimos en el sprint 1.8.
+
+#### A4 · Pedir indexación de las páginas clave
+
+La indexación automática tarda. Puedes acelerarla pidiéndola a mano para las
+páginas que más te importan.
+
+En la barra superior (**Inspect any URL**), una por una:
+
+```
+https://innovawebb.com
+https://innovawebb.com/servicios
+https://innovawebb.com/contacto
+```
+
+Para cada una: pega la URL → espera el análisis → **Request indexing**.
+
+No lo hagas con las nueve. Google limita las peticiones diarias y el resto se
+indexa solo a partir del sitemap.
+
+#### A5 · Qué revisar después, y cuándo
+
+**No esperes datos mañana.** Search Console tarda días en poblar los informes.
+
+| Cuándo | Qué mirar |
+|---|---|
+| A las 48 horas | Que el sitemap siga en *Success* |
+| A la semana | **Pages** (cobertura): cuántas indexadas y cuántas no, con el motivo |
+| A las 2–4 semanas | **Performance**: primeras impresiones y búsquedas |
+| Cuando aparezca | **Core Web Vitals**: puede tardar meses o no aparecer, por falta de tráfico |
+
+---
+
+### Parte B · Google Business Profile
+
+#### ⚠️ La decisión que hay que tomar antes de empezar
+
+Para verificar un perfil, **Google necesita una dirección física real**. No
+acepta apartados de correo ni oficinas virtuales. La tuya es un domicilio
+particular.
+
+Hay que separar dos cosas que hasta ahora íbamos juntando:
+
+| | |
+|---|---|
+| **Publicar la dirección** | ❌ Nunca. Ni en el sitio, ni en el brochure, ni en el perfil público |
+| **Dársela a Google para verificar** | ✅ Es inevitable, y queda **oculta** al público si configuras el perfil como negocio de área de servicio |
+
+Y hay algo más que debes saber de antemano: la verificación suele hacerse **por
+vídeo**, y a un negocio en domicilio pueden pedirle grabar la señalización de
+la calle, el número de la casa y la entrada. Es privado —solo lo ve el equipo
+de verificación de Google— pero es real y conviene que no te pille por
+sorpresa.
+
+**Si no quieres pasar por ahí**, el sprint se queda en la Parte A. Pierdes el
+bloque de resultados locales de Google, que es el más visible para búsquedas
+tipo «desarrollo web Bucaramanga», pero el SEO orgánico sigue funcionando.
+Es una decisión legítima.
+
+#### B1 · Crear el perfil
+
+1. `business.google.com` → **Add business**
+2. Nombre: **InnovaWebb**
+   > Exactamente así, sin añadir servicios ni ciudad. Nombres tipo «InnovaWebb
+   > — Desarrollo Web Bucaramanga» violan las normas de Google y son causa
+   > frecuente de suspensión.
+3. **Categoría principal** — la que más pesa en el posicionamiento local.
+   Recomendación: **Diseñador de sitios web**, porque es lo que más busca tu
+   comprador. «Empresa de software» describe mejor lo que haces, pero casi
+   nadie lo escribe en Google.
+4. **Categorías secundarias**: empresa de software, servicio de diseño,
+   consultor informático — las que encajen.
+
+#### B2 · La configuración crítica
+
+Cuando pregunte **«¿Quieres añadir una ubicación que los clientes puedan
+visitar?»** → responde **NO**.
+
+Eso convierte el perfil en **negocio de área de servicio** y la dirección queda
+oculta. Elegirlo aquí es mucho más fácil que corregirlo después.
+
+#### B3 · Áreas de servicio
+
+Se definen por ciudad o código postal, no por radio. Google permite hasta 20.
+
+Propuesta de partida, ajústala a tu cobertura real:
+
+- Bucaramanga
+- Floridablanca
+- Girón
+- Piedecuesta
+
+> **No pongas «toda Colombia».** Un área enorme diluye tu relevancia local en
+> lugar de ampliarla: Google muestra negocios cercanos a quien busca, y
+> declarar que atiendes en todas partes no te hace aparecer en todas partes.
+> Que trabajas en remoto para el país entero ya lo dice tu sitio.
+
+#### B4 · Completar el perfil
+
+| Campo | Qué poner |
+|---|---|
+| Teléfono | +57 300 759 4787 |
+| Sitio web | `https://innovawebb.com` |
+| Horario | El real. Si no atiendes fines de semana, dilo |
+| Logo | Cuadrado, de `Logo_Kit/` |
+| Portada | 1200 × 630. Sirve la de Open Graph que ya existe |
+| Descripción | 750 caracteres. Que describa qué haces y dónde, sin repetir la categoría ni meter palabras clave a la fuerza |
+
+#### B5 · Verificar
+
+Sigue el método que te ofrezca Google: vídeo, llamada o postal. Varía según
+el país y la categoría, y no lo eliges tú.
+
+Si piden vídeo, ten a mano: el número de la casa visible, la entrada, tu
+equipo de trabajo y algo que acredite el negocio — tarjetas, el RUT, una
+factura.
+
+---
+
+### Verificación del sprint
+
+- [ ] Search Console verificado, propiedad de **dominio**
+- [ ] Sitemap enviado, estado *Success*, **10 URLs** detectadas
+- [ ] Indexación solicitada para portada, servicios y contacto
+- [ ] Perfil de Google Business creado **sin dirección pública**
+- [ ] Áreas de servicio declaradas
+- [ ] Verificación del perfil iniciada o completada
+- [ ] A la semana: revisado el informe **Pages** de Search Console
+
+### Para tus apuntes
+
+Este sprint produce poco código y mucho conocimiento operativo. Anota:
+
+- El registro TXT que usaste y por qué la propiedad de dominio y no la de
+  prefijo
+- Qué categoría principal elegiste y con qué criterio
+- Cuánto tardó Google en indexar la primera página
+- Cuántas páginas indexó de las diez, y el motivo de las que no
+
+> Esto que estás haciendo **es un servicio que puedes cobrar**. Montar Search
+> Console y Google Business a un cliente es trabajo real que la mayoría de
+> negocios pequeños no sabe hacer. Documenta el procedimiento como si fueras a
+> repetirlo, porque lo vas a repetir.
+
+---
+
+## Autoevaluación
+
+Al cerrar la fase, responde por escrito y sin mirar:
+
+1. ¿Qué diferencia hay entre estar indexado y estar posicionado?
+2. ¿Por qué tu perfil de Google Business no muestra una dirección?
+3. ¿Qué son los datos estructurados y qué NO garantizan?
+4. ¿Por qué el modo oscuro se hizo antes de crear páginas nuevas?
+5. ¿Qué es la canibalización y cómo se evita?
+6. ¿Por qué las posiciones en Google no son criterio de cierre de esta fase?
+7. ¿De dónde sale el contenido de tus artículos, y por qué de ahí?

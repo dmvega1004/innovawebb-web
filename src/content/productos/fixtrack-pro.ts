@@ -3,6 +3,7 @@
 
 export type ProductImage = {
   src: string;
+  srcDark?: string;
   width: number;
   height: number;
   alt: string;
@@ -81,6 +82,7 @@ export const fixtrackPro: ProductPage = {
   hero: {
     logo: {
       src: `${imageBase}/logo-fixtrack-pro.png`,
+      srcDark: `${imageBase}/logo-fixtrack-pro-blanco.png`,
       width: 800,
       height: 184,
       alt: "FixTrack Pro",

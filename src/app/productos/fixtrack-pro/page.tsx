@@ -32,16 +32,28 @@ export default function FixtrackProPage() {
       {/* 1. Encabezado */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-8 md:grid-cols-2 md:py-20">
         <div>
-          {/* 800 × 184 a 200 px de ancho dan 46 de alto. Está arriba del todo, así
-              que se carga de inmediato en vez de esperar a la carga diferida. */}
+                   {/* 800 × 184 a 200 px de ancho dan 46 de alto. Está arriba del todo, así
+              que se carga de inmediato en vez de esperar a la carga diferida.
+              Hay dos archivos porque el trazo gris del logo da 1,50:1 sobre
+              tinta y desaparece. Mismo patrón que SiteHeader: un token de
+              color no puede recolorear un PNG. */}
           <Image
             src={hero.logo.src}
             width={200}
             height={46}
             alt={hero.logo.alt}
             loading="eager"
-            className="mb-6"
+            className="mb-6 block dark:hidden"
           />
+          <Image
+            src={hero.logo.srcDark ?? hero.logo.src}
+            width={200}
+            height={46}
+            alt={hero.logo.alt}
+            loading="eager"
+            className="mb-6 hidden dark:block"
+          />
+          
           <p className="font-display text-sm font-medium text-fg-muted">{hero.tag}</p>
           <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">
             {hero.title}
