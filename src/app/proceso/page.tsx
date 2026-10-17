@@ -94,7 +94,7 @@ export default function ProcessPage() {
               </li>
             ))}
           </ul>
-          {/* El cian va solo en el borde: texto cian sobre tinta está prohibido. */}
+          {/* El cian va solo en el borde: en la banda, todo el texto va en claro. */}
           <p className="mt-10 max-w-3xl border-l-4 border-brand-cyan pl-6 text-lg font-bold leading-relaxed">
             {commitments.closing}
           </p>

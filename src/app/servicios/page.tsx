@@ -184,7 +184,7 @@ export default function ServicesPage() {
               {support.title}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-brand-mist">{support.description}</p>
-            {/* El cian va solo en el borde: texto cian sobre tinta está prohibido. */}
+            {/* El cian va solo en el borde: en la banda, todo el texto va en claro. */}
             <p className="mt-8 border-l-4 border-brand-cyan pl-6 text-lg text-brand-mist">
               {labels.priceFrom}{" "}
               <strong className="font-display text-3xl font-bold text-white">

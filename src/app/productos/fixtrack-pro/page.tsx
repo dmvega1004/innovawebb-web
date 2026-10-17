@@ -225,7 +225,7 @@ export default function FixtrackProPage() {
             {ai.title}
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-mist">{ai.intro}</p>
-          {/* El cian va solo en el borde: texto cian sobre tinta está prohibido. */}
+          {/* El cian va solo en el borde: en la banda, todo el texto va en claro. */}
           <blockquote className="mt-10 border-l-4 border-brand-cyan pl-6 font-display text-2xl font-medium leading-snug">
             <p>«{ai.quote}»</p>
           </blockquote>
