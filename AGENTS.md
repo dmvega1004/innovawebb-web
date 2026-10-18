@@ -268,6 +268,27 @@ docs/                 documentación de estudio — no tocar sin pedirlo
 - Imágenes con `next/image`, nunca `<img>`.
 - Enlaces internos con `next/link`, nunca `<a href>`.
 
+### Datos estructurados (JSON-LD)
+
+Se generan en `src/lib/structured-data.ts` y se pintan con
+`src/components/ui/JsonLd.tsx`.
+
+- **Toda página interna nueva lleva sus migas de pan**:
+  `<JsonLd data={breadcrumbJsonLd([...])} />` al final de la página. Los
+  nombres salen del menú con `getNavLink()`, nunca escritos a mano: si la ruta
+  no existe, el build falla en vez de publicar una miga rota. La portada no
+  lleva, porque Inicio ya es el primer eslabón de todas las demás.
+- **El negocio (`ProfessionalService`) se declara una sola vez**, en el layout
+  raíz. Lo que quiera citarlo, como el proveedor de un servicio, usa su `@id`
+  en lugar de repetir los datos.
+- **Debe coincidir con el perfil de Google Business.** Las áreas de servicio y
+  el horario viven en `src/content/contacto.ts`; si cambian, se cambian allí y
+  en el perfil el mismo día.
+- **Sin dirección postal**: solo ciudad, departamento y país. Es un negocio de
+  área de servicio y la dirección es un domicilio particular.
+- **No se declara nada que no exista**: ni valoraciones, ni reseñas, ni número
+  de empleados, ni fecha de fundación.
+
 ## Calidad obligatoria
 
 Todo lo que se genere debe cumplir esto antes de darse por hecho:
@@ -278,6 +299,37 @@ Todo lo que se genere debe cumplir esto antes de darse por hecho:
 - Un solo `<h1>` por página, y jerarquía de encabezados sin saltos.
 - Cero errores y cero avisos en la consola.
 - `pnpm build` pasa sin errores de TypeScript.
+
+### El umbral de los 14.600 bytes
+
+**El HTML de cada página, comprimido y con cabeceras, debe quedar por debajo de
+14.600 bytes.** No es un número estético: es lo que cabe en la primera ventana
+de congestión de TCP (10 paquetes de unos 1.460 bytes). El servidor manda esa
+primera tanda sin esperar respuesta. Si el documento no cabe, el resto espera
+un viaje de ida y vuelta completo, y en la red móvil que simula Lighthouse eso
+son 150 ms más de FCP y de LCP.
+
+Se comprobó en el sprint de datos estructurados. `/casos/taelco` pasó de
+13.745 a 14.871 bytes en local, y su FCP y su LCP subieron exactamente 150 ms:
+de 97 a 96. Lo que cuenta no es el tamaño de lo añadido, sino si cruza la
+línea. Un kilobyte de más puede no costar nada, o costar un viaje entero.
+
+- **Mídelo como lo sirve Vercel**, con Brotli y contra producción, sumando
+  cuerpo y cabeceras. En local `next start` comprime con gzip, que pesa más:
+  sirve para comparar antes y después, no para la cifra absoluta.
+
+  ```sh
+  curl -s -o /dev/null -H 'Accept-Encoding: br' \
+    -w '%{size_download} + %{size_header}\n' https://innovawebb.com/servicios
+  ```
+
+- **Lo que se pinta en el servidor cuenta dos veces.** El App Router repite el
+  contenido en los datos de React que van al final del HTML. Un párrafo de
+  500 bytes añade cerca del doble antes de comprimir.
+- **Antes de crecer una página, mira cuánto margen le queda.** `/servicios`
+  tenía 410 bytes antes de los datos estructurados y los superó con ellos;
+  FixTrack Pro queda casi en el borde. Si una página ya cruzó, lo que añadas no
+  empeora la ventana, pero sí el total.
 
 ## Qué NO hacer
 
