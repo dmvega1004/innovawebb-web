@@ -3,10 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { ExternalLink } from "@/components/ui/ExternalLink";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { caseStudies, casesIndex } from "@/content/casos";
 import { whatsappMessages } from "@/content/whatsapp";
 import { isPortrait } from "@/lib/image-orientation";
 import { pageMetadata } from "@/lib/metadata";
+import { getNavLink } from "@/lib/navigation";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export function generateMetadata(_props: PageProps<"/casos">, parent: ResolvingMetadata) {
   return pageMetadata(
@@ -103,6 +106,7 @@ export default function CasesPage() {
           {ownProduct.label} →
         </Link>
       </aside>
+      <JsonLd data={breadcrumbJsonLd([getNavLink("/casos")])} />
       <WhatsAppButton message={whatsappMessages.cases} />
     </div>
   );

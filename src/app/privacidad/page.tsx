@@ -1,9 +1,11 @@
 import type { ResolvingMetadata } from "next";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { privacyPage, type LegalBlock } from "@/content/privacidad";
 import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export function generateMetadata(_props: PageProps<"/privacidad">, parent: ResolvingMetadata) {
   return pageMetadata({ ...privacyPage.metadata, path: "/privacidad" }, parent);
@@ -76,6 +78,7 @@ export default function PrivacyPage() {
           </div>
         </section>
       ))}
+      <JsonLd data={breadcrumbJsonLd([{ href: "/privacidad", label: privacyPage.title }])} />
       <WhatsAppButton message={whatsappMessages.privacy} />
     </article>
   );

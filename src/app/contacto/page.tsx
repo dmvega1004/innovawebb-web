@@ -1,7 +1,10 @@
 import type { ResolvingMetadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { contactPage } from "@/content/contacto";
 import { pageMetadata } from "@/lib/metadata";
+import { getNavLink } from "@/lib/navigation";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export function generateMetadata(_props: PageProps<"/contacto">, parent: ResolvingMetadata) {
   return pageMetadata({ ...contactPage.metadata, path: "/contacto" }, parent);
@@ -76,6 +79,7 @@ export default function ContactPage() {
           </section>
         </aside>
       </div>
+      <JsonLd data={breadcrumbJsonLd([getNavLink("/contacto")])} />
     </div>
   );
 }

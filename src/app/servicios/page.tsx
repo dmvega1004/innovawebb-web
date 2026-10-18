@@ -1,10 +1,13 @@
 import type { ResolvingMetadata } from "next";
 import Link from "next/link";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { getStartingPrice, servicesPage } from "@/content/servicios";
 import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
+import { getNavLink } from "@/lib/navigation";
+import { breadcrumbJsonLd, servicesJsonLd } from "@/lib/structured-data";
 
 export function generateMetadata(_props: PageProps<"/servicios">, parent: ResolvingMetadata) {
   return pageMetadata({ ...servicesPage.metadata, path: "/servicios" }, parent);
@@ -239,6 +242,8 @@ export default function ServicesPage() {
           </Link>
         </div>
       </section>
+      <JsonLd data={breadcrumbJsonLd([getNavLink("/servicios")])} />
+      <JsonLd data={servicesJsonLd(servicesPage.services)} />
       <WhatsAppButton message={whatsappMessages.services} />
     </>
   );

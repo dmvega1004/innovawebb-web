@@ -54,12 +54,16 @@ export default function HomePage() {
         <h2 id="prueba" className="sr-only">
           {proof.title}
         </h2>
-        {/* <dl>: cada cifra (dd) con lo que mide (dt), leídas en pareja. */}
+        {/* <dl>: cada cifra (dd) con lo que mide (dt), leídas en pareja.
+            flex-col-reverse pinta la cifra arriba, pero una columna invertida
+            apila desde abajo: como la rejilla iguala la altura de las tres
+            tarjetas, la cifra con la etiqueta más larga quedaba más alta.
+            justify-end apila desde arriba y las alinea bajo el filete. */}
         <dl className="grid gap-8 md:grid-cols-3">
           {proof.stats.map((stat) => (
             <div
               key={stat.value}
-              className="flex flex-col-reverse border-t-4 border-brand-cyan pt-4"
+              className="flex flex-col-reverse justify-end border-t-4 border-brand-cyan pt-4"
             >
               <dt className="mt-2 text-lg leading-relaxed text-fg-muted">{stat.label}</dt>
               <dd className="font-display text-4xl font-bold md:text-5xl">{stat.value}</dd>

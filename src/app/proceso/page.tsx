@@ -1,10 +1,13 @@
 import type { ResolvingMetadata } from "next";
 import Link from "next/link";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { processPage } from "@/content/proceso";
 import { whatsappMessages } from "@/content/whatsapp";
 import { pageMetadata } from "@/lib/metadata";
+import { getNavLink } from "@/lib/navigation";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export function generateMetadata(_props: PageProps<"/proceso">, parent: ResolvingMetadata) {
   return pageMetadata({ ...processPage.metadata, path: "/proceso" }, parent);
@@ -108,6 +111,7 @@ export default function ProcessPage() {
           </Link>
         </div>
       </section>
+      <JsonLd data={breadcrumbJsonLd([getNavLink("/proceso")])} />
       <WhatsAppButton message={whatsappMessages.process} />
     </>
   );

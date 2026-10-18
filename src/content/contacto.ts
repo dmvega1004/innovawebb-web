@@ -11,7 +11,23 @@ export type ContactLink = { label: string; href: string };
 // archivo.
 export const contactEmail = "innovawebb.info@gmail.com";
 export const contactPhone = "+57 300 759 4787";
-export const contactCity = "Bucaramanga, Santander";
+// Ciudad y departamento por separado porque los datos estructurados los
+// declaran en campos distintos; el texto visible los une.
+export const contactLocality = "Bucaramanga";
+export const contactRegion = "Santander";
+export const contactCity = `${contactLocality}, ${contactRegion}`;
+
+// Copia exacta del perfil de Google Business. Los datos estructurados los
+// declaran, y si el sitio y el perfil se contradicen, Google desconfía de los
+// dos: si cambia uno, se cambia el otro el mismo día.
+export const serviceAreas = ["Bucaramanga", "Floridablanca", "Girón", "Piedecuesta"];
+
+// Días en inglés porque así los nombra schema.org. El domingo no aparece: un
+// día que no figura es un día cerrado.
+export const openingHours = [
+  { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
+  { days: ["Saturday"], opens: "08:00", closes: "13:00" },
+];
 
 // wa.me exige el número solo con dígitos: sin «+», sin espacios. Se calcula
 // del visible para que el enlace no pueda quedarse con un número viejo.
