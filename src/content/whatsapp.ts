@@ -10,6 +10,8 @@
 export const whatsappMessages = {
   home: "Hola, vi la web de InnovaWebb y quería consultar.",
   services: "Hola, vi los servicios en la web de InnovaWebb y quería consultar.",
+  webBucaramanga:
+    "Hola, vi la página de desarrollo web en Bucaramanga en la web de InnovaWebb y quería consultar.",
   cases: "Hola, vi los casos en la web de InnovaWebb y quería consultar.",
   process: "Hola, vi cómo es el proceso de trabajo en la web de InnovaWebb y quería consultar.",
   about: "Hola, vi la página Nosotros en la web de InnovaWebb y quería consultar.",

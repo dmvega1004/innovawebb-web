@@ -9,6 +9,7 @@ import { siteUrl } from "@/lib/site";
 const staticPaths = [
   "/",
   "/servicios",
+  "/desarrollo-web-bucaramanga",
   "/proceso",
   "/casos",
   "/productos/fixtrack-pro",
