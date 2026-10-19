@@ -219,8 +219,6 @@ export const webBucaramangaPage: WebBucaramangaPage = {
         ],
       },
       {
-        // ⚠️ PENDIENTE en el borrador: confirmar que el panel de edición
-        // aplica también a la tienda. /servicios solo lo dice del corporativo.
         id: "editarlo-yo",
         question: "¿El sitio lo puedo editar yo o dependo de ustedes?",
         answer: [
