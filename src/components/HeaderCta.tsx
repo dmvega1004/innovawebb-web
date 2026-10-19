@@ -19,7 +19,7 @@ export function HeaderCta() {
   }
 
   return (
-    // Solo desde 1024 px: entre 768 y 1024 no cabe junto a los cinco enlaces,
+    // Solo desde 1024 px: entre 768 y 1024 no cabe junto a los seis enlaces,
     // y «Contacto» ya está en el menú.
     // hover:brightness-90 oscurece el magenta sin inventar un color nuevo, y
     // al oscurecerlo el contraste con el blanco sube en vez de bajar.

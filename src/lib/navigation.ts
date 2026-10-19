@@ -8,10 +8,13 @@ export type NavLink = {
 // cómo trabajamos, quiénes somos y, al final, escribir. Nosotros va justo antes
 // de Contacto porque responde la última duda antes de escribir: «¿puedo
 // confiarles esto?».
+// El blog va después de Proceso y fuera de ese recorrido: no es un paso de la
+// compra sino lo que hace volver, y Nosotros y Contacto siguen cerrando.
 export const mainNavLinks: NavLink[] = [
   { href: "/servicios", label: "Servicios" },
   { href: "/casos", label: "Casos" },
   { href: "/proceso", label: "Proceso" },
+  { href: "/blog", label: "Blog" },
   { href: "/nosotros", label: "Nosotros" },
   { href: "/contacto", label: "Contacto" },
 ];
