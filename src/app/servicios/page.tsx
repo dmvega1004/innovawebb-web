@@ -171,6 +171,19 @@ export default function ServicesPage() {
                 <RichTextContent text={service.proof} />
               </p>
             </div>
+
+            {service.localPage && (
+              <p className="mt-8 max-w-3xl text-lg leading-relaxed">
+                {service.localPage.text}{" "}
+                <Link
+                  href={service.localPage.href}
+                  className="font-display font-medium text-fg-accent underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-fg"
+                >
+                  {service.localPage.label}
+                  <span aria-hidden="true">&nbsp;→</span>
+                </Link>
+              </p>
+            )}
           </div>
         </section>
       ))}

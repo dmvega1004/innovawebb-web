@@ -27,6 +27,9 @@ export type Service = {
   // Bloque extra que solo tiene IA y automatización; va antes de la prueba.
   approach?: { title: string; text: RichText };
   proof: RichText;
+  // Enlace a la página local del servicio. El texto dice por qué ir allí:
+  // esa página responde cómo es trabajar con nosotros, no qué cuesta.
+  localPage?: { text: string; label: string; href: string };
 };
 
 export type ServicesPage = {
@@ -58,6 +61,10 @@ export type ServicesPage = {
   };
   cta: { title: string; text: string; label: string; href: string };
 };
+
+// Va dentro de una frase de «Qué no incluye», y /desarrollo-web-bucaramanga
+// la repite: como constante, las dos frases no pueden dar cifras distintas.
+export const domainYearlyPrice = "entre $60.000 y $130.000";
 
 // El precio de entrada de un servicio es el del primer nivel que tiene uno;
 // los niveles que se cotizan aparte no cuentan. Lo usan /servicios y la portada.
@@ -139,13 +146,18 @@ export const servicesPage: ServicesPage = {
         "La redacción de todos los textos. Te acompañamos y proponemos, pero el conocimiento del negocio es tuyo",
         "Fotografía y vídeo profesional",
         "Gestión de campañas de pauta",
-        "Dominio y alojamiento anuales, que van a tu nombre y se pagan aparte (entre $60.000 y $130.000 el dominio; el alojamiento de un sitio como estos suele quedar en el plan gratuito)",
+        `Dominio y alojamiento anuales, que van a tu nombre y se pagan aparte (${domainYearlyPrice} el dominio; el alojamiento de un sitio como estos suele quedar en el plan gratuito)`,
       ],
       proof: [
         "Cada página de este sitio puntúa ",
         { strong: "como mínimo 97 en rendimiento y 100 en accesibilidad" },
         " en Lighthouse de Google. Puedes verificarlo tú mismo ahora mismo.",
       ],
+      localPage: {
+        text: "¿Tu empresa está en Bucaramanga o su área metropolitana? Antes de escribirnos, mira cómo es trabajar con nosotros aquí: reuniones en persona, cómo se paga y qué queda a tu nombre.",
+        label: "Desarrollo web en Bucaramanga",
+        href: "/desarrollo-web-bucaramanga",
+      },
     },
     {
       id: "software-a-medida",
