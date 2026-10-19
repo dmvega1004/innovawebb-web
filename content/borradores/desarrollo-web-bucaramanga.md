@@ -242,9 +242,7 @@ DECIDIDO EL 18-10-2026
 - [x] Anticipo del 50%
 - [x] Los plazos son los publicados en servicios.ts: 10–15 días,
       3–5 semanas, 5–8 semanas. Esta página no inventa ninguno
-
-PENDIENTE
-
-- [ ] Confirmar que «panel de edición» solo aplica a corporativo y tienda,
-      no a la landing. Hoy la página lo dice así siguiendo servicios.ts
+- [x] «Panel de edición» aplica a corporativo y tienda, no a la landing.
+      Lo confirma el caso TAELCO publicado; servicios.ts no lo declaraba
+      para la tienda y se corrigió allí
 -->

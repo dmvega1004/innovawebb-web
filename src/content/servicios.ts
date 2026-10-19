@@ -128,7 +128,7 @@ export const servicesPage: ServicesPage = {
         },
         {
           name: "Tienda en línea",
-          description: "Catálogo, carrito y pasarelas colombianas.",
+          description: "Catálogo, carrito, pasarelas colombianas y panel de edición.",
           priceFrom: "$7.000.000",
           timeline: "5–8 semanas",
         },
