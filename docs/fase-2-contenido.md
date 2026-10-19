@@ -68,15 +68,33 @@ trampa.
 
 ## Los sprints
 
-| Sprint | Qué se construye | Qué aprendes |
-|---|---|---|
-| **2.1** | Search Console y Google Business Profile | Indexación, verificación de dominio, SEO local |
-| **2.2** | Modo oscuro | Tokens por tema, `prefers-color-scheme`, contraste doble |
-| **2.3** | Datos estructurados (JSON-LD) | Schema.org, cómo lee Google una página |
-| **2.4** | Páginas de intención comercial local | Intención de búsqueda, canibalización, enlazado interno |
-| **2.5** | Infraestructura del blog en MDX | MDX, rutas dinámicas con contenido, RSS |
-| **2.6** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots |
-| **2.7** | Medición y cierre | Leer Search Console, decidir con datos |
+| Sprint | Qué se construye | Qué aprendes | Estado |
+|---|---|---|---|
+| **2.1** | Search Console y Google Business Profile | Indexación, verificación de dominio, SEO local | ✅ |
+| **2.2** | Modo oscuro | Tokens por tema, `prefers-color-scheme`, contraste doble | ✅ |
+| **2.3** | Botón de WhatsApp | Medir sin analítica, contraste de controles, coste en KB | ✅ |
+| **2.4** | Datos estructurados (JSON-LD) | Schema.org, cómo lee Google una página, la ventana TCP | ✅ |
+| **2.5** | Páginas de intención comercial local | Intención de búsqueda, canibalización, enlazado interno | ✅ |
+| **2.6** | Infraestructura del blog en MDX | MDX, rutas dinámicas con contenido, RSS | |
+| **2.7** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots | |
+| **2.8** | Medición y cierre | Leer Search Console, decidir con datos | |
+
+<!-- El 2.3 se insertó sobre la marcha el 17-10-2026 y esta tabla no se
+     actualizó hasta el día 18, así que durante un sprint el plan y la
+     realidad dijeron números distintos. Queda anotado: un plan que no se
+     corrige cuando el trabajo cambia deja de ser un plan y pasa a ser un
+     recuerdo. -->
+
+### Por qué el botón de WhatsApp entró en medio
+
+No estaba en el plan original. Se añadió al descubrir que el sitio aplicaba a
+sus clientes una lección que no se aplicaba a sí mismo: el caso de TAELCO
+cuenta que en ese mercado la gente escribe por WhatsApp y no usa el carrito,
+y el propio sitio solo ofrecía un formulario con 24 horas de respuesta.
+
+Se colocó **después del modo oscuro y antes de crear páginas nuevas** por la
+misma razón que el tema: así nace consciente de los dos modos en vez de
+tener que adaptarse después.
 
 ### Por qué este orden
 
@@ -144,7 +162,7 @@ precio» no quieren lo mismo. El primero aprende; el segundo compra.
 artículo técnico excelente no va a traerte clientes si tus clientes no buscan
 eso. Y una página comercial no va a posicionar para una búsqueda informativa.
 
-Esta distinción decide qué se escribe en el sprint 2.4 y qué en el 2.6, y es la
+Esta distinción decide qué se escribe en el sprint 2.5 y qué en el 2.7, y es la
 razón por la que el blog y las páginas de servicio son cosas separadas.
 
 ### Canibalización
@@ -167,7 +185,7 @@ existir.
 | **Horario de atención** | Perfil de Google Business | Sprint 2.1 |
 | **Acceso a Search Console** con la cuenta de InnovaWebb | Verificar el dominio | Sprint 2.1 |
 | **Qué te preguntan los clientes** antes de contratar, con sus palabras | Páginas de intención comercial y preguntas frecuentes | Sprint 2.4 |
-| **Tus apuntes de `docs/apuntes/`** | Materia prima de los artículos | Sprint 2.6 |
+| **Tus apuntes de `docs/apuntes/`** | Materia prima de los artículos | Sprint 2.7 |
 | **Logo en formato cuadrado** y una imagen de portada | Perfil de Google Business | Sprint 2.1 |
 
 ### Sobre los artículos
