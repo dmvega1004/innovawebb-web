@@ -28,15 +28,19 @@ escaparate; la fase 2 pone el escaparate en una calle por la que pasa gente.
 
 La fase termina cuando se cumplen estas seis condiciones:
 
-- [ ] **Google Search Console** verificado para `innovawebb.com`, con el sitemap
+- [x] **Google Search Console** verificado para `innovawebb.com`, con el sitemap
       enviado y aceptado
-- [ ] **Las nueve páginas indexadas**, comprobado en el informe de cobertura
-- [ ] **Perfil de Google Business publicado y verificado**, configurado como
+- [ ] **Todas las páginas del sitemap indexadas**, comprobado en el informe de
+      cobertura. El número crece con la fase: eran 10 al enviarlo, 11 al cerrar
+      el 2.5 y **13 desde el 2.6** (el listado del blog y el primer artículo).
+      Lo que se exige es que no quede ninguna fuera, no una cifra fija
+- [x] **Perfil de Google Business publicado y verificado**, configurado como
       negocio de área de servicio (sin dirección pública)
-- [ ] **Datos estructurados** de organización y negocio local, validados sin
+- [x] **Datos estructurados** de organización y negocio local, validados sin
       errores en la herramienta de Google
 - [ ] **El blog funcionando** con al menos **cuatro artículos publicados**
-- [ ] **Modo oscuro** implementado, con contraste verificado en ambos temas
+      — infraestructura lista en el 2.6, con el primero escrito
+- [x] **Modo oscuro** implementado, con contraste verificado en ambos temas
 
 ### Lo que deliberadamente NO es criterio de cierre
 
@@ -75,15 +79,34 @@ trampa.
 | **2.3** | Botón de WhatsApp | Medir sin analítica, contraste de controles, coste en KB | ✅ |
 | **2.4** | Datos estructurados (JSON-LD) | Schema.org, cómo lee Google una página, la ventana TCP | ✅ |
 | **2.5** | Páginas de intención comercial local | Intención de búsqueda, canibalización, enlazado interno | ✅ |
-| **2.6** | Infraestructura del blog en MDX | MDX, rutas dinámicas con contenido, RSS | |
-| **2.7** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots | |
-| **2.8** | Medición y cierre | Leer Search Console, decidir con datos | |
+| **2.6** | Infraestructura del blog en MDX | MDX, rutas dinámicas con contenido, RSS | ✅ |
+| **2.7** | Actualización de servicios y precios | Posicionamiento de precio, producto contra producto | |
+| **2.8** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots | |
+| **2.9** | Medición y cierre | Leer Search Console, decidir con datos | |
 
 <!-- El 2.3 se insertó sobre la marcha el 17-10-2026 y esta tabla no se
      actualizó hasta el día 18, así que durante un sprint el plan y la
      realidad dijeron números distintos. Queda anotado: un plan que no se
      corrige cuando el trabajo cambia deja de ser un plan y pasa a ser un
-     recuerdo. -->
+     recuerdo.
+
+     El 2.7 se insertó el 19-10-2026 y esta vez la tabla se corrigió el
+     mismo día. Los artículos pasaron a 2.8 y el cierre a 2.9. -->
+
+### Por qué los precios entraron antes de los artículos
+
+El 2.7 no estaba en el plan. Salió de comparar el catálogo con el de una
+agencia que publica sus precios, y el hallazgo no fue el que se esperaba:
+el problema no era que los precios fueran altos, sino que `/servicios`
+**publicaba un precio de desarrollo a medida sin decir en ninguna parte que
+era a medida**. El cliente lo comparaba con sitios en plantilla porque nada
+en la página le daba un motivo para compararlo con otra cosa.
+
+Va **antes** de escribir los cuatro artículos por una razón de orden:
+los artículos enlazan a `/servicios`, y `/servicios` es donde la visita se
+convierte en mensaje. **Primero el destino, después el tráfico que lo
+alimenta** — escribir contenido que atrae antes de arreglar el contenido
+que convierte es llevar gente a una página que todavía no hace su trabajo.
 
 ### Por qué el botón de WhatsApp entró en medio
 
@@ -109,8 +132,9 @@ contraste en el doble de superficie. **Primero el sistema, luego lo que se
 construye sobre él** — es la misma lógica por la que en la fase 1 el sistema de
 diseño fue el sprint 1.2 y no el 1.6.
 
-**2.3 antes que el contenido** por la misma razón: los datos estructurados son
-un patrón que las páginas nuevas van a heredar.
+**2.4 antes que el contenido** por la misma razón: los datos estructurados son
+un patrón que las páginas nuevas van a heredar. Y se cumplió: el artículo del
+blog nació con su `BlogPosting` sin tener que añadírselo después.
 
 ---
 
@@ -184,8 +208,9 @@ existir.
 | **Zona de cobertura real**: ¿solo Bucaramanga y su área metropolitana, todo Santander, toda Colombia? | Configurar el área de servicio en Google Business | Sprint 2.1 |
 | **Horario de atención** | Perfil de Google Business | Sprint 2.1 |
 | **Acceso a Search Console** con la cuenta de InnovaWebb | Verificar el dominio | Sprint 2.1 |
-| **Qué te preguntan los clientes** antes de contratar, con sus palabras | Páginas de intención comercial y preguntas frecuentes | Sprint 2.4 |
-| **Tus apuntes de `docs/apuntes/`** | Materia prima de los artículos | Sprint 2.7 |
+| **Qué te preguntan los clientes** antes de contratar, con sus palabras | Páginas de intención comercial y preguntas frecuentes | Sprint 2.5 ✅ |
+| **Tu tarifa por hora**, calculada con tus tiempos reales | Lista de adicionales con precio, y cualquier cotizador futuro | Sprint 2.7 |
+| **Tus apuntes de `docs/apuntes/`** | Materia prima de los artículos | Sprint 2.8 |
 | **Logo en formato cuadrado** y una imagen de portada | Perfil de Google Business | Sprint 2.1 |
 
 ### Sobre los artículos
@@ -217,6 +242,51 @@ una investigación.
       lo admite sin rediseñar
 - [ ] **Autorización del socio y del desarrollador** para publicar sus nombres
       en `/nosotros`
+
+### Abierto en esta fase
+
+- [ ] **Margen de FixTrack Pro contra el umbral TCP.** Añadir «Blog» al menú
+      costó unos 40 bytes comprimidos a cada página. `/productos/fixtrack-pro`
+      tenía 71 bytes de margen en producción y le quedarían unos 30. **Hay que
+      medirlo con `curl` contra producción después del despliegue del 2.6**, no
+      en local. Si cruzó, el recorte más barato está en la cabecera, que es
+      compartida
+- [ ] **Tarifa por hora sin definir.** Bloquea la lista de adicionales del 2.7
+      y cualquier cotizador posterior
+
+---
+
+## Candidato para la fase 3 · cotizador en línea
+
+Salió al comparar el mercado en el 2.7: una agencia de Bogotá mantiene un
+**cotizador propio en un subdominio**, donde el visitante arma su proyecto
+marcando opciones y ve el total al instante, sin registrarse. Los datos se
+piden solo al enviar la cotización.
+
+**Por qué tiene sentido construirlo.** Hace tres cosas a la vez: filtra al
+visitante que no tiene presupuesto antes de que te cueste una reunión, captura
+el contacto en el momento de máxima intención, y hace que el precio se lea como
+el resultado de un sistema en lugar de la opinión de un vendedor. Y hay un
+cuarto efecto que solo aplica a InnovaWebb: **vendes desarrollo a medida, así
+que un cotizador que funciona bien es la demostración del producto**, no una
+página más.
+
+**Por qué todavía no.** Un cotizador con tres opciones devuelve uno de los tres
+números que ya están publicados en `/servicios`: no aporta nada. Su valor está
+entero en los adicionales, y los adicionales están bloqueados por la tarifa por
+hora. **El orden obligado es tarifa → adicionales → cotizador.**
+
+**Dos decisiones de diseño que ya se pueden anotar:**
+
+- **Va en su propia página**, no dentro de `/desarrollo-web-bucaramanga`. Esa
+  página responde *cómo es trabajar con nosotros*; un cotizador responde *cuánto
+  cuesta*, que es la intención de `/servicios`. Meterlo ahí es exactamente la
+  canibalización contra la que avisa esta fase: una intención, una página.
+- **Es el primer componente del sitio que necesita estado interactivo de
+  verdad**, o sea un cuarto `"use client"` y JavaScript real en el navegador.
+  Hasta hoy el sitio ha conseguido 97+ en Lighthouse precisamente por no
+  tenerlo. En una página propia el coste está acotado y es aceptable; inyectado
+  en una página existente, no.
 
 ---
 

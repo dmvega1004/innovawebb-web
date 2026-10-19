@@ -77,6 +77,32 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Resaltado de código del blog. rehype-highlight marca cada pieza del código
+   con una clase hljs-* al compilar el artículo; aquí solo se colorean. No se
+   usa un tema de highlight.js porque traería colores fuera de la paleta: se
+   usan los tres tokens de texto, que ya están medidos sobre surface-muted, el
+   fondo del bloque (Gris Bruma en claro, Tinta Suave en oscuro). Las palabras
+   clave se distinguen por peso, no por un cuarto color. */
+.hljs-comment,
+.hljs-quote {
+  color: var(--color-fg-muted);
+}
+.hljs-string,
+.hljs-number,
+.hljs-literal,
+.hljs-regexp,
+.hljs-variable,
+.hljs-template-variable {
+  color: var(--color-fg-accent);
+}
+.hljs-keyword,
+.hljs-built_in,
+.hljs-title,
+.hljs-type,
+.hljs-attr {
+  font-weight: 700;
+}
+
 /* Foco visible en todo el sitio sin repetir clases en cada enlace.
    En claro es Cian Texto, porque el cian de marca sobre blanco (2,42:1) no
    llega al 3:1 que WCAG exige a los indicadores de foco; en oscuro, el cian de

@@ -254,7 +254,7 @@ src/components/ui/    piezas básicas reutilizables (botón, tarjeta, input)
 src/components/       bloques de sección (hero, lista de servicios, CTA)
 src/lib/              lógica, utilidades, validaciones
 public/               logos, favicons, imágenes estáticas
-content/              artículos del blog en MDX (fase 2)
+content/blog/         artículos del blog en MDX; el nombre del archivo es la URL
 docs/                 documentación de estudio — no tocar sin pedirlo
 ```
 
@@ -265,8 +265,24 @@ docs/                 documentación de estudio — no tocar sin pedirlo
   que exigen `export default`.
 - **Prohibido `any`.** Si el tipo no es obvio, decláralo explícitamente.
 - Importa siempre con el alias `@/`, nunca con rutas relativas largas (`../../`).
+  La única excepción es `@blog/`, que apunta a `content/blog/`: los artículos
+  viven fuera de `src/` y `@/content` ya es el contenido de las páginas.
 - Imágenes con `next/image`, nunca `<img>`.
 - Enlaces internos con `next/link`, nunca `<a href>`.
+
+### Blog
+
+- **Un artículo es un archivo** `content/blog/<slug>.mdx` con `title`,
+  `description` (160 caracteres como máximo) y `date` en el frontmatter. El
+  listado, el sitemap y el RSS se generan leyendo la carpeta
+  (`src/lib/blog.ts`); si falta un dato, el build falla.
+- **El estilo de cada elemento** está en `src/mdx-components.tsx`.
+- **Todo bloque de código declara su lenguaje**, aunque sea ` ```text `.
+- **El resaltado usa solo `fg`, `fg-muted` y `fg-accent`** sobre
+  `surface-muted` (globals.css). Están medidos sobre ese fondo en los dos
+  temas; un cuarto color habría que medirlo antes.
+- **`/blog` debe quedar bajo el umbral de los 14.600 bytes**; los artículos
+  pueden cruzarlo.
 
 ### Datos estructurados (JSON-LD)
 

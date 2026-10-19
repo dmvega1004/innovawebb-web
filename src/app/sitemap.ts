@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/content/casos";
+import { getBlogPosts } from "@/lib/blog";
 import { siteUrl } from "@/lib/site";
 
 // Páginas fijas que se indexan. No se reutiliza el menú (mainNavLinks): una
@@ -12,6 +13,7 @@ const staticPaths = [
   "/desarrollo-web-bucaramanga",
   "/proceso",
   "/casos",
+  "/blog",
   "/productos/fixtrack-pro",
   "/nosotros",
   "/contacto",
@@ -24,8 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Las fichas de casos salen de los mismos datos que generan sus páginas:
   // un caso nuevo en caseStudies aparece aquí sin tocar este archivo.
   const casePaths = caseStudies.map((caseStudy) => `/casos/${caseStudy.slug}`);
+  // Igual con los artículos: salen de los archivos de content/blog.
+  const postPaths = getBlogPosts().map((post) => `/blog/${post.slug}`);
 
-  return [...staticPaths, ...casePaths].map((path) => ({
+  return [...staticPaths, ...casePaths, ...postPaths].map((path) => ({
     url: `${siteUrl}${path === "/" ? "" : path}`,
   }));
 }

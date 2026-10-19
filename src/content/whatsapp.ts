@@ -14,6 +14,7 @@ export const whatsappMessages = {
     "Hola, vi la página de desarrollo web en Bucaramanga en la web de InnovaWebb y quería consultar.",
   cases: "Hola, vi los casos en la web de InnovaWebb y quería consultar.",
   process: "Hola, vi cómo es el proceso de trabajo en la web de InnovaWebb y quería consultar.",
+  blog: "Hola, vi el blog en la web de InnovaWebb y quería consultar.",
   about: "Hola, vi la página Nosotros en la web de InnovaWebb y quería consultar.",
   contact: "Hola, escribo desde la página de contacto de la web de InnovaWebb.",
   privacy: "Hola, leí la política de privacidad en la web de InnovaWebb y tengo una pregunta.",
@@ -23,6 +24,11 @@ export const whatsappMessages = {
 // Un caso nuevo tiene mensaje propio sin tocar este archivo.
 export function caseMessage(caseName: string): string {
   return `Hola, vi el caso de ${caseName} en la web de InnovaWebb y quería consultar.`;
+}
+
+// Lo mismo para los artículos: el título dice cuál leyó.
+export function blogPostMessage(postTitle: string): string {
+  return `Hola, leí «${postTitle}» en el blog de InnovaWebb y quería consultar.`;
 }
 
 // aria-label del botón flotante. Reemplaza al contenido del enlace para el

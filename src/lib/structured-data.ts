@@ -16,6 +16,7 @@ import {
 import { legalName, taxId } from "@/content/legal";
 import type { RichText } from "@/content/rich-text";
 import type { Service } from "@/content/servicios";
+import type { BlogPost } from "@/lib/blog";
 import type { NavLink } from "@/lib/navigation";
 import { siteUrl } from "@/lib/site";
 
@@ -82,6 +83,25 @@ export function breadcrumbJsonLd(trail: NavLink[]): JsonLdNode {
       name: link.label,
       item: link.href === "/" ? siteUrl : `${siteUrl}${link.href}`,
     })),
+  };
+}
+
+// Un artículo del blog. El autor y el editor son el negocio, citado por su @id:
+// los artículos hablan en plural, en nombre de InnovaWebb. Sin imagen, porque
+// el artículo no tiene una propia.
+export function blogPostingJsonLd(post: BlogPost): JsonLdNode {
+  const url = `${siteUrl}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    inLanguage: "es-CO",
+    url,
+    mainEntityOfPage: url,
+    author: { "@id": businessId },
+    publisher: { "@id": businessId },
   };
 }
 
