@@ -13,6 +13,14 @@ export type ServiceTier = {
   timeline: string;
 };
 
+export type ComparisonOption = {
+  title: string;
+  text: string;
+  forWhom: string;
+  limitationsLabel: string;
+  limitations: string;
+};
+
 export type Service = {
   // Sirve de ancla en la URL (/servicios#desarrollo-web) y de id del título.
   id: string;
@@ -24,6 +32,9 @@ export type Service = {
   includedTitle: string;
   included: RichText[];
   excluded: string[];
+  // Responde la objeción del precio en el único servicio donde aparece:
+  // los anuncios de sitios baratos no compiten con el software a medida.
+  comparison?: { title: string; intro: RichText; options: ComparisonOption[]; close: RichText };
   // Bloque extra que solo tiene IA y automatización; va antes de la prueba.
   approach?: { title: string; text: RichText };
   proof: RichText;
@@ -88,7 +99,7 @@ export const servicesPage: ServicesPage = {
   pricingNote: [
     "Todas las cifras son valores «desde», en pesos colombianos. InnovaWebb opera como persona natural ",
     { strong: "no responsable de IVA" },
-    ": el valor que ves es el valor final, sin impuestos adicionales. El valor exacto sale del diagnóstico y queda cerrado por escrito antes de empezar a construir. Nada de facturas que crecen mientras avanza el proyecto.",
+    ": el valor que ves es el valor final, sin impuestos adicionales. El valor exacto sale del diagnóstico y queda cerrado por escrito antes de empezar a construir. Nada de facturas que crecen mientras avanza el proyecto. Un precio que te damos se sostiene 15 días calendario.",
   ],
 
   // Los seis apartados se titulan igual en los cuatro servicios: la repetición
@@ -116,19 +127,19 @@ export const servicesPage: ServicesPage = {
       tiers: [
         {
           name: "Landing de conversión",
-          description: "Una página, para campañas y lanzamientos.",
+          description: "Una página, construida en código para campañas y lanzamientos. Sin plantilla de por medio: carga en menos de un segundo, que es lo que decide si el visitante que pagaste se queda.",
           priceFrom: "$1.800.000",
           timeline: "10–15 días",
         },
         {
           name: "Sitio corporativo",
-          description: "Hasta 8 secciones, con blog y panel de edición.",
+          description: "Hasta 8 secciones, con blog y panel de edición. Programado desde cero en Next.js, sin WordPress ni plugins — por eso se puede extender dentro de dos años sin rehacerlo.",
           priceFrom: "$4.500.000",
           timeline: "3–5 semanas",
         },
         {
           name: "Tienda en línea",
-          description: "Catálogo, carrito, pasarelas colombianas y panel de edición.",
+          description: "Catálogo, carrito, pasarelas colombianas y panel de edición. Tienda propia, no una plantilla de Shopify o WooCommerce adaptada: las reglas de precio, envío y descuento son las de tu negocio, no las que permite el tema que compraste.",
           priceFrom: "$7.000.000",
           timeline: "5–8 semanas",
         },
@@ -148,6 +159,43 @@ export const servicesPage: ServicesPage = {
         "Gestión de campañas de pauta",
         `Dominio y alojamiento anuales, que van a tu nombre y se pagan aparte (${domainYearlyPrice} el dominio; el alojamiento de un sitio como estos suele quedar en el plan gratuito)`,
       ],
+      comparison: {
+        title: "Sí, existen sitios por $400.000. Hablemos de eso.",
+        intro: [
+          "Los has visto en anuncios y son reales. No son una estafa: son ",
+          { strong: "otro producto" },
+          ". Vale la pena saber cuál de los dos necesitas antes de pagar cualquiera de los dos, y eso depende de tu negocio, no de tu presupuesto.",
+        ],
+        options: [
+          {
+            title: "Una plantilla configurada · desde $300.000",
+            text: "Compras un diseño ya hecho y alguien le cambia los textos, las fotos y los colores. Es rápido —días— y es lo más barato que hay.",
+            forWhom: "necesitas existir en internet, tener dónde mandar a quien te busca, y el sitio no es de donde van a venir tus clientes. Para muchos negocios esto es exactamente lo que hace falta, y decírtelo nos ahorra tiempo a los dos.",
+            limitationsLabel: "Dónde se queda corta:",
+            limitations: "carga lenta, porque arrastra código de un diseño pensado para mil negocios distintos. Difícil de cambiar sin romper algo. Y cuando el negocio crece, no crece con él: se rehace.",
+          },
+          {
+            title: "Un sitio en WordPress con plugins · desde $2.000.000",
+            text: "Un gestor de contenidos con extensiones para cada cosa: formularios, tienda, reservas, SEO. Es el estándar de la industria y funciona.",
+            forWhom: "vas a publicar mucho contenido tú mismo, necesitas funciones muy variadas rápido, y te sirve que lo pueda mantener casi cualquier proveedor.",
+            limitationsLabel: "Dónde se queda corta:",
+            limitations: "cada plugin es código de un tercero que hay que actualizar, que puede chocar con otro y que es la vía de entrada más común cuando un sitio se hackea. La velocidad se pelea plugin por plugin.",
+          },
+          {
+            title: "Desarrollo a medida en código · desde $1.800.000",
+            text: "Lo que hacemos. Se programa el sitio desde cero con Next.js y React —las mismas herramientas con las que están construidas las aplicaciones web que usas todos los días—. No hay plantilla ni plugins: solo el código que tu sitio necesita.",
+            forWhom: "el sitio tiene que vender, o va a recibir tráfico que pagaste, o tiene que seguir creciendo en dos años, o maneja información y procesos propios.",
+            limitationsLabel: "Lo que cuesta:",
+            limitations: "más dinero y más tiempo que las otras dos. Si tu caso es el primero de esta lista, no te lo vamos a vender.",
+          }
+        ],
+        close: [
+          "Una cosa que conviene saber: ",
+          { strong: "a medida no es una categoría de precio, es una categoría de producto." },
+          " Un sitio corporativo programado desde cero y uno montado sobre una plantilla pueden tener las mismas ocho secciones y verse parecidos el día de la entrega. Lo que los separa aparece después — en la velocidad, en lo que cuesta cambiarlos y en cuánto aguantan antes de que haya que empezar de nuevo. Por eso publicamos los precios y publicamos esto. ",
+          { strong: "La comparación barata es entre números; la que sirve es entre productos." },
+        ],
+      },
       proof: [
         "Cada página de este sitio puntúa ",
         { strong: "como mínimo 97 en rendimiento y 100 en accesibilidad" },
@@ -297,7 +345,7 @@ export const servicesPage: ServicesPage = {
       "Actualizaciones de seguridad y de dependencias",
       "Respaldos verificados",
       "Un informe periódico con los números acordados",
-      "Una bolsa de horas mensual para mejoras pequeñas",
+      "Dos horas al mes para mejoras pequeñas, que se acumulan hasta tres meses si no las usas",
     ],
     guarantee: "Los primeros 30 días tras la entrega van sin costo, en garantía.",
     noLockIn: {
