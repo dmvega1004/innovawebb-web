@@ -155,6 +155,36 @@ export default function ServicesPage() {
                 </ul>
               </div>
             </div>
+            {service.comparison && (
+              <div className="mt-16">
+                <h3 className="font-display text-2xl font-bold">{service.comparison.title}</h3>
+                <p className="mt-4 max-w-3xl text-lg leading-relaxed">
+                  <RichTextContent text={service.comparison.intro} />
+                </p>
+                <div className="mt-8 space-y-6">
+                  {service.comparison.options.map((option) => (
+                    <div
+                      key={option.title}
+                      className="rounded-lg border border-fg/10 bg-surface-muted p-6"
+                    >
+                      <h4 className="font-display text-lg font-bold">{option.title}</h4>
+                      <p className="mt-2 text-lg leading-relaxed">{option.text}</p>
+                      <p className="mt-4 text-lg leading-relaxed">
+                        <strong className="font-bold">Es la decisión correcta si </strong>
+                        {option.forWhom}
+                      </p>
+                      <p className="mt-4 text-lg leading-relaxed">
+                        <strong className="font-bold">{option.limitationsLabel} </strong>
+                        {option.limitations}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-8 max-w-3xl text-lg leading-relaxed">
+                  <RichTextContent text={service.comparison.close} />
+                </p>
+              </div>
+            )}
 
             {service.approach && (
               <div className="mt-12 border-l-4 border-brand-cyan pl-6">
