@@ -1,0 +1,118 @@
+---
+
+title: Tokens de diseño y contraste con Tailwind v4
+
+description: Cómo configuramos el sistema de diseño en InnovaWebb usando la nueva directiva @theme de Tailwind v4 y por qué medir el contraste es obligatorio.
+
+date: "2026-10-03"
+
+---
+
+
+
+Durante el desarrollo de la Fase 1 del sitio web de InnovaWebb, tomé la decisión de no empezar a programar componentes sin antes definir unas reglas claras para el sistema visual.
+
+
+No se trata solo de elegir colores bonitos. Se trata de que esos colores tengan un nombre y un propósito, y que garanticen que cualquier persona, independientemente de su capacidad visual o el tipo de pantalla que use, pueda leer el sitio sin esfuerzo.
+
+
+Así fue como estructuramos los tokens de diseño y configuramos Tailwind CSS v4 para el proyecto.
+
+
+## ¿Por qué usar Tokens de Diseño?
+
+
+
+Según lo que entendí en este sprint, un **token de diseño** es un nombre que se le asigna a un valor para explicar su función. En lugar de utilizar un valor "duro" en el código, usamos ese nombre.
+
+
+Por ejemplo, si tengo el color hexadecimal `#00B7D0` que representa el cian principal de InnovaWebb, podría agregarlo al código de esta manera:
+
+
+
+```css
+button {
+  background-color: #00B7D0;
+}
+```
+
+
+Pero en lugar de eso, creo un token en la raíz del proyecto así:
+
+CSS
+
+
+
+:root {
+
+--color-brand-cyan: #00B7D0;
+
+}
+
+
+Donde el nombre --color-brand-cyan corresponde a ese valor. Después puedo utilizar ese nombre (o token) en cualquier parte:
+
+CSS
+
+
+button {
+
+background-color: var(--color-brand-cyan);
+
+}
+
+
+Los tokens hacen explícito el sistema. En pocas palabras, significan que los tokens me dicen cuáles son las reglas visuales del sitio web sin tener que adivinar qué significa un código hexadecimal.
+
+
+La magia de Tailwind v4 y @theme
+
+
+Lo primero que entendí en este sprint fue la diferencia entre Tailwind v3 y Tailwind v4. Básicamente, en Tailwind 3 era necesario tener un archivo enorme llamado tailwind.config.js donde se configuraban colores, fuentes, tamaños, etc.
+
+
+En Tailwind v4, gran parte de esa configuración puede vivir directamente en el archivo CSS dentro de un bloque llamado @theme.
+
+Así se ve en nuestro archivo globals.css:
+
+CSS
+
+
+
+@import "tailwindcss";@theme {
+
+--color-brand-cyan: #00B7D0;
+
+--font-display: var(--font-poppins), sans-serif;
+
+}
+
+
+En pocas palabras, el archivo CSS no solamente contiene estilos, también contiene la definición del sistema de diseño para Tailwind CSS.
+
+Lo que hace @theme se puede explicar así: cuando escribimos --color-brand-cyan: #00B7D0;, le decimos a Tailwind "Quiero crear un color de diseño llamado brand-cyan, cuyo valor es #00B7D0". Tailwind reconoce que es un color por el prefijo --color-.
+
+
+A partir de ese nombre, genera las utilidades correspondientes automáticamente:
+
+
+<div className="bg-brand-cyan"> significa: usa --color-brand-cyan como color de fondo.
+<p className="text-brand-cyan"> significa: usa --color-brand-cyan como color de texto.
+<div className="border-brand-cyan"> significa: usa --color-brand-cyan para el borde.
+
+La regla innegociable: El contraste
+
+
+Tener los colores definidos en un solo lugar no sirve de nada si esos colores no se pueden leer. Y aquí está la lección más importante que aprendí al estructurar el diseño de InnovaWebb: la autoridad de quien lo dice no es evidencia. El contraste se mide, no se percibe.
+
+A simple vista, el texto blanco sobre un fondo cian (#00B7D0) parece perfectamente legible. Pero no lo es.
+
+Al medir ese contraste con las herramientas de accesibilidad (WCAG), descubrimos que la relación de contraste era insuficiente. Para solucionarlo, tuvimos que definir reglas estrictas sobre dónde y cómo usar cada token.
+
+
+Lecciones para mi yo del futuro
+
+El CSS más específico siempre gana: Al aplicar fuentes globales en layout.tsx hay que asegurarse de que no haya una regla de font-family genérica en el body del archivo globals.css que pise nuestro trabajo.
+Las decisiones se documentan: En esta fase decidimos no implementar el "modo oscuro" inmediatamente. Es mejor salir a producción con un modo claro bien hecho y evaluarlo en la Fase 2, que retrasar el lanzamiento del sitio por duplicar las revisiones de contraste visual.
+
+Al final del día, la configuración del sistema de diseño nos permitió construir todas las páginas de la Fase 1 mucho más rápido y sin errores de inconsistencia visual.
