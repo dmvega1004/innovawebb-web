@@ -73,7 +73,18 @@ Tener los colores definidos en un solo lugar no sirve de nada si esos colores no
 
 A simple vista, el texto blanco sobre un fondo cian (`#00B7D0`) parece perfectamente legible. Pero no lo es.
 
-Al medir ese contraste con las herramientas de accesibilidad (WCAG), descubrimos que la relación de contraste era insuficiente. Para solucionarlo, tuvimos que definir reglas estrictas sobre dónde y cómo usar cada token.
+Al medirlo, el texto blanco sobre `#00B7D0` da **2,42:1**. La norma WCAG exige **4,5:1** para texto normal. No está cerca: está a mitad de camino.
+
+Lo que lo arregla no es cambiar el cian, porque el cian es la marca. Es cambiar **qué se escribe encima**:
+
+| Combinación | Contraste | ¿Pasa? |
+|---|---|---|
+| Blanco sobre cian `#00B7D0` | 2,42:1 | ❌ |
+| Tinta `#0B1F2E` sobre cian | 6,95:1 | ✅ |
+
+De ahí salió una regla que el proyecto no ha vuelto a romper: **el cian es un color de relleno, nunca un color de texto sobre fondo claro.** Para escribir en cian existe un token aparte, `--color-brand-cyan-text` (`#007A8C`), que es el mismo tono oscurecido hasta llegar a 5,05:1.
+
+Y una propiedad del contraste que conviene saber, porque ahorra la mitad de las mediciones: **es simétrico.** La fórmula es `(L1 + 0,05) / (L2 + 0,05)` y no distingue cuál de los dos colores es el fondo. Si A sobre B pasa, B sobre A pasa con el mismo número.
 
 ## Lecciones que quedan
 
