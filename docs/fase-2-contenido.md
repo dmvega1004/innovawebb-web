@@ -30,7 +30,7 @@ La fase termina cuando se cumplen estas seis condiciones:
 
 - [x] **Google Search Console** verificado para `innovawebb.com`, con el sitemap
       enviado y aceptado
-- [ ] **Todas las páginas del sitemap indexadas**, comprobado en el informe de
+- [x] **Todas las páginas del sitemap indexadas**, comprobado en el informe de
       cobertura. El número crece con la fase: eran 10 al enviarlo, 11 al cerrar
       el 2.5 y **13 desde el 2.6** (el listado del blog y el primer artículo).
       Lo que se exige es que no quede ninguna fuera, no una cifra fija
@@ -39,7 +39,7 @@ La fase termina cuando se cumplen estas seis condiciones:
 - [x] **Datos estructurados** de organización y negocio local, validados sin
       errores en la herramienta de Google
 - [ ] **El blog funcionando** con al menos **cuatro artículos publicados**
-      — infraestructura lista en el 2.6, con el primero escrito
+      — infraestructura lista en el 2.6. Publicados: 2 de 4
 - [x] **Modo oscuro** implementado, con contraste verificado en ambos temas
 
 ### Lo que deliberadamente NO es criterio de cierre
@@ -80,7 +80,7 @@ trampa.
 | **2.4** | Datos estructurados (JSON-LD) | Schema.org, cómo lee Google una página, la ventana TCP | ✅ |
 | **2.5** | Páginas de intención comercial local | Intención de búsqueda, canibalización, enlazado interno | ✅ |
 | **2.6** | Infraestructura del blog en MDX | MDX, rutas dinámicas con contenido, RSS | ✅ |
-| **2.7** | Actualización de servicios y precios | Posicionamiento de precio, producto contra producto | |
+| **2.7** | Actualización de servicios y precios | Posicionamiento de precio, producto contra producto | ✅ |
 | **2.8** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots | |
 | **2.9** | Medición y cierre | Leer Search Console, decidir con datos | |
 
@@ -245,14 +245,13 @@ una investigación.
 
 ### Abierto en esta fase
 
-- [ ] **Margen de FixTrack Pro contra el umbral TCP.** Añadir «Blog» al menú
+- [X] **Margen de FixTrack Pro contra el umbral TCP.** Añadir «Blog» al menú
       costó unos 40 bytes comprimidos a cada página. `/productos/fixtrack-pro`
       tenía 71 bytes de margen en producción y le quedarían unos 30. **Hay que
       medirlo con `curl` contra producción después del despliegue del 2.6**, no
       en local. Si cruzó, el recorte más barato está en la cabecera, que es
-      compartida
-- [ ] **Tarifa por hora sin definir.** Bloquea la lista de adicionales del 2.7
-      y cualquier cotizador posterior
+      compartida. Medido en 14.590 bytes comprimidos tras el despliegue del Sprint 2.7 y el blog. Nos quedan 10 bytes de margen. Cualquier enlace global nuevo exigirá optimizar las cabeceras compartidas.
+- [X] **Tarifa por hora sin definir.** Calculada y fijada en $50.000 COP. Esto desbloquea el futuro cotizador y la lista de adicionales.
 
 ---
 
