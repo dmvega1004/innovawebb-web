@@ -86,6 +86,14 @@ De ahí salió una regla que el proyecto no ha vuelto a romper: **el cian es un 
 
 Y una propiedad del contraste que conviene saber, porque ahorra la mitad de las mediciones: **es simétrico.** La fórmula es `(L1 + 0,05) / (L2 + 0,05)` y no distingue cuál de los dos colores es el fondo. Si A sobre B pasa, B sobre A pasa con el mismo número.
 
+## Qué pasó después
+
+El modo oscuro llegó en la Fase 2, y la apuesta salió bien.
+
+La razón es exactamente la de este artículo. Como los colores no estaban escritos dentro de los componentes sino detrás de tokens con nombre, añadir el tema oscuro consistió en redefinir esos nombres dentro de un bloque `@media (prefers-color-scheme: dark)`. Los componentes apenas se tocaron: en todo el sitio hicieron falta cuatro clases `dark:`, y todas son para cambiar un logo por su versión en negativo.
+
+Lo que no ahorró el sistema fue la medición del contraste, que hubo que repetir sobre el doble de combinaciones. Los tokens evitan reescribir código; no evitan verificar que se lee.
+
 ## Lecciones que quedan
 
 1. **El CSS más específico siempre gana:** Al aplicar fuentes globales en `layout.tsx` hay que asegurarse de que no haya una regla de `font-family` genérica en el `body` del archivo `globals.css` que pise nuestro trabajo.

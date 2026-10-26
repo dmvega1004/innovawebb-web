@@ -14,15 +14,21 @@ export function generateMetadata(_props: PageProps<"/productos/fixtrack-pro">, p
 
 // Las capturas de celular son verticales: a todo el ancho ocuparían varias
 // pantallas de alto, así que se limitan a 240 px. Las de escritorio llenan su columna.
+// A las verticales se les da el ancho al que se ven y no sizes: así next/image
+// genera solo 1x y 2x, en vez de 15 anchos (de 32 a 3840) que nunca se usan.
 function screenshotLayout(image: ProductImage) {
   const isPortrait = image.height > image.width;
   return isPortrait
     ? {
         className: "mx-auto h-auto w-full max-w-60 rounded-xl border border-fg/10",
-        sizes: "240px",
+        width: 240,
+        height: Math.round((240 * image.height) / image.width),
+        sizes: undefined,
       }
     : {
         className: "h-auto w-full rounded-lg border border-fg/10",
+        width: image.width,
+        height: image.height,
         sizes: "(min-width: 768px) 50vw, 100vw",
       };
 }
@@ -175,8 +181,8 @@ export default function FixtrackProPage() {
                   </div>
                   <Image
                     src={step.image.src}
-                    width={step.image.width}
-                    height={step.image.height}
+                    width={layout.width}
+                    height={layout.height}
                     alt={step.image.alt}
                     sizes={layout.sizes}
                     className={layout.className}
@@ -213,8 +219,8 @@ export default function FixtrackProPage() {
                       <figure key={image.src}>
                         <Image
                           src={image.src}
-                          width={image.width}
-                          height={image.height}
+                          width={layout.width}
+                          height={layout.height}
                           alt={image.alt}
                           sizes={layout.sizes}
                           className={layout.className}
