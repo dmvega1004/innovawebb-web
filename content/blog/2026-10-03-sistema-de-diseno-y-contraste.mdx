@@ -4,7 +4,7 @@ description: Cómo configuramos el sistema de diseño en InnovaWebb usando la nu
 date: "2026-10-03"
 ---
 
-Durante el desarrollo de la Fase 1 del sitio web de InnovaWebb, tomé la decisión de no empezar a programar componentes sin antes definir unas reglas claras para el sistema visual. 
+Durante el desarrollo de la Fase 1 del sitio web de InnovaWebb, tomamos la decisión de no empezar a programar componentes sin antes definir unas reglas claras para el sistema visual. 
 
 No se trata solo de elegir colores bonitos. Se trata de que esos colores tengan un nombre y un propósito, y que garanticen que cualquier persona, independientemente de su capacidad visual o el tipo de pantalla que use, pueda leer el sitio sin esfuerzo.
 
@@ -12,9 +12,9 @@ Así fue como estructuramos los tokens de diseño y configuramos Tailwind CSS v4
 
 ## ¿Por qué usar Tokens de Diseño?
 
-Según lo que entendí en este sprint, un **token de diseño** es un nombre que se le asigna a un valor para explicar su función. En lugar de utilizar un valor "duro" en el código, usamos ese nombre.
+Un **token de diseño** es un nombre que se le asigna a un valor para explicar su función. En lugar de utilizar un valor "duro" en el código, usamos ese nombre.
 
-Por ejemplo, si tengo el color hexadecimal `#00B7D0` que representa el cian principal de InnovaWebb, podría agregarlo al código de esta manera:
+Por ejemplo, si tenemos el color hexadecimal `#00B7D0` que representa el cian principal de InnovaWebb, podríamos agregarlo al código de esta manera:
 
 ```css
 button {
@@ -22,7 +22,7 @@ button {
 }
 ```
 
-Pero en lugar de eso, creo un token en la raíz del proyecto así:
+Pero en lugar de eso, creamos un token en la raíz del proyecto así:
 
 ```css
 :root {
@@ -30,7 +30,7 @@ Pero en lugar de eso, creo un token en la raíz del proyecto así:
 }
 ```
 
-Donde el nombre `--color-brand-cyan` corresponde a ese valor. Después puedo utilizar ese nombre (o token) en cualquier parte:
+Donde el nombre `--color-brand-cyan` corresponde a ese valor. Después podemos utilizar ese nombre (o token) en cualquier parte:
 
 ```css
 button {
@@ -38,11 +38,11 @@ button {
 }
 ```
 
-Los tokens hacen explícito el sistema. En pocas palabras, significan que los tokens me dicen cuáles son las reglas visuales del sitio web sin tener que adivinar qué significa un código hexadecimal.
+Los tokens hacen explícito el sistema. En pocas palabras, significan que los tokens dicen cuáles son las reglas visuales del sitio web sin tener que adivinar qué significa un código hexadecimal.
 
 ## La magia de Tailwind v4 y `@theme`
 
-Lo primero que entendí en este sprint fue la diferencia entre Tailwind v3 y Tailwind v4. Básicamente, en Tailwind 3 era necesario tener un archivo enorme llamado `tailwind.config.js` donde se configuraban colores, fuentes, tamaños, etc.
+La primera diferencia que importa es la que hay entre Tailwind v3 y Tailwind v4. Básicamente, en Tailwind 3 era necesario tener un archivo enorme llamado `tailwind.config.js` donde se configuraban colores, fuentes, tamaños, etc.
 
 En Tailwind v4, gran parte de esa configuración puede vivir directamente en el archivo CSS dentro de un bloque llamado `@theme`.
 
@@ -69,13 +69,13 @@ A partir de ese nombre, genera las utilidades correspondientes automáticamente:
 
 ## La regla innegociable: El contraste
 
-Tener los colores definidos en un solo lugar no sirve de nada si esos colores no se pueden leer. Y aquí está la lección más importante que aprendí al estructurar el diseño de InnovaWebb: la autoridad de quien lo dice no es evidencia. El contraste se mide, no se percibe.
+Tener los colores definidos en un solo lugar no sirve de nada si esos colores no se pueden leer. Y aquí está la lección más importante de estructurar el diseño de InnovaWebb: la autoridad de quien lo dice no es evidencia. El contraste se mide, no se percibe.
 
 A simple vista, el texto blanco sobre un fondo cian (`#00B7D0`) parece perfectamente legible. Pero no lo es.
 
 Al medir ese contraste con las herramientas de accesibilidad (WCAG), descubrimos que la relación de contraste era insuficiente. Para solucionarlo, tuvimos que definir reglas estrictas sobre dónde y cómo usar cada token.
 
-## Lecciones para mi yo del futuro
+## Lecciones que quedan
 
 1. **El CSS más específico siempre gana:** Al aplicar fuentes globales en `layout.tsx` hay que asegurarse de que no haya una regla de `font-family` genérica en el `body` del archivo `globals.css` que pise nuestro trabajo.
 2. **Las decisiones se documentan:** En esta fase decidimos no implementar el "modo oscuro" inmediatamente. Es mejor salir a producción con un modo claro bien hecho y evaluarlo en la Fase 2, que retrasar el lanzamiento del sitio por duplicar las revisiones de contraste visual.

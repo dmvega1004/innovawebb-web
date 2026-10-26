@@ -96,10 +96,18 @@ originaron la hipótesis, fue el que la explicación anunciaba:
 
 | Página | Tamaño | FCP |
 |---|---|---|
-| La nueva (bajo el umbral) | 13.663 B | **0,75 s** |
-| `/servicios` (sobre el umbral) | 15.708 B | **0,90 s** |
+| La nueva, bajo el umbral | 13.663 B | **0,75 s** |
+| Otra por encima | 15.708 B | **0,90 s** |
 
 150 milisegundos otra vez.
+
+> **De dónde salen estas cifras.** Los tamaños se midieron contra
+> producción con `curl`. Los dos FCP son de Lighthouse en local, sobre un
+> build de producción: al medir el sitio ya desplegado la diferencia no
+> sale tan limpia, porque la red real tiene variaciones que la simulada
+> no. El umbral es real y el tamaño del documento también; lo que no
+> sobrevive al salir del laboratorio es la exactitud del número. Medido
+> el 19 de octubre de 2026.
 
 ## Cómo medirlo en tu sitio
 
