@@ -245,12 +245,32 @@ una investigación.
 
 ### Abierto en esta fase
 
-- [X] **Margen de FixTrack Pro contra el umbral TCP.** Añadir «Blog» al menú
-      costó unos 40 bytes comprimidos a cada página. `/productos/fixtrack-pro`
-      tenía 71 bytes de margen en producción y le quedarían unos 30. **Hay que
-      medirlo con `curl` contra producción después del despliegue del 2.6**, no
-      en local. Si cruzó, el recorte más barato está en la cabecera, que es
-      compartida. Medido en 14.590 bytes comprimidos tras el despliegue del Sprint 2.7 y el blog. Nos quedan 10 bytes de margen. Cualquier enlace global nuevo exigirá optimizar las cabeceras compartidas.
+- [x] **Margen de FixTrack Pro contra el umbral TCP.** Resuelto el 26-10-2026.
+      Historia completa, porque la hipótesis de partida era falsa:
+
+      | Momento | Tamaño | Margen |
+      |---|---|---|
+      | Tras añadir «Blog» al menú | 14.593 B | 7 B |
+      | **Tras el recorte** | **14.307 B** | **293 B** |
+
+      La sospecha era que el logo duplicado para el cambio de tema costaba
+      caro. Se midió y no: **quitar el logo entero ahorraba 195 bytes**, y
+      todas las alternativas con `<picture>` salían peor. Brotli comprime
+      casi gratis el texto repetido, así que dos `<Image>` casi idénticos
+      cuestan poco más que uno.
+
+      El coste real estaba en `sizes="240px"` de las tres capturas verticales:
+      hacía que `next/image` generara **15 anchos distintos, de 32 a 3840 px**,
+      cada uno con su hash. Quince URL únicas, que es justo lo que Brotli no
+      puede comprimir. Darles el ancho al que se ven de verdad y quitar
+      `sizes` ahorró **286 bytes**, más que borrar el logo.
+
+      El coste aceptado: en pantallas 3x las capturas se sirven a 640 px en
+      vez de 720, o sea 2,67× su tamaño visible en lugar de 3×.
+
+      > **La lección:** la intuición sobre tamaño comprimido no sirve. No
+      > cuesta lo que se repite, cuesta lo que es único. Mide antes de
+      > optimizar.
 - [X] **Tarifa por hora sin definir.** Calculada y fijada en $50.000 COP. Esto desbloquea el futuro cotizador y la lista de adicionales.
 
 ---

@@ -316,6 +316,66 @@ una medición.
 
 ---
 
+### `pnpm build` se cuelga sin consumir CPU: iCloud tiene bloqueada `.next`
+
+**Fase:** F2 · **Visto en:** sprint 2.8 (26 de octubre de 2026)
+
+Este no da ningún error. Es peor: no da nada. El comando se queda quieto, el
+ventilador no suena y el Monitor de Actividad dice que el proceso no está
+usando procesador. Parece que trabaja y no trabaja.
+
+Y lo más desconcertante: **`rm -rf .next` también se cuelga.**
+
+**Qué se ve.**
+
+- `pnpm build` sin avanzar y sin consumo de CPU
+- `rm -rf .next` sin terminar nunca
+- A veces, builds que terminan pero con archivos a medio escribir
+
+**Por qué pasa.** El repositorio vive en `~/Documents/`, y esa carpeta la
+sincroniza **iCloud Drive**. `.next` son miles de archivos de compilación que
+cambian en cada build — y iCloud intenta subirlos todos.
+
+Mientras iCloud tiene un archivo abierto para sincronizarlo, el sistema no deja
+sobrescribirlo ni borrarlo. El proceso no falla: **espera**. Por eso no hay
+error y no hay consumo de CPU.
+
+Medido el 26 de octubre: `.next` ocupaba **503 MB**. Medio gigabyte de archivos
+regenerables compitiendo por tu cuota de iCloud y bloqueando cada build.
+
+**Cómo detectarlo.** Tres señales juntas bastan:
+
+```sh
+du -sh .next                          # cientos de MB
+pwd | grep -q Documents && echo "⚠️  dentro de iCloud"
+brctl log --wait --shorten            # actividad de iCloud en vivo
+```
+
+Si el proceso está parado, la carpeta está dentro de `~/Documents` y `brctl`
+muestra movimiento, es esto.
+
+**Cómo arreglarlo.** No sirve de nada borrar `.next` y volver a compilar: se
+regenera y vuelve a bloquearse. Hay que **sacar el repositorio de iCloud**:
+
+```sh
+mkdir -p ~/Developer
+mv ~/Documents/INNOVAWEBB/innovawebb-web ~/Developer/
+cd ~/Developer/innovawebb-web
+rm -rf .next                          # ahora sí termina
+pnpm build
+```
+
+> **Qué va en iCloud y qué no.** Los documentos sí: el brochure, el kit de
+> logos, los PDF. El código compilado no. La regla simple es que **lo que se
+> regenera solo no se respalda**, y `.next`, `node_modules` y `.turbo` se
+> regeneran solos.
+
+**La lección.** Un proceso parado sin consumir CPU no está trabajando: está
+esperando algo. Y lo que espera casi nunca es el procesador — es un archivo,
+un puerto o la red.
+
+---
+
 ## Conceptos que aparecen aquí
 
 | Término | Definición |
