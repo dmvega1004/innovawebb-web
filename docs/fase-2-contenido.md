@@ -89,6 +89,7 @@ trampa.
 | **2.5** | Páginas de intención comercial local | Intención de búsqueda, canibalización, enlazado interno | ✅ |
 | **2.6** | Infraestructura del blog en MDX | MDX, rutas dinámicas con contenido, RSS | ✅ |
 | **2.7** | Actualización de servicios y precios | Posicionamiento de precio, producto contra producto | ✅ |
+| **2.7b** | Lista de adicionales con precio | Piso contra precio, margen de reutilización | ✅ |
 | **2.8** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots | ✅ |
 | **2.9** | Medición y cierre | Leer Search Console, decidir con datos | |
 
@@ -99,7 +100,11 @@ trampa.
      recuerdo.
 
      El 2.7 se insertó el 19-10-2026 y esta vez la tabla se corrigió el
-     mismo día. Los artículos pasaron a 2.8 y el cierre a 2.9. -->
+     mismo día. Los artículos pasaron a 2.8 y el cierre a 2.9.
+
+     El 2.7b se insertó el 27-10-2026 como continuación del 2.7. Se llama
+     «b» para no renumerar el 2.9, que ya aparece citado como el sprint de
+     cierre. -->
 
 ### Por qué los precios entraron antes de los artículos
 
@@ -304,8 +309,14 @@ página más.
 
 **Por qué todavía no.** Un cotizador con tres opciones devuelve uno de los tres
 números que ya están publicados en `/servicios`: no aporta nada. Su valor está
-entero en los adicionales, y los adicionales están bloqueados por la tarifa por
-hora. **El orden obligado es tarifa → adicionales → cotizador.**
+entero en los adicionales. **El orden obligado es tarifa → adicionales →
+cotizador.**
+
+**Desbloqueado desde el 2.7b (27-10-2026).** La tarifa está fijada y los seis
+adicionales de desarrollo web ya están publicados con precio en `/servicios`.
+Ya no falta nada para construirlo, pero sigue siendo de la fase 3: esta fase es
+que te encuentren, y un cotizador es una herramienta de venta, no de
+visibilidad.
 
 **Dos decisiones de diseño que ya se pueden anotar:**
 
@@ -529,6 +540,67 @@ Este sprint produce poco código y mucho conocimiento operativo. Anota:
 
 ---
 
+## Sprint 2.7b · Adicionales con precio
+
+Continuación del 2.7. Desarrollo web publica seis adicionales con precio en
+`/servicios`, justo debajo de «Qué no incluye», y cada nivel declara dos
+rondas de ajustes. La fuente es `content/borradores/servicios-adicionales.md`.
+Los números de cómo se calculó cada precio están en ese borrador y no salen de
+ahí; lo que sigue son las ideas, que sí se estudian.
+
+### El piso no es el precio
+
+Multiplicar las horas que te toma algo por tu tarifa da el **piso**: lo mínimo
+que tienes que cobrar para no perder dinero. No dice cuánto cobrar. El precio
+sale de cuánto vale para el cliente y de lo que cuesta la alternativa que
+tiene.
+
+Si cobras al piso todo lo que vendes, trabajas sin margen: cualquier
+estimación que se quede corta te deja perdiendo, y no queda nada para el mes
+en que no entra ningún proyecto. El piso sirve para una sola pregunta:
+¿por debajo de qué número digo que no?
+
+### Margen de reutilización
+
+Los adicionales son de dos tipos, y no se tratan igual:
+
+- **Los que reutilizan lo ya pagado.** Una sección más no empieza de cero: el
+  sistema de diseño, el despliegue y el panel ya existen. Por eso puede costar
+  mucho menos que una sección del paquete —el texto de la página lo dice:
+  «no cuesta lo que costó la primera»— y aun así ser el adicional que más deja.
+  El cliente paga menos que por la primera y tú trabajas mucho menos que en la
+  primera. Cobrarla a horas regalaría justo la parte rentable.
+- **Los que son puro tiempo.** La redacción, una ronda de ajustes, un artículo.
+  No reutilizan nada, así que el precio queda cerca del piso. La redacción va
+  justo en el piso a propósito: se ofrece como comodidad para que el cliente no
+  tenga que buscar a otro proveedor, no como negocio.
+
+### Por qué no se publica la tarifa por hora
+
+Si el cliente conoce la tarifa, puede dividir cada precio entre ella y
+obtener las horas. A partir de ahí la negociación deja de ser sobre el valor
+(«¿cuánto me sirve una sección más?») y pasa a ser sobre el tiempo («¿de
+verdad te toma tanto?»). Y esa discusión siempre se pierde: el cliente no ve
+el trabajo, solo el número, y cualquier hora le parece inflada.
+
+Peor todavía con los adicionales que reutilizan: la división revelaría que el
+precio está muy por encima de las horas, y lo que es un margen legítimo se
+leería como un abuso. Se publica el precio, que es lo que el cliente compra;
+la tarifa es una herramienta interna para saber dónde está el piso.
+
+### Un compromiso sin número es una zona gris
+
+Hasta este sprint, «Qué incluye» no decía cuántas rondas de ajustes trae un
+nivel. Es el mismo problema que tenía la bolsa de horas del soporte en el 2.7:
+sin número, el cliente que entiende poco asume que son ilimitadas, y el que
+entiende desconfía. Las dos lecturas juegan en contra.
+
+Además, sin número el adicional «Una ronda extra de ajustes» no tiene
+sentido: ¿extra sobre cuántas? Por eso los dos cambios van juntos: «Qué
+incluye» dice dos, y el adicional pone precio a la tercera.
+
+---
+
 ## Autoevaluación
 
 Al cerrar la fase, responde por escrito y sin mirar:
@@ -540,3 +612,6 @@ Al cerrar la fase, responde por escrito y sin mirar:
 5. ¿Qué es la canibalización y cómo se evita?
 6. ¿Por qué las posiciones en Google no son criterio de cierre de esta fase?
 7. ¿De dónde sale el contenido de tus artículos, y por qué de ahí?
+8. ¿Por qué la redacción de textos se cobra al piso y la sección adicional no?
+9. ¿Qué tiene que existir antes de construir un cotizador, y por qué en ese
+   orden?
