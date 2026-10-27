@@ -21,6 +21,17 @@ export type ComparisonOption = {
   limitations: string;
 };
 
+export type AddOn = {
+  name: string;
+  // Precio ya formateado, como en ServiceTier: se muestra, no se calcula.
+  price: string;
+  // true cuando el precio depende del tamaño del sitio («Desde»).
+  from?: boolean;
+  // Lo que va después del precio, si hace falta: «por sección».
+  unit?: string;
+  description: string;
+};
+
 export type Service = {
   // Sirve de ancla en la URL (/servicios#desarrollo-web) y de id del título.
   id: string;
@@ -32,6 +43,10 @@ export type Service = {
   includedTitle: string;
   included: RichText[];
   excluded: string[];
+  // Pone precio a lo que el paquete no trae, para que el precio base se lea
+  // como base y no haga falta una reunión para saber cuánto cuesta lo demás.
+  // Solo lo tiene desarrollo web: los otros servicios se cotizan completos.
+  addOns?: { title: string; intro: string; items: AddOn[] };
   // Responde la objeción del precio en el único servicio donde aparece:
   // los anuncios de sitios baratos no compiten con el software a medida.
   comparison?: { title: string; intro: RichText; options: ComparisonOption[]; close: RichText };
@@ -152,13 +167,54 @@ export const servicesPage: ServicesPage = {
         "Analítica configurada para saber de dónde viene cada contacto",
         "Dominio, despliegue y certificado de seguridad",
         "Capacitación para que edites contenido sin depender de nosotros",
+        "Dos rondas de ajustes sobre lo entregado",
       ],
       excluded: [
-        "La redacción de todos los textos. Te acompañamos y proponemos, pero el conocimiento del negocio es tuyo",
+        "La redacción de los textos, que puedes sumar como adicional. Te acompañamos y proponemos, pero el conocimiento del negocio es tuyo",
         "Fotografía y vídeo profesional",
         "Gestión de campañas de pauta",
         `Dominio y alojamiento anuales, que van a tu nombre y se pagan aparte (${domainYearlyPrice} el dominio; el alojamiento de un sitio como estos suele quedar en el plan gratuito)`,
       ],
+      addOns: {
+        title: "Lo que puedes sumar",
+        intro:
+          "Los precios de arriba son la base. Si tu proyecto necesita algo más, esto es lo que cuesta, sin reunión de por medio.",
+        items: [
+          {
+            name: "Una sección más",
+            price: "$300.000",
+            description: "Una página más sobre las que incluye tu nivel, con el diseño del sitio, adaptada a móvil y lista para Google. Reutiliza lo que ya está construido: por eso no cuesta lo que costó la primera.",
+          },
+          {
+            name: "Redacción de textos",
+            price: "$100.000",
+            unit: "por sección",
+            description: "Te entrevistamos, escribimos los textos de la sección y los corregimos una vez con tus comentarios. El conocimiento del negocio sigue siendo tuyo; nosotros lo ponemos en palabras.",
+          },
+          {
+            name: "Un artículo de blog",
+            price: "$250.000",
+            description: "Escrito, revisado contigo y publicado, pensado para responder lo que tus clientes buscan. Ayuda a que te encuentren; ningún artículo garantiza una posición en Google.",
+          },
+          {
+            name: "Migración de tu sitio actual",
+            price: "$500.000",
+            from: true,
+            description: "Pasamos el contenido de tu sitio viejo al nuevo y redirigimos cada dirección antigua a la nueva, para que Google y los enlaces que ya tienes no terminen en una página de error. El precio sube con el número de páginas.",
+          },
+          {
+            name: "Un idioma más",
+            price: "$900.000",
+            from: true,
+            description: "El sitio preparado para dos idiomas: una dirección por idioma y la señal que le dice a Google qué página corresponde a cuál. La traducción no está incluida.",
+          },
+          {
+            name: "Una ronda extra de ajustes",
+            price: "$200.000",
+            description: "Cada nivel trae dos rondas de ajustes sobre lo entregado. Si necesitas una tercera, cuesta esto.",
+          },
+        ],
+      },
       comparison: {
         title: "Sí, existen sitios por $400.000. Hablemos de eso.",
         intro: [
