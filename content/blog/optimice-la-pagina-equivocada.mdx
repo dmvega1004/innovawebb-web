@@ -8,6 +8,10 @@ date: "2026-10-26"
   ⚠️ Las cifras salen de content/borradores/blog-optimice-la-pagina-equivocada.md
   y son mediciones reales de innovawebb.com. Antes de editar, relee las siete
   restricciones de la cabecera de ese borrador.
+
+  Las diferencias de la tabla de las seis alternativas se recalcularon
+  restando los valores absolutos, que son lo medido: las del borrador
+  salían con un byte de desfase respecto a su propia base de 13.118.
 */}
 
 Este artículo cuenta un error nuestro. Teníamos una página al borde de un
@@ -67,31 +71,31 @@ Antes de elegir una alternativa medimos el coste real del bloque. La forma
 honesta de hacerlo es quitarlo entero y ver cuánto baja el documento: no para
 dejarlo así, sino para conocer el techo de lo que se puede ahorrar.
 
-> **Quitar el logo por completo ahorraba 195 bytes.**
+> **Quitar el logo por completo ahorraba 196 bytes.**
 
 Ese era el techo. Cualquier alternativa que mantuviera el logo iba a ahorrar
-menos de 195, y necesitábamos más.
+menos de 196, y necesitábamos más.
 
 Y hubo algo peor. Medimos seis variantes, todas con Brotli en local:
 
 | Alternativa | Brotli local | Diferencia |
 |---|---|---|
 | Base: dos `<Image>` | 13.118 | — |
-| Sin logo *(solo de referencia)* | 12.922 | −195, techo |
-| `<picture>` + `getImageProps` | 13.229 | **+112, peor** |
-| `<picture>` envolviendo `<Image>` | 13.196 | **+79, peor** |
-| `<picture>`, una URL por tema | 13.131 | **+14, peor** |
-| Dos `<Image unoptimized>` | 13.106 | −11, mejor |
+| Sin logo *(solo de referencia)* | 12.922 | −196, techo |
+| `<picture>` + `getImageProps` | 13.229 | **+111, peor** |
+| `<picture>` envolviendo `<Image>` | 13.196 | **+78, peor** |
+| `<picture>`, una URL por tema | 13.131 | **+13, peor** |
+| Dos `<Image unoptimized>` | 13.106 | −12, mejor |
 | `<picture>` con los PNG originales | 13.108 | −10, mejor |
 
 **Las tres variantes con `<picture>` y webp optimizado salían peor que el punto
 de partida.** La URL del `<source>` también viaja en los datos de hidratación,
 así que añadir el elemento no sustituía nada: sumaba.
 
-Y las dos únicas que ahorraban algo lo hacían sirviendo los PNG originales, de
-52 y 36 KB, en lugar del webp optimizado de 5 KB. Decenas de kilobytes de
-imagen para ahorrar diez bytes de HTML. Eso no es una optimización: es un
-intercambio pésimo disfrazado de una.
+Y las dos únicas que ahorraban algo lo hacían sirviendo el PNG original del
+logo, de 52 o de 36 KB según el tema, en lugar del webp optimizado de 5 KB.
+Una imagen mucho más pesada para ahorrar diez o doce bytes de HTML. Eso no es
+una optimización: es un intercambio pésimo disfrazado de una.
 
 El logo se quedó exactamente como estaba.
 
