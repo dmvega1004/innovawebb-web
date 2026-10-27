@@ -282,7 +282,8 @@ docs/                 documentación de estudio — no tocar sin pedirlo
   `surface-muted` (globals.css). Están medidos sobre ese fondo en los dos
   temas; un cuarto color habría que medirlo antes.
 - **`/blog` debe quedar bajo el umbral de los 14.600 bytes**; los artículos
-  pueden cruzarlo.
+  pueden cruzarlo, con una excepción: «Optimicé la página equivocada» habla
+  justamente del umbral, y un artículo que lo explica no puede incumplirlo.
 
 ### Datos estructurados (JSON-LD)
 
@@ -339,13 +340,23 @@ línea. Un kilobyte de más puede no costar nada, o costar un viaje entero.
     -w '%{size_download} + %{size_header}\n' https://innovawebb.com/servicios
   ```
 
+- **El factor de calibración Brotli local → Vercel no es único.** Varía entre
+  1,056 y 1,073 según la página (medido en seis páginas el 26-10-2026). Para
+  estimar se usa **1,073**, el máximo observado, porque el error que importa es
+  el que te hace cruzar el umbral sin saberlo — y en las dos últimas mediciones
+  la realidad pesó más que la estimación, +74 y +12 bytes. El máximo se revisa
+  cuando haya más páginas medidas. La estimación sirve para decidir antes de
+  desplegar; la cifra que vale sigue siendo la de `curl` contra producción.
 - **Lo que se pinta en el servidor cuenta dos veces.** El App Router repite el
   contenido en los datos de React que van al final del HTML. Un párrafo de
   500 bytes añade cerca del doble antes de comprimir.
 - **Antes de crecer una página, mira cuánto margen le queda.** `/servicios`
   tenía 410 bytes antes de los datos estructurados y los superó con ellos;
-  FixTrack Pro queda casi en el borde. Si una página ya cruzó, lo que añadas no
-  empeora la ventana, pero sí el total.
+  FixTrack Pro llegó a quedar a 7 bytes y desde el 26-10-2026 tiene 293. Si una
+  página ya cruzó, lo que añadas no empeora la ventana, pero sí el total.
+- **El artículo «Optimicé la página equivocada» está a 112 bytes del umbral.**
+  No se le añade ni una línea sin medir antes. Es la excepción a la regla de
+  que los artículos pueden cruzarlo: cuenta cómo no cruzarlo.
 
 ## Qué NO hacer
 

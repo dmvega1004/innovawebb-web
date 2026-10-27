@@ -1,5 +1,5 @@
 <!--
-BORRADOR DE CONTENIDO — Actualización de /servicios (sprint 2.6)
+BORRADOR DE CONTENIDO — Actualización de /servicios (sprint 2.7)
 
 Fuente para que Claude Code actualice `src/content/servicios.ts`.
 
@@ -287,6 +287,7 @@ DECIDIDO EL 19-10-2026
       forma explícita y honesta, en el bloque de la sección 2
 - [x] Bolsa de horas: 2 al mes, acumulables hasta 3 meses
 - [x] Soporte mensual: se queda en $600.000
-- [ ] Tarifa por hora: SIN DEFINIR. Bloquea la lista de adicionales
+- [x] Tarifa por hora: $50.000 COP, fijada el 26-10-2026. Desbloquea la
+      lista de adicionales
 - [ ] Garantía de entrega: sin decidir
 -->

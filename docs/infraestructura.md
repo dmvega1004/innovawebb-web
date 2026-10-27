@@ -6,7 +6,7 @@ Registro de los servicios del proyecto: qué está contratado, dónde y en qué 
 > escribe aquí ni en ningún archivo del repositorio. Las credenciales viven en
 > `.env.local` (que Git ignora) y en el panel de cada servicio.
 
-Última actualización: 1 de octubre de 2026
+Última actualización: 27 de octubre de 2026
 
 ---
 
@@ -24,8 +24,13 @@ Registro de los servicios del proyecto: qué está contratado, dónde y en qué 
 | Precio | 11,08 USD/año (registro y renovación iguales) |
 | Correo de la cuenta | innovawebb.info@gmail.com |
 
-**Pendiente en F1:** apuntar los DNS a Vercel. Porkbun no obliga a usar sus
-servidores de nombres, así que se podrá hacer directo o pasando por Cloudflare.
+**Hecho en F1:** los DNS apuntan a Vercel y el sitio está en producción en
+`innovawebb.com`. [PENDIENTE: anotar si se hizo directo en Porkbun o pasando
+por Cloudflare]
+
+Registros TXT de verificación que viven en este DNS y **no se borran**: el de
+Resend (dominio de envío) y el de Google Search Console (propiedad de dominio).
+Si se borran, el servicio correspondiente deja de reconocer el dominio.
 
 **Nota:** Verisign sube la tarifa mayorista el 1 de noviembre de 2026. Renovar
 por varios años antes de esa fecha fijaría el precio actual. No es urgente, pero
@@ -80,6 +85,11 @@ sino que el valor mostrado es el final.
 | Visibilidad | Privado |
 | Rama principal | `main` |
 | Acceso | Clave SSH ed25519 en `~/.ssh/id_ed25519` |
+| Carpeta local | `~/Developer/innovawebb-web` |
+
+**El repositorio no va en `~/Documents`.** Hasta el 26-10-2026 vivía ahí, y
+iCloud bloqueaba `.next` y dejaba los builds colgados. La historia completa
+está en `errores-comunes.md`.
 
 ---
 
@@ -94,12 +104,19 @@ sino que el valor mostrado es el final.
 
 ---
 
+## Servicios en uso
+
+| Servicio | Para qué | Estado |
+|---|---|---|
+| **Vercel** | Alojar el sitio | En producción. Plan: [PENDIENTE: Hobby o Pro — el Hobby es solo para uso no comercial] |
+| **Resend** | Correo del formulario de contacto | Dominio de envío verificado por DNS. Plan: [PENDIENTE: confirmar] |
+| **Google Search Console** | Indexación y búsquedas | Propiedad de dominio verificada por DNS. Sitemap enviado el 18-10-2026, 16 URLs descubiertas |
+| **Google Business Profile** | Resultados locales | Verificado como negocio de área de servicio, **sin dirección pública** |
+
 ## Pendiente de contratar
 
 | Servicio | Para qué | Cuándo | Costo |
 |---|---|---|---|
-| **Vercel Pro** | Alojar el sitio. El plan Hobby es solo para uso no comercial | F1 | 20 USD/mes |
-| **Resend** | Correo del formulario de contacto | F1 | Gratis hasta 3.000 correos/mes |
 | **Supabase** | Base de datos, autenticación y archivos | F3 | Gratis al inicio · 25 USD/mes en F4 |
 | **Railway** | Solo si algún proceso supera los 60 s o debe estar siempre encendido | F5 si aplica | 0–20 USD/mes |
 
@@ -107,9 +124,9 @@ sino que el valor mostrado es el final.
 
 ## Correo del dominio
 
-Todavía sin configurar. En F1 hay que decidir entre un buzón real
-(`hola@innovawebb.com`, con Google Workspace o Zoho) y un dominio de envío
-configurado solo para los correos automáticos del sitio.
+Los correos automáticos del formulario salen por Resend, con el dominio de
+envío verificado. [PENDIENTE: confirmar si existe además un buzón real tipo
+`hola@innovawebb.com`, con Google Workspace o Zoho]
 
 En ambos casos harán falta los registros **SPF**, **DKIM** y **DMARC** en el DNS.
 Sin ellos, los correos del formulario acabarán en spam.

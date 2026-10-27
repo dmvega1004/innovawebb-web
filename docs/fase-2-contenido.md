@@ -30,16 +30,24 @@ La fase termina cuando se cumplen estas seis condiciones:
 
 - [x] **Google Search Console** verificado para `innovawebb.com`, con el sitemap
       enviado y aceptado
-- [x] **Todas las páginas del sitemap indexadas**, comprobado en el informe de
+- [ ] **Todas las páginas del sitemap indexadas**, comprobado en el informe de
       cobertura. El número crece con la fase: eran 10 al enviarlo, 11 al cerrar
-      el 2.5 y **13 desde el 2.6** (el listado del blog y el primer artículo).
+      el 2.5, **13 desde el 2.6** (el listado del blog y el primer artículo) y
+      **16 desde el 2.8** (los cuatro artículos).
       Lo que se exige es que no quede ninguna fuera, no una cifra fija
+      — **Estado al 27-10-2026: 11 de 16.** Faltan `/casos/conta` y
+      `/productos/fixtrack-pro` («Descubierta: actualmente sin indexar»: Google
+      las conoce pero aún no las ha rastreado) y los tres artículos con URL del
+      26-10, que el informe —actualizado por última vez el 22-10— todavía no
+      incluye. Pendiente: pedir la indexación a mano de las cinco. Se vuelve a
+      revisar en el 2.9
 - [x] **Perfil de Google Business publicado y verificado**, configurado como
       negocio de área de servicio (sin dirección pública)
 - [x] **Datos estructurados** de organización y negocio local, validados sin
       errores en la herramienta de Google
-- [ ] **El blog funcionando** con al menos **cuatro artículos publicados**
-      — infraestructura lista en el 2.6. Publicados: 2 de 4
+- [x] **El blog funcionando** con al menos **cuatro artículos publicados**
+      — infraestructura lista en el 2.6. Publicados: 4 de 4, los dos
+      últimos el 26-10-2026
 - [x] **Modo oscuro** implementado, con contraste verificado en ambos temas
 
 ### Lo que deliberadamente NO es criterio de cierre
@@ -81,7 +89,7 @@ trampa.
 | **2.5** | Páginas de intención comercial local | Intención de búsqueda, canibalización, enlazado interno | ✅ |
 | **2.6** | Infraestructura del blog en MDX | MDX, rutas dinámicas con contenido, RSS | ✅ |
 | **2.7** | Actualización de servicios y precios | Posicionamiento de precio, producto contra producto | ✅ |
-| **2.8** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots | |
+| **2.8** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots | ✅ |
 | **2.9** | Medición y cierre | Leer Search Console, decidir con datos | |
 
 <!-- El 2.3 se insertó sobre la marcha el 17-10-2026 y esta tabla no se
@@ -209,7 +217,7 @@ existir.
 | **Horario de atención** | Perfil de Google Business | Sprint 2.1 |
 | **Acceso a Search Console** con la cuenta de InnovaWebb | Verificar el dominio | Sprint 2.1 |
 | **Qué te preguntan los clientes** antes de contratar, con sus palabras | Páginas de intención comercial y preguntas frecuentes | Sprint 2.5 ✅ |
-| **Tu tarifa por hora**, calculada con tus tiempos reales | Lista de adicionales con precio, y cualquier cotizador futuro | Sprint 2.7 |
+| **Tu tarifa por hora**, calculada con tus tiempos reales | Lista de adicionales con precio, y cualquier cotizador futuro | Sprint 2.7 ✅ |
 | **Tus apuntes de `docs/apuntes/`** | Materia prima de los artículos | Sprint 2.8 |
 | **Logo en formato cuadrado** y una imagen de portada | Perfil de Google Business | Sprint 2.1 |
 
@@ -232,8 +240,9 @@ una investigación.
 
 ## Pendientes heredados de la fase 1
 
-- [ ] **Brochure**: página 3 dice «por encima de 90», debe decir 97. Y el
-      documento trata de usted mientras el sitio tutea
+- [ ] **Brochure**: página 3 dice «por encima de 90», debe decir 97. El
+      documento trata de usted mientras el sitio tutea. Y le falta el caso
+      web de CONTA y TAELCO
 - [ ] **Política de privacidad**: revisión por un abogado **antes de la fase 3**
 - [ ] **Imágenes de Open Graph por caso**: hoy las nueve páginas comparten la
       misma tarjeta. `opengraph-image.tsx` dentro de `casos/[slug]` permitiría
@@ -271,7 +280,10 @@ una investigación.
       > **La lección:** la intuición sobre tamaño comprimido no sirve. No
       > cuesta lo que se repite, cuesta lo que es único. Mide antes de
       > optimizar.
-- [X] **Tarifa por hora sin definir.** Calculada y fijada en $50.000 COP. Esto desbloquea el futuro cotizador y la lista de adicionales.
+- [x] **Tarifa por hora sin definir.** Calculada y fijada en $50.000 COP el
+      26-10-2026. Esto desbloquea el futuro cotizador y la lista de adicionales.
+- [ ] **Instagram** (`innova.webb`): la descripción del perfil sigue siendo la
+      anterior al sitio
 
 ---
 
