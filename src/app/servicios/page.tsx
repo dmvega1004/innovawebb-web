@@ -155,6 +155,40 @@ export default function ServicesPage() {
                 </ul>
               </div>
             </div>
+
+            {/* Justo después de «Qué no incluye»: quien acaba de leer que la
+                redacción no va en el paquete encuentra aquí cuánto cuesta.
+                Las tarjetas copian las de los niveles para que el precio se
+                lea igual en todo el servicio. */}
+            {service.addOns && (
+              <div className="mt-12">
+                <h3 className="font-display text-lg font-bold">{service.addOns.title}</h3>
+                <p className="mt-2 max-w-3xl text-lg leading-relaxed">{service.addOns.intro}</p>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {service.addOns.items.map((addOn) => (
+                    <li
+                      key={addOn.name}
+                      className="flex flex-col rounded-lg border border-fg/10 bg-surface-muted p-6"
+                    >
+                      <h4 className="font-display text-lg font-bold">{addOn.name}</h4>
+                      <p className="mt-1 text-lg leading-relaxed text-fg-muted">
+                        {addOn.description}
+                      </p>
+                      <dl className="mt-auto pt-6">
+                        <dt className="text-lg text-fg-muted">
+                          {addOn.from ? labels.priceFrom : labels.price}
+                        </dt>
+                        <dd>
+                          <span className="font-display text-3xl font-bold">{addOn.price}</span>
+                          {addOn.unit && <span className="text-lg"> {addOn.unit}</span>}
+                        </dd>
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {service.comparison && (
               <div className="mt-16">
                 <h3 className="font-display text-2xl font-bold">{service.comparison.title}</h3>

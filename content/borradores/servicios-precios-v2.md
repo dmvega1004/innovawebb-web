@@ -241,6 +241,8 @@ de redacción.
 
 ### A · Lista de adicionales con precio
 
+> **Resuelto el 27-10-2026** en el sprint 2.7b: ver `servicios-adicionales.md`.
+
 Las agencias que publican precios cobran aparte cada cosa que no está en
 el paquete base, y la publican: una sección más, la redacción de los
 textos, un blog con artículos, la migración de un sitio viejo, un idioma
