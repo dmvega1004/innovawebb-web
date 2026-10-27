@@ -2,7 +2,22 @@ import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // El artículo del sistema de diseño se publicó con la fecha en la URL,
+  // porque el slug sale del nombre del archivo y ese llevaba el prefijo
+  // 2026-10-03. Google ya tenía indexada la URL vieja, así que al
+  // renombrarlo hay que redirigir: un 308 le dice que se mudó para
+  // siempre y traslada al destino lo que la página tenía ganado.
+  // Esta redirección no se quita nunca: puede haber enlaces externos,
+  // marcadores o lectores de RSS apuntando ahí.
+  async redirects() {
+    return [
+      {
+        source: "/blog/2026-10-03-sistema-de-diseno-y-contraste",
+        destination: "/blog/sistema-de-diseno-y-contraste",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 // Los artículos del blog (content/blog/*.mdx) se compilan a componentes de
