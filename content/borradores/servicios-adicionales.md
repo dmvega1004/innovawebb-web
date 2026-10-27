@@ -92,7 +92,7 @@ esto es lo que cuesta, sin reunión de por medio.
 | **Un artículo de blog** | $250.000 | Escrito, revisado contigo y publicado, pensado para responder lo que tus clientes buscan. Ayuda a que te encuentren; ningún artículo garantiza una posición en Google. |
 | **Migración de tu sitio actual** | Desde $500.000 | Pasamos el contenido de tu sitio viejo al nuevo y redirigimos cada dirección antigua a la nueva, para que Google y los enlaces que ya tienes no terminen en una página de error. El precio sube con el número de páginas. |
 | **Un idioma más** | Desde $900.000 | El sitio preparado para dos idiomas: una dirección por idioma y la señal que le dice a Google qué página corresponde a cuál. La traducción no está incluida. |
-| **Una ronda extra de ajustes** | $200.000 | Cada nivel trae dos rondas de ajustes sobre lo entregado. Si necesitas una tercera, cuesta esto. |
+| **Una ronda extra de ajustes** | $200.000 | Cada nivel trae dos rondas de ajustes antes de la entrega. Si necesitas una tercera, cuesta esto. Lo que surja después de entregar entra en el soporte, que los primeros 30 días va sin costo. |
 
 > **Nota para quien lo escriba:** los seis textos siguen el mismo
 > patrón —qué recibes y, cuando hace falta, qué no—. El adicional de
@@ -112,7 +112,7 @@ esto es lo que cuesta, sin reunión de por medio.
 
 Se añade **al final** de `services[0].included`:
 
-> «Dos rondas de ajustes sobre lo entregado»
+> «Dos rondas de ajustes antes de la entrega»
 
 **Por qué hace falta.** Sin este número, el adicional «Una ronda extra
 de ajustes» no tiene sentido: extra ¿sobre cuántas? Igual que pasó con

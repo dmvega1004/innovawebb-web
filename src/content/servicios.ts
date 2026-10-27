@@ -167,7 +167,7 @@ export const servicesPage: ServicesPage = {
         "Analítica configurada para saber de dónde viene cada contacto",
         "Dominio, despliegue y certificado de seguridad",
         "Capacitación para que edites contenido sin depender de nosotros",
-        "Dos rondas de ajustes sobre lo entregado",
+        "Dos rondas de ajustes antes de la entrega",
       ],
       excluded: [
         "La redacción de los textos, que puedes sumar como adicional. Te acompañamos y proponemos, pero el conocimiento del negocio es tuyo",
@@ -211,7 +211,7 @@ export const servicesPage: ServicesPage = {
           {
             name: "Una ronda extra de ajustes",
             price: "$200.000",
-            description: "Cada nivel trae dos rondas de ajustes sobre lo entregado. Si necesitas una tercera, cuesta esto.",
+            description: "Cada nivel trae dos rondas de ajustes antes de la entrega. Si necesitas una tercera, cuesta esto. Lo que surja después de entregar entra en el soporte, que los primeros 30 días va sin costo.",
           },
         ],
       },
