@@ -1,6 +1,8 @@
 # Fase 2 · Que te encuentren
 
-**Estado:** en curso · iniciada el 16 de octubre de 2026
+**Estado:** en curso · iniciada el 16 de octubre de 2026 · las seis condiciones
+de cierre se cumplen desde el 3 de noviembre; falta el sprint 2.9, previsto
+para el 16 de noviembre
 **Objetivo:** que alguien en Santander que necesita lo que vendes **encuentre
 InnovaWebb en Google** sin que tú le hayas escrito primero.
 
@@ -30,17 +32,19 @@ La fase termina cuando se cumplen estas seis condiciones:
 
 - [x] **Google Search Console** verificado para `innovawebb.com`, con el sitemap
       enviado y aceptado
-- [ ] **Todas las páginas del sitemap indexadas**, comprobado en el informe de
+- [x] **Todas las páginas del sitemap indexadas**, comprobado en el informe de
       cobertura. El número crece con la fase: eran 10 al enviarlo, 11 al cerrar
       el 2.5, **13 desde el 2.6** (el listado del blog y el primer artículo) y
       **16 desde el 2.8** (los cuatro artículos).
       Lo que se exige es que no quede ninguna fuera, no una cifra fija
-      — **Estado al 27-10-2026: 11 de 16.** Faltan `/casos/conta` y
-      `/productos/fixtrack-pro` («Descubierta: actualmente sin indexar»: Google
-      las conoce pero aún no las ha rastreado) y los tres artículos con URL del
-      26-10, que el informe —actualizado por última vez el 22-10— todavía no
-      incluye. Pendiente: pedir la indexación a mano de las cinco. Se vuelve a
-      revisar en el 2.9
+      — **16 de 16, verificado el 03-11-2026.** El informe de Páginas seguía
+      congelado en el 22-10 y mostraba 11; las cinco que faltaban
+      (`/casos/conta`, `/productos/fixtrack-pro` y los tres artículos con URL
+      del 26-10) se comprobaron una por una con **Inspección de URLs**, que
+      consulta el estado del día: las cinco dicen «La URL está en Google».
+      Las 8 «sin indexar» del informe no son páginas del sitemap: 3
+      redirecciones (`www` y `http`), el RSS y 2 URL de WordPress del dueño
+      anterior del dominio. Esas no se indexan nunca, y está bien
 - [x] **Perfil de Google Business publicado y verificado**, configurado como
       negocio de área de servicio (sin dirección pública)
 - [x] **Datos estructurados** de organización y negocio local, validados sin
@@ -598,6 +602,33 @@ entiende desconfía. Las dos lecturas juegan en contra.
 Además, sin número el adicional «Una ronda extra de ajustes» no tiene
 sentido: ¿extra sobre cuántas? Por eso los dos cambios van juntos: «Qué
 incluye» dice dos, y el adicional pone precio a la tercera.
+
+### Medido tras el despliegue
+
+**Peso de `/servicios` en producción** (27-10-2026, `curl` con Brotli):
+18.280 B de cuerpo + 583 B de cabeceras = **18.863 B**. La estimación era
+18.885 B (Brotli local × 1,073 + cabeceras): la realidad pesó **22 bytes
+menos**. La página ya cruzaba el umbral antes del sprint (17.618 B), así que el
+cambio no le añadió un viaje de ida y vuelta; solo la hizo más grande.
+
+En esta página el factor real fue 1,066 antes del sprint y 1,072 después. **El
+factor cambia incluso dentro de una misma página** cuando cambia su contenido:
+otra razón para estimar con el máximo y no con el promedio.
+
+**Lighthouse de `/servicios` en producción** (03-11-2026, línea de comandos,
+móvil, cinco corridas):
+
+| Corrida | Rendimiento | Accesibilidad | LCP |
+|---|---|---|---|
+| 1 | 99 | 100 | 1.083 ms |
+| 2 | 100 | 100 | 989 ms |
+| 3 | 100 | 100 | 1.007 ms |
+| 4 | 100 | 100 | 1.032 ms |
+| 5 | 100 | 100 | 977 ms |
+| **Mediana** | **100** | **100** | **1.007 ms** |
+
+Un kilobyte comprimido más no movió el rendimiento: lo que publica la página
+—«como mínimo 97 y 100»— sigue siendo cierto y queda medido.
 
 ---
 
