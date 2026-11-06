@@ -32,9 +32,10 @@ Registros TXT de verificación que viven en este DNS y **no se borran**: el de
 Resend (dominio de envío) y el de Google Search Console (propiedad de dominio).
 Si se borran, el servicio correspondiente deja de reconocer el dominio.
 
-**Nota:** Verisign sube la tarifa mayorista el 1 de noviembre de 2026. Renovar
-por varios años antes de esa fecha fijaría el precio actual. No es urgente, pero
-conviene decidirlo antes de noviembre.
+**Nota:** Verisign subió la tarifa mayorista de los `.com` un 7 % el 1 de
+noviembre de 2026 (de unos 10,26 a 10,97 USD). **Se decidió no renovar por
+adelantado:** el ahorro era de unos 70 centavos de dólar por dominio al año. Los
+dominios siguen pagos hasta octubre de 2027 y con renovación automática.
 
 **Otros dominios en la misma cuenta** (no son de este proyecto, pero conviene
 tenerlos localizados): `fixtrackpro.com` (vence 2027-08-23) y `taelcosystems.com`
@@ -108,7 +109,7 @@ está en `errores-comunes.md`.
 
 | Servicio | Para qué | Estado |
 |---|---|---|
-| **Vercel** | Alojar el sitio | En producción. Plan: [PENDIENTE: Hobby o Pro — el Hobby es solo para uso no comercial] |
+| **Vercel** | Alojar el sitio, y también `fixtrack-pro` y `taelco-ecommerce` | En producción. **Plan Pro**, 20 USD al mes con 20 USD de uso incluido; el ciclo se renueva el día 24. Si un cobro falla, hay **14 días** para pagar antes de que se pausen los despliegues de las tres páginas (vivido en octubre de 2026, pagado el 06-11-2026) |
 | **Resend** | Correo del formulario de contacto | Dominio de envío verificado por DNS. Plan: [PENDIENTE: confirmar] |
 | **Google Search Console** | Indexación y búsquedas | Propiedad de dominio verificada por DNS. Sitemap enviado el 18-10-2026, 16 URLs descubiertas |
 | **Google Business Profile** | Resultados locales | Verificado como negocio de área de servicio, **sin dirección pública** |
