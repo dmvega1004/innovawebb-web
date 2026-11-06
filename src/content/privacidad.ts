@@ -38,7 +38,9 @@ export const privacyPage: PrivacyPage = {
   title: "Política de tratamiento de datos personales",
   lastUpdated: {
     label: "Última actualización:",
-    value: "[PENDIENTE: fecha de publicación]",
+    // La del último cambio del texto. Cambia cuando cambia la política, no con
+    // cada despliegue: una fecha que se mueve sola deja de informar.
+    value: "15 de octubre de 2026",
   },
 
   sections: [
