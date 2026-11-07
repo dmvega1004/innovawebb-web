@@ -17,6 +17,8 @@ recuerdes por qué tomaste una decisión.
 | [`fase-1-sitio.md`](./fase-1-sitio.md) | Sitio institucional: plan, sprints y conceptos |
 | [`fase-1-repaso-y-metodo.md`](./fase-1-repaso-y-metodo.md) | Repaso completo de la F1, método de apuntes, autoevaluación y material externo |
 | [`fase-2-contenido.md`](./fase-2-contenido.md) | Que te encuentren: SEO local, datos estructurados, blog y modo oscuro |
+| [`fase-3-base-de-datos.md`](./fase-3-base-de-datos.md) | Que ningún contacto se pierda: base de datos, contactos y cotizador |
+| [`proteccion-de-datos.md`](./proteccion-de-datos.md) | Guía de estudio de la Ley 1581: normas, qué debe tener la política y qué averiguar |
 | [`infraestructura.md`](./infraestructura.md) | Dominio, cuentas y servicios contratados |
 | [`errores-comunes.md`](./errores-comunes.md) | Cómo leer errores + catálogo de los ya resueltos |
 | `_plantilla-apuntes.md` | Plantilla para tus apuntes diarios |

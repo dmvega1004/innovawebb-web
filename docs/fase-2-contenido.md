@@ -249,10 +249,16 @@ una investigación.
 
 ## Pendientes heredados de la fase 1
 
-- [ ] **Brochure**: página 3 dice «por encima de 90», debe decir 97. El
+- [x] **Brochure**: página 3 dice «por encima de 90», debe decir 97. El
       documento trata de usted mientras el sitio tutea. Y le falta el caso
-      web de CONTA y TAELCO
-- [ ] **Política de privacidad**: revisión por un abogado **antes de la fase 3**
+      web de CONTA y TAELCO. **Resuelto con el v3 (06-11-2026)**: todo en tú,
+      sin «sin IVA», con los adicionales y los casos de TAELCO y CONTA. Su
+      fuente HTML quedó en `INNOVAWEBB_documentos_marca/brochure-fuente/`
+- [ ] **Política de privacidad**: revisión por un abogado **antes de la fase 3**.
+      Replanteado el 06-11-2026: sin presupuesto para abogado por ahora, la
+      revisión se hace con fuentes oficiales y una consulta a la SIC
+      (`docs/proteccion-de-datos.md`). Ya no bloquea el arranque de la fase 3:
+      bloquea que el formulario guarde datos en producción (sprint 3.3)
 - [ ] **Imágenes de Open Graph por caso**: hoy las nueve páginas comparten la
       misma tarjeta. `opengraph-image.tsx` dentro de `casos/[slug]` permitiría
       una por caso
@@ -291,8 +297,9 @@ una investigación.
       > optimizar.
 - [x] **Tarifa por hora sin definir.** Calculada y fijada en $50.000 COP el
       26-10-2026. Esto desbloquea el futuro cotizador y la lista de adicionales.
-- [ ] **Instagram** (`innova.webb`): la descripción del perfil sigue siendo la
-      anterior al sitio
+- [x] **Instagram** (`innova.webb`): la descripción del perfil sigue siendo la
+      anterior al sitio. **Actualizado el 03-11-2026**, junto con Facebook:
+      biografía, categoría y enlaces
 
 ---
 
