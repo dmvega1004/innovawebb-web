@@ -309,16 +309,36 @@ Se hace con la misma CLI de Supabase y necesita Docker abierto.
 
 ### Verificación del sprint
 
-- [ ] `docker run --rm hello-world` imprime el saludo
-- [ ] `pnpm supabase start` levanta todo y el panel local abre en
+**Cerrado el 06-11-2026.**
+
+- [x] `docker run --rm hello-world` imprime el saludo
+- [x] `pnpm supabase start` levanta todo y el panel local abre en
       `http://localhost:54323`
-- [ ] Una migración de prueba se crea, se aplica con `pnpm supabase db reset`
+- [x] Una migración de prueba se crea, se aplica con `pnpm supabase db reset`
       y se ve en el panel local
-- [ ] `pnpm build` pasa igual que antes
-- [ ] Ninguna clave ni cadena de conexión quedó en Git: `git diff` no muestra
+- [x] `pnpm build` pasa igual que antes
+- [x] Ninguna clave ni cadena de conexión quedó en Git: `git diff` no muestra
       nada parecido a una contraseña
-- [ ] Primera copia de FixTrack Pro en `~/Respaldos/fixtrack-pro/`, con los
+- [x] Primera copia de FixTrack Pro en `~/Respaldos/fixtrack-pro/`, con los
       tres archivos con contenido
+
+**Lo que se midió:**
+
+| Qué | Resultado |
+|---|---|
+| CLI de Supabase | 3.0.0, fijada sin `^` |
+| Postgres local | 17 (17.11). La base de producción tendrá que usar la misma versión mayor |
+| Build en Vercel | 23 s con la CLI frente a 16 s sin ella: **+7 s**, dentro del límite de 30. Probablemente es la descarga del binario de Linux |
+| Primera copia de FixTrack Pro | `data.sql` 1,7 MB · `schema.sql` 41 KB · `roles.sql` 358 B |
+
+**Lo que hay que llevar al 3.2:** Supabase deja expuestas por la API, por
+defecto, las tablas nuevas de `public` (`auto_expose_new_tables`), y la tabla
+de prueba salió sin seguridad a nivel de fila. **La tabla de contactos tiene
+que activarla en su propia migración.**
+
+**Lo que se aprendió de paso:** FixTrack Pro se conecta a su base con la
+contraseña de la base (`DATABASE_URL`). Restablecer esa contraseña en
+Supabase sin cambiarla también en Vercel **tumba la plataforma**.
 
 ### Para tus apuntes
 
