@@ -6,7 +6,7 @@ Registro de los servicios del proyecto: qué está contratado, dónde y en qué 
 > escribe aquí ni en ningún archivo del repositorio. Las credenciales viven en
 > `.env.local` (que Git ignora) y en el panel de cada servicio.
 
-Última actualización: 27 de octubre de 2026
+Última actualización: 6 de noviembre de 2026
 
 ---
 
@@ -102,6 +102,8 @@ está en `errores-comunes.md`.
 | Gestor de versiones | fnm, con `--use-on-cd` |
 | Gestor de paquetes | pnpm 11.5.1 (fijado en `package.json`) |
 | Sistema | macOS 26.5.2 · Apple Silicon |
+| Docker Desktop | Contenedores para Supabase local. Motor 29.7.2 |
+| CLI de Supabase | 3.0.0 (fijada en `package.json`), con Postgres 17 en `supabase/config.toml` |
 
 ---
 

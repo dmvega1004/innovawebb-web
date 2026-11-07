@@ -376,6 +376,76 @@ un puerto o la red.
 
 ---
 
+### `Cannot connect to the Docker daemon`
+
+**Fase:** F3 · **Visto en:** sprint 3.1 (6 de noviembre de 2026)
+
+```text
+Cannot connect to the Docker daemon at unix:///Users/davidvega/.docker/run/docker.sock. Is the docker daemon running?
+```
+
+**Qué significa.** Docker Desktop estaba instalado, pero cerrado. El comando
+`docker` es solo el cliente; quien ejecuta los contenedores es el *daemon*, un
+programa aparte que arranca al abrir la aplicación. Por eso `docker info`
+imprime primero la sección `Client` como si todo estuviera bien, y el error
+aparece más abajo.
+
+**Solución.** Abrir Docker Desktop, esperar a que la ballena de la barra de
+menú se quede quieta y comprobar:
+
+```sh
+docker run --rm hello-world
+```
+
+**La lección.** Que un comando exista no significa que su servicio esté
+corriendo. El código de salida (`1`) lo dice aunque la salida empiece bien.
+
+---
+
+### `no files matched pattern: supabase/seed.sql`
+
+**Fase:** F3 · **Visto en:** sprint 3.1 (6 de noviembre de 2026)
+
+```text
+Seeding globals from roles.sql...
+no files matched pattern: supabase/seed.sql
+Restarting containers...
+Finished supabase db reset on branch feat/supabase-local.
+```
+
+**Qué significa.** No es un error. `supabase/config.toml` trae por defecto
+`sql_paths = ["./seed.sql"]`, un archivo opcional con datos de prueba, y el
+proyecto todavía no lo tiene. La CLI avisa de que no encontró nada y sigue.
+
+**Solución.** Ninguna. La línea `Finished` confirma que el comando terminó bien.
+
+**La lección.** Lee hasta el final antes de reaccionar a una línea que suena
+a fallo.
+
+---
+
+### `relation "supabase_migrations.schema_migrations" does not exist`
+
+**Fase:** F3 · **Visto en:** sprint 3.1 (6 de noviembre de 2026)
+
+```text
+ERROR:  relation "supabase_migrations.schema_migrations" does not exist
+LINE 1: select count(*) from supabase_migrations.schema_migrations;
+```
+
+**Qué significa.** Salió de una consulta de comprobación, no del sitio ni de la
+CLI. Esa tabla es el historial de migraciones aplicadas, y después de un
+`db reset` sin ninguna migración no existe: la base se recreó desde cero y no
+hubo nada que anotar. Con una migración aplicada, la misma consulta sí responde.
+
+**Solución.** Ninguna. Para saber si no hay migraciones aplicadas, basta con
+mirar `supabase/migrations/`.
+
+**La lección.** Un error también puede ser la respuesta correcta a una pregunta
+mal planteada. Antes de arreglar, comprueba si de verdad algo está roto.
+
+---
+
 ## Conceptos que aparecen aquí
 
 | Término | Definición |
