@@ -1,7 +1,8 @@
 # Fase 3 · Que ningún contacto se pierda
 
-**Estado:** en curso · iniciada el 6 de noviembre de 2026 · cierre estimado
-hacia el 20 de diciembre de 2026
+**Estado:** ⏸️ **en pausa desde el 12 de noviembre de 2026** · iniciada el 6
+de noviembre · sprint 3.1 cerrado · se retoma con el 3.2, y las fechas de la
+tabla de sprints se reprograman ese día
 **Objetivo:** que cada persona que escribe a InnovaWebb —por el formulario o
 por el cotizador— quede **guardada, con su origen y su autorización**, y que
 ninguna se pierda aunque falle una pieza del sistema.
@@ -39,7 +40,14 @@ guardarlo sería construir otra vía para perder contactos.
 | F4 | Portal de clientes con inicio de sesión | Pendiente |
 | F5 | Automatización e IA | Pendiente |
 
-<!-- La fase 3 arrancó el 06-11-2026, antes de cerrar la 2. El 2.9 solo lee
+<!-- En pausa desde el 12-11-2026: las semanas siguientes son comerciales,
+     para conseguir el primer proyecto de InnovaWebb. El código no corre
+     prisa; lo que sí sigue durante la pausa es lo que no es desarrollo: la
+     consulta a la SIC (que tarda hasta 30 días hábiles), la copia semanal de
+     FixTrack Pro y de taelco-ecommerce, y la contraseña de la base de
+     taelco-ecommerce.
+
+     La fase 3 arrancó el 06-11-2026, antes de cerrar la 2. El 2.9 solo lee
      Search Console con un mes de datos y no bloquea nada de esta fase, así
      que se decidió no esperarlo. -->
 

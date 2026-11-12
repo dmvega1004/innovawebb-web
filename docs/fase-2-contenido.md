@@ -1,8 +1,9 @@
 # Fase 2 · Que te encuentren
 
-**Estado:** en curso · iniciada el 16 de octubre de 2026 · las seis condiciones
-de cierre se cumplen desde el 3 de noviembre; falta el sprint 2.9, previsto
-para el 16 de noviembre
+**Estado:** ✅ **cerrada el 12 de noviembre de 2026** · iniciada el 16 de
+octubre de 2026 · las seis condiciones de cierre se cumplen desde el 3 de
+noviembre y el sprint 2.9 se hizo el 12. Falta solo la autoevaluación, que es
+tuya (al final del documento)
 **Objetivo:** que alguien en Santander que necesita lo que vendes **encuentre
 InnovaWebb en Google** sin que tú le hayas escrito primero.
 
@@ -95,7 +96,7 @@ trampa.
 | **2.7** | Actualización de servicios y precios | Posicionamiento de precio, producto contra producto | ✅ |
 | **2.7b** | Lista de adicionales con precio | Piso contra precio, margen de reutilización | ✅ |
 | **2.8** | Los primeros cuatro artículos | Escribir para buscadores sin escribir para robots | ✅ |
-| **2.9** | Medición y cierre | Leer Search Console, decidir con datos | |
+| **2.9** | Medición y cierre | Leer Search Console, decidir con datos | ✅ |
 
 <!-- El 2.3 se insertó sobre la marcha el 17-10-2026 y esta tabla no se
      actualizó hasta el día 18, así que durante un sprint el plan y la
@@ -639,9 +640,109 @@ Un kilobyte comprimido más no movió el rendimiento: lo que publica la página
 
 ---
 
+## Sprint 2.9 · Medición y cierre
+
+**Hecho el 12-11-2026**, con los últimos 28 días de Search Console (del 15 de
+octubre al 11 de noviembre, aproximadamente). Se adelantó del 16 al 12 porque
+el sitemap se envió el 18 de octubre y ya había casi un mes de datos.
+
+### Los números
+
+| Métrica | Valor |
+|---|---|
+| Páginas indexadas | **16 de 16** |
+| Impresiones | 40 |
+| Clics | 4 |
+| CTR medio | 10 % |
+| Posición media | 9,1 |
+
+**Por página:**
+
+| Página | Clics | Impresiones | Posición |
+|---|---|---|---|
+| `/` (portada) | 3 | 21 | 5,3 |
+| `/servicios` | 0 | 15 | 5,7 |
+| `/contacto` | 0 | 12 | 5,7 |
+| `/desarrollo-web-bucaramanga` | **1** | 6 | 13,5 |
+| `/nosotros` | 0 | 5 | 17,8 |
+| `/productos/fixtrack-pro` | 0 | 3 | 10,7 |
+| `/blog/el-build-que-no-usaba-cpu` | 0 | 3 | 7,0 |
+| `/blog/2026-10-03-sistema-de-diseno-y-contraste` (URL antigua, redirigida) | 0 | 3 | 7,7 |
+
+**Consultas visibles:** solo tres, con una impresión cada una: «fixtrack»
+(posición 7), «innovaweb» (12) y «tres personas» (61). Las otras 37
+impresiones vienen de consultas que Google **oculta por privacidad** porque
+las buscaron muy pocas personas. Con este volumen es lo normal.
+
+### Qué dicen los datos
+
+**1. Casi todo el tráfico es de marca: gente que ya te conocía.** La portada,
+`/servicios` y `/contacto` aparecen en posiciones de 5 a 6, con impresiones
+parecidas. Es el patrón típico de alguien que busca «innovawebb»: Google
+muestra la portada y, debajo, los enlaces a las páginas internas. Parte de
+esas búsquedas pueden ser tuyas o de conocidos.
+
+**2. Hay una sola señal de que alguien te encontró sin conocerte:
+`/desarrollo-web-bucaramanga`.** Un clic en 6 impresiones, en posición 13,5,
+o sea en la segunda página de Google. Es la única página de intención
+comercial local, y es justo la que se construyó para eso en el 2.5. Funciona,
+pero todavía no está en la primera página.
+
+**3. El blog no trae clientes, y era de esperar.** Los artículos son técnicos
+y le hablan a otros desarrolladores. Sirven como prueba de oficio cuando
+alguien ya llegó, no como puerta de entrada.
+
+**4. Hay quien te busca mal escrito.** «innovaweb», con una sola b, te pone en
+la posición 12. Es la marca escrita como suena. No se corrige forzando el
+error en el sitio: se corrige con más presencia de la marca bien escrita en
+Google Business, Instagram y Facebook.
+
+**5. La URL antigua del primer artículo sigue recibiendo impresiones.** La
+redirección del 26-10 está en su sitio, y Google terminará pasando las
+impresiones a la URL nueva. No hay nada que hacer.
+
+### Lo que se decidió con estos datos
+
+- **El SEO pasa a mantenimiento.** Con 40 impresiones en un mes no hay
+  información suficiente para rediseñar contenido, y el cuello de botella hoy
+  no es que te encuentren en Google: es salir a buscar clientes. Por eso las
+  próximas semanas son **comerciales**.
+- **Search Console se revisa una vez al mes**, el primer lunes, con la misma
+  lectura: indexadas, impresiones, clics y qué páginas no son de marca.
+- **La página a vigilar es `/desarrollo-web-bucaramanga`.** Si en la revisión
+  mensual sigue en la segunda página, el siguiente trabajo de SEO es ella:
+  enlazarla desde Google Business y desde las redes, y reforzar su contenido.
+- **Los próximos artículos, cuando se retome el blog, buscarán al cliente y no
+  al desarrollador.** Por ejemplo: cuánto cuesta una página web en
+  Bucaramanga, o cómo saber si tu empresa necesita software a medida. Los que
+  ya están se quedan como prueba de oficio.
+
+### Lo que la fase dejó
+
+Al empezar, el sitio tenía nueve páginas, 97 en Lighthouse y cero visitas.
+Al cerrar:
+
+- 16 páginas indexadas, verificadas una por una
+- Search Console y Google Business verificados, este último como negocio de
+  área de servicio y sin dirección pública
+- Datos estructurados validados
+- Modo oscuro con contraste medido en los dos temas
+- Botón de WhatsApp que dice desde qué página llegó cada persona
+- Página comercial local, blog con cuatro artículos y RSS
+- Precios con la distinción «a medida» y seis adicionales publicados
+- La regla del umbral de 14.600 bytes con su factor de calibración medido
+
+Y la primera visita que llegó sin conocerte, por la página que se construyó
+para eso.
+
+---
+
 ## Autoevaluación
 
-Al cerrar la fase, responde por escrito y sin mirar:
+Al cerrar la fase, responde por escrito y sin mirar, en un apunte de
+`docs/apuntes/`. **Es lo único que falta para dar la fase por cerrada del
+todo:** si no puedes explicarlo con tus palabras, no lo aprendiste, aunque el
+sitio funcione.
 
 1. ¿Qué diferencia hay entre estar indexado y estar posicionado?
 2. ¿Por qué tu perfil de Google Business no muestra una dirección?
