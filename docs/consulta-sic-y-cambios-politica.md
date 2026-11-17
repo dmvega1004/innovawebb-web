@@ -141,8 +141,8 @@ El aviso tiene dos frases, suficientes para cumplir los cuatro puntos del artíc
 
 Lo urgente es FixTrack Pro: tu sitio dice que ya tiene un cliente que paga, y todavía no hay contrato de transmisión con él.
 
-- [ ] Sacar del repositorio los dos PDF de la consulta y guardarlos en `INNOVAWEBB_documentos_marca/legal/`
-- [ ] Publicar los cinco cambios de la sección 5 en la política y en el aviso del formulario
+- [x] Sacar del repositorio los dos PDF de la consulta y guardarlos en `INNOVAWEBB_documentos_marca/legal/`. Hecho el 17-11-2026, antes del primer commit
+- [x] Publicar los cinco cambios de la sección 5 en la política y en el aviso del formulario. **Publicado el 17-11-2026.** Medido en producción: `/privacidad` 11.152 + 579 = 11.731 B y `/contacto` 8.369 + 582 = 8.951 B, por debajo del umbral de 14.600 B. Antes de publicar se quitó «Ninguno de ellos usa tus datos para fines comerciales propios», porque incluía a Google, con quien no hay contrato
 - [ ] Decidir la opción A (Google Workspace) o la B (aviso sin datos) para el correo
 - [ ] Guardar los PDF de los acuerdos de Vercel, Resend y Supabase en `docs/legal/dpa/`, con la fecha en el nombre
 - [ ] Anotar en `docs/infraestructura.md` el plan, la región de servidores y la versión del acuerdo de cada proveedor
