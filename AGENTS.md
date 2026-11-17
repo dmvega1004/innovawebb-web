@@ -347,6 +347,11 @@ línea. Un kilobyte de más puede no costar nada, o costar un viaje entero.
   la realidad pesó más que la estimación, +74 y +12 bytes. El máximo se revisa
   cuando haya más páginas medidas. La estimación sirve para decidir antes de
   desplegar; la cifra que vale sigue siendo la de `curl` contra producción.
+- **En local se comprime con Brotli de calidad 4**, sobre el HTML que sirve
+  `next start`: `brotli -c -q 4 pagina.html | wc -c`. Con esa calidad el
+  factor contra producción cae en el rango de arriba (1,056–1,073); con
+  calidad 11, la que usa `brotli` si no se le indica otra, sale cerca de 1,26,
+  y la estimación deja de servir.
 - **Lo que se pinta en el servidor cuenta dos veces.** El App Router repite el
   contenido en los datos de React que van al final del HTML. Un párrafo de
   500 bytes añade cerca del doble antes de comprimir.

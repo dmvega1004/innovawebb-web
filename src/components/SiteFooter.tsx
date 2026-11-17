@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contactEmail, contactPhone, whatsappUrl } from "@/content/contacto";
-import { legalCity, legalName, taxId } from "@/content/legal";
+import { contactEmail, contactPhone, legalCity, whatsappUrl } from "@/content/contacto";
+import { legalName, taxId } from "@/content/legal";
 import { mainNavLinks } from "@/lib/navigation";
 
 // El pie es oscuro en los dos temas, así que el foco usa siempre el cian de

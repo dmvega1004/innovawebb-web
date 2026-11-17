@@ -1,9 +1,10 @@
 // Contenido de la página /privacidad, separado de la presentación.
 // Fuente: content/borradores/privacidad.md, redactado según la Ley 1581 de
-// 2012 y el Decreto 1377 de 2013. Pendiente de revisión por un abogado.
+// 2012 y el Decreto 1377 de 2013, hoy compilado en el Decreto 1074 de 2015.
+// Pendiente de revisión por un abogado.
 
-import { contactEmail, contactPhone } from "@/content/contacto";
-import { legalCity, legalName, taxId } from "@/content/legal";
+import { contactEmail, contactPhone, legalCity } from "@/content/contacto";
+import { legalName, taxId } from "@/content/legal";
 import type { RichText } from "@/content/rich-text";
 
 // Un texto legal mezcla párrafos, listas y subtítulos sin un orden fijo.
@@ -22,6 +23,7 @@ export type LegalSection = {
 export type PrivacyPage = {
   metadata: { title: string; description: string };
   title: string;
+  effectiveFrom: { label: string; value: string };
   lastUpdated: { label: string; value: string };
   sections: LegalSection[];
 };
@@ -36,11 +38,17 @@ export const privacyPage: PrivacyPage = {
   // En minúsculas, no «Política de Tratamiento de Datos Personales»: las
   // mayúsculas en cada palabra son una convención del inglés.
   title: "Política de tratamiento de datos personales",
+  // Desde cuándo rige esta versión. Es un dato distinto de la última
+  // actualización: una corrección de erratas cambia la segunda, no la primera.
+  effectiveFrom: {
+    label: "Vigente desde el",
+    value: "17 de noviembre de 2026",
+  },
   lastUpdated: {
     label: "Última actualización:",
     // La del último cambio del texto. Cambia cuando cambia la política, no con
     // cada despliegue: una fecha que se mueve sola deja de informar.
-    value: "15 de octubre de 2026",
+    value: "17 de noviembre de 2026",
   },
 
   sections: [
@@ -69,6 +77,10 @@ export const privacyPage: PrivacyPage = {
         {
           type: "paragraph",
           text: "Esta política aplica a los datos personales que recogemos a través de innovawebb.com.",
+        },
+        {
+          type: "paragraph",
+          text: `Tus consultas, reclamos y solicitudes sobre tus datos los atiende directamente ${legalName}, en el correo ${contactEmail}.`,
         },
       ],
     },
@@ -156,45 +168,50 @@ export const privacyPage: PrivacyPage = {
           type: "paragraph",
           text: "Puedes pedir que los borremos antes en cualquier momento.",
         },
+        {
+          type: "paragraph",
+          text: "La base de datos de contactos de InnovaWebb estará vigente mientras InnovaWebb siga en operación. Cada dato se conserva solo durante los plazos de esta sección.",
+        },
       ],
     },
     {
-      id: "transferencia",
-      title: "A dónde viajan tus datos",
+      id: "encargados",
+      title: "Quién más procesa tus datos",
       blocks: [
         {
           type: "paragraph",
           text: [
-            "Para enviarte y recibir correos usamos ",
-            { strong: "Resend" },
-            ", un servicio de correo transaccional con servidores en ",
-            { strong: "Estados Unidos" },
-            ". Esto significa que tus datos de contacto salen de Colombia.",
+            "Para que el sitio funcione usamos proveedores que procesan tus datos por nuestra cuenta, siguiendo nuestras instrucciones. La ley los llama ",
+            { strong: "encargados" },
+            ", y el envío de datos hacia ellos es una ",
+            { strong: "transmisión" },
+            ". Con Vercel y Resend tenemos un contrato que les exige usar tus datos solo para prestarnos el servicio, protegerlos y guardar confidencialidad:",
+          ],
+        },
+        {
+          type: "list",
+          items: [
+            [
+              { strong: "Vercel" },
+              ", que aloja el sitio, con infraestructura principalmente en Estados Unidos.",
+            ],
+            [
+              { strong: "Resend" },
+              ", que envía los correos del formulario: el aviso que nos llega a nosotros y la confirmación que te llega a ti. Tiene servidores en Estados Unidos.",
+            ],
           ],
         },
         {
           type: "paragraph",
-          text: "Te lo decimos porque la ley nos obliga y porque nos parece correcto que lo sepas. Al enviar el formulario autorizas esa transferencia internacional.",
-        },
-        {
-          type: "paragraph",
           text: [
-            "El sitio está alojado en ",
-            { strong: "Vercel" },
-            ", también con infraestructura fuera de Colombia.",
-          ],
-        },
-        {
-          type: "paragraph",
-          text: [
-            "Y los avisos del formulario llegan a un buzón de ",
+            "Los avisos del formulario llegan a un buzón de ",
             { strong: "Gmail" },
-            ", de Google, con servidores igualmente fuera del país. Eso significa que Google procesa el contenido de tu mensaje como proveedor de correo.",
+            ", de Google, con servidores fuera del país. Eso significa que Google procesa el contenido de tu mensaje como proveedor de correo.",
           ],
         },
         {
           type: "paragraph",
-          text: "Ninguno de los tres usa tus datos para fines comerciales propios: solo procesan lo necesario para que el servicio funcione.",
+          text: "En resumen, tus datos salen de Colombia. Te lo contamos porque es correcto que lo sepas.",
         },
       ],
     },
@@ -207,6 +224,7 @@ export const privacyPage: PrivacyPage = {
           type: "list",
           items: [
             [{ strong: "Conocer" }, " qué datos tuyos tenemos"],
+            [{ strong: "Saber" }, " para qué hemos usado tus datos, si nos lo preguntas"],
             [
               { strong: "Actualizarlos" },
               " o ",
