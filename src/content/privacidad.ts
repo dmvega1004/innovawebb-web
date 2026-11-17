@@ -211,7 +211,7 @@ export const privacyPage: PrivacyPage = {
         },
         {
           type: "paragraph",
-          text: "En resumen, tus datos salen de Colombia. Te lo contamos porque es correcto que lo sepas. Ninguno de ellos usa tus datos para fines comerciales propios.",
+          text: "En resumen, tus datos salen de Colombia. Te lo contamos porque es correcto que lo sepas.",
         },
       ],
     },

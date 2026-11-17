@@ -106,7 +106,7 @@ servidores fuera del país. Eso significa que Google procesa el contenido de tu
 mensaje como proveedor de correo.
 
 En resumen, tus datos salen de Colombia. Te lo contamos porque es correcto que
-lo sepas. Ninguno de ellos usa tus datos para fines comerciales propios.
+lo sepas.
 
 ---
 

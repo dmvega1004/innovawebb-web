@@ -116,7 +116,7 @@ Estos son los cinco cambios que se pueden hacer ya. El tono es el mismo de la po
 >
 > Los avisos del formulario llegan a un buzón de **Gmail**, de Google, con servidores fuera del país. Eso significa que Google procesa el contenido de tu mensaje como proveedor de correo.
 >
-> En resumen, tus datos salen de Colombia. Te lo contamos porque es correcto que lo sepas. Ninguno de ellos usa tus datos para fines comerciales propios.
+> En resumen, tus datos salen de Colombia. Te lo contamos porque es correcto que lo sepas.
 
 *El párrafo de Gmail es provisional: cambia cuando decidas la opción A o la B de la sección 3. Con la opción A, Google pasa a la lista de encargados con contrato; con la B, el párrafo se quita.*
 
