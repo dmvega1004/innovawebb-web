@@ -51,7 +51,7 @@ function renderBlock(block: LegalBlock, key: number) {
 }
 
 export default function PrivacyPage() {
-  const { title, lastUpdated, sections } = privacyPage;
+  const { title, effectiveFrom, lastUpdated, sections } = privacyPage;
 
   // Texto largo para leer de corrido: una sola columna estrecha (max-w-3xl),
   // que es más cómoda que una línea a todo el ancho. Tres tamaños: text-5xl
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8 md:py-20">
       <h1 className="font-display text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
       <p className="mt-6 text-lg text-fg-muted">
-        {lastUpdated.label} {lastUpdated.value}
+        {effectiveFrom.label} {effectiveFrom.value} · {lastUpdated.label} {lastUpdated.value}
       </p>
 
       {sections.map((section, index) => (

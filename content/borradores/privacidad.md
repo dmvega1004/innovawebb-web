@@ -11,7 +11,7 @@ El costo de una revisión es bajo comparado con una sanción de la SIC.
 
 # Política de Tratamiento de Datos Personales
 
-**Última actualización:** [fecha de publicación]
+**Vigente desde el** 17 de noviembre de 2026 · **Última actualización:** 17 de noviembre de 2026
 
 ---
 
@@ -27,6 +27,9 @@ El costo de una revisión es bajo comparado con una sanción de la SIC.
 
 Esta política aplica a los datos personales que recogemos a través de
 innovawebb.com.
+
+Tus consultas, reclamos y solicitudes sobre tus datos los atiende directamente
+David Mateo Vega Cortés, en el correo innovawebb.info@gmail.com.
 
 ---
 
@@ -78,26 +81,32 @@ separado y de forma expresa.
 
 Puedes pedir que los borremos antes en cualquier momento.
 
+La base de datos de contactos de InnovaWebb estará vigente mientras InnovaWebb
+siga en operación. Cada dato se conserva solo durante los plazos de esta
+sección.
+
 ---
 
-## 5 · A dónde viajan tus datos
+## 5 · Quién más procesa tus datos
 
-Para enviarte y recibir correos usamos **Resend**, un servicio de correo
-transaccional con servidores en **Estados Unidos**. Esto significa que tus
-datos de contacto salen de Colombia.
+Para que el sitio funcione usamos proveedores que procesan tus datos por
+nuestra cuenta, siguiendo nuestras instrucciones. La ley los llama
+**encargados**, y el envío de datos hacia ellos es una **transmisión**. Con
+Vercel y Resend tenemos un contrato que les exige usar tus datos solo para
+prestarnos el servicio, protegerlos y guardar confidencialidad:
 
-Te lo decimos porque la ley nos obliga y porque nos parece correcto que lo
-sepas. Al enviar el formulario autorizas esa transferencia internacional.
+- **Vercel**, que aloja el sitio, con infraestructura principalmente en Estados
+  Unidos.
+- **Resend**, que envía los correos del formulario: el aviso que nos llega a
+  nosotros y la confirmación que te llega a ti. Tiene servidores en Estados
+  Unidos.
 
-El sitio está alojado en **Vercel**, también con infraestructura fuera de
-Colombia.
+Los avisos del formulario llegan a un buzón de **Gmail**, de Google, con
+servidores fuera del país. Eso significa que Google procesa el contenido de tu
+mensaje como proveedor de correo.
 
-Y los avisos del formulario llegan a un buzón de **Gmail**, de Google, con
-servidores igualmente fuera del país. Eso significa que Google procesa el
-contenido de tu mensaje como proveedor de correo.
-
-Ninguno de los tres usa tus datos para fines comerciales propios: solo procesan
-lo necesario para que el servicio funcione.
+En resumen, tus datos salen de Colombia. Te lo contamos porque es correcto que
+lo sepas. Ninguno de ellos usa tus datos para fines comerciales propios.
 
 ---
 
@@ -106,6 +115,7 @@ lo necesario para que el servicio funcione.
 La Ley 1581 de 2012 te da derecho a:
 
 - **Conocer** qué datos tuyos tenemos
+- **Saber** para qué hemos usado tus datos, si nos lo preguntas
 - **Actualizarlos** o **rectificarlos** si están mal o incompletos
 - **Solicitar prueba** de la autorización que nos diste
 - **Revocar** la autorización y pedir que los **suprimamos**
