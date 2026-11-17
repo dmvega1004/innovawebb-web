@@ -320,7 +320,7 @@ está en una posición muy distinta de uno que no hizo nada.
 
 | # | Acción | Quién | Cuándo |
 |---|---|---|---|
-| 1 | Enviar la consulta a la SIC (sección 16) | Tú | En noviembre: la respuesta tarda hasta 30 días hábiles |
+| 1 | ~~Enviar la consulta a la SIC (sección 16)~~ ✅ Radicada el 14-11-2026, n.º **26-484276**. Respuesta esperada hacia el 31-12-2026 | Tú | Hecho |
 | 2 | Leer la Ley 1581 completa. Son unas 15 páginas y se lee en una tarde | Tú | Esta semana |
 | 3 | Leer la «Guía para la implementación del principio de responsabilidad demostrada» de la SIC | Tú | Este mes |
 | 4 | Descargar los acuerdos de tratamiento de datos de tus cuatro proveedores | Tú | Este mes |
@@ -440,6 +440,35 @@ medio salario mínimo (unos $875.000), aunque los honorarios varían.
 
 ---
 
+## 18 · Registro de averiguaciones
+
+### 14-11-2026 · Consulta jurídica a la SIC
+
+- **Radicado:** 26-484276
+- **Canal:** formulario PQRSFD de la sede electrónica (`servicioslinea.sic.gov.co/servilinea/pqrsf/`), opción «Otras solicitudes → Consulta jurídica»
+- **Adjunto:** `Consulta_SIC_David_Mateo_Vega_Cortes.pdf`, la versión completa en formato de carta
+- **Plazo:** 30 días hábiles. Contando desde el 17-11-2026 (el 16-11 fue festivo), vence hacia el **31-12-2026**. La SIC puede ampliarlo si avisa antes del vencimiento
+- **Seguimiento:** con el número de radicado, en la sede electrónica o en las líneas (601) 592 0400 y 01 8000 910165
+
+**Preguntas enviadas** (versión recortada de la sección 16):
+
+1. ¿Una persona natural que trabaja desde su vivienda debe publicar la dirección de su residencia en la política?
+2. ¿Aceptar los DPA estándar de los proveedores en la nube cumple el contrato de transmisión del artículo 2.2.2.25.5.2? ¿O hacen falta cláusulas como las de la Circular Externa 003 de 2025?
+3. ¿Basta un registro de fecha, hora y versión de la política como prueba de la autorización?
+4. ¿La firma en pantalla de FixTrack Pro, guardada como imagen, es un dato biométrico y sensible?
+
+**La pregunta del RNBD se quitó:** el Decreto 090 de 2018 la responde casi por completo (sección 9).
+
+**Respuesta de la SIC:** _pendiente_
+
+### 14-11-2026 · Lo que ya se averiguó
+
+- **El concepto SIC 23-394496 (octubre de 2023)** trata al proveedor de nube como **encargado** y al envío de datos hacia él como una **transmisión**. Recomienda un contrato con el alcance del tratamiento, las actividades del encargado y sus obligaciones. Esto responde en buena parte la duda de la sección 8: tu política debería hablar de **transmisión**, no de transferencia
+- **La Circular Externa 003 de 2025 de la SIC** (19-12-2025) trae cláusulas modelo de responsable a encargado para transmisiones internacionales. **Son voluntarias.** Sirven como lista para comparar los DPA de Vercel, Resend, Google y Supabase
+- **Los conceptos de la SIC no son obligatorios.** La SIC, citando la Sentencia C-542 de 2005 de la Corte Constitucional, aclara que sus conceptos son orientación y no una interpretación con fuerza de ley. Igual muestran buena fe y son la mejor referencia disponible sin abogado
+
+---
+
 ## Fuentes
 
 - Ley 1581 de 2012 y Decreto 1074 de 2015, capítulos 25 y 26 (texto
@@ -454,3 +483,11 @@ medio salario mínimo (unos $875.000), aunque los honorarios varían.
 - Tarifas de referencia CONALBOS 2026: `cuantomecuesta.com/co/abogado/`
 - Superintendencia de Industria y Comercio: `sic.gov.co`, sección de
   protección de datos personales
+- Guía del formulario PQRSFD de la SIC (febrero de 2026):
+  `servicioslinea.sic.gov.co/servilinea/documentos/manuales/GuiaPQRSF.pdf`
+- Concepto SIC 23-394496 sobre datos en la nube, publicado por GyD Consulting:
+  `gydconsulting.com/como-gestionar-datos-en-la-nube-concepto-sic-n-23-394496/`
+- Circular Externa 003 de 2025 de la SIC, análisis de Cuatrecasas (febrero de 2026):
+  `cuatrecasas.com/resources/circular-698654caf0ce8430094773.pdf`
+- Naturaleza de los conceptos de la SIC, concepto 25-167843:
+  `sedeelectronica.sic.gov.co/sites/default/files/publicaciones/Concepto%2025-167843.pdf`
