@@ -7,8 +7,8 @@
 // horas hábiles y el código se transfiere al cierre, en futuro.
 
 import { getCaseStudy, type CaseImage } from "@/content/casos";
-import { contactEmail } from "@/content/contacto";
-import { legalCity, legalName, taxId } from "@/content/legal";
+import { contactEmail, legalCity } from "@/content/contacto";
+import { legalName, taxId } from "@/content/legal";
 import { fixtrackPro } from "@/content/productos/fixtrack-pro";
 import type { RichText } from "@/content/rich-text";
 

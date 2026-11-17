@@ -2,6 +2,7 @@
 // formulario, separado de la presentación y de la lógica de envío.
 // Fuente: content/borradores/contacto.md.
 
+import { legalName } from "@/content/legal";
 import { whatsappMessages } from "@/content/whatsapp";
 
 export type ContactLink = { label: string; href: string };
@@ -16,6 +17,8 @@ export const contactPhone = "+57 300 759 4787";
 export const contactLocality = "Bucaramanga";
 export const contactRegion = "Santander";
 export const contactCity = `${contactLocality}, ${contactRegion}`;
+// La ciudad como la piden los textos legales, con el país.
+export const legalCity = `${contactCity}, Colombia`;
 
 // Copia exacta del perfil de Google Business. Los datos estructurados los
 // declaran, y si el sitio y el perfil se contradicen, Google desconfía de los
@@ -83,9 +86,12 @@ export const contactPage = {
       },
     },
     consent: {
-      before: "Autorizo el tratamiento de mis datos personales conforme a la ",
+      // Aviso de privacidad del artículo 2.2.2.25.3.3 del Decreto 1074 de 2015:
+      // responsable, finalidad, derechos y cómo ejercerlos. La versión anterior
+      // queda en el historial de Git, que es como se conserva el modelo.
+      before: `Autorizo a ${legalName} (InnovaWebb) a tratar mis datos para responder esta solicitud, según la `,
       link: { label: "política de privacidad", href: "/privacidad" },
-      after: ".",
+      after: `. Puedo conocer, corregir o pedir que se borren mis datos, y revocar esta autorización, escribiendo a ${contactEmail}.`,
       // Solo para lectores de pantalla: el enlace abre otra pestaña para no
       // perder lo que ya se escribió en el formulario.
       newTabNotice: " (se abre en una pestaña nueva)",

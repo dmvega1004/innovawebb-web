@@ -3,8 +3,8 @@
 // 2012 y el Decreto 1377 de 2013, hoy compilado en el Decreto 1074 de 2015.
 // Pendiente de revisión por un abogado.
 
-import { contactEmail, contactPhone } from "@/content/contacto";
-import { legalCity, legalName, taxId } from "@/content/legal";
+import { contactEmail, contactPhone, legalCity } from "@/content/contacto";
+import { legalName, taxId } from "@/content/legal";
 import type { RichText } from "@/content/rich-text";
 
 // Un texto legal mezcla párrafos, listas y subtítulos sin un orden fijo.
