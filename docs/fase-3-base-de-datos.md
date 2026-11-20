@@ -2,7 +2,7 @@
 
 **Estado:** 🚧 **retomada el 20 de noviembre de 2026**, tras la pausa del 12
 de noviembre · iniciada el 6 de noviembre · sprint 3.1 cerrado · **sprint 3.2
-en curso**
+cerrado el 20-11-2026** · sigue el 3.3
 **Objetivo:** que cada persona que escribe a InnovaWebb —por el formulario o
 por el cotizador— quede **guardada, con su origen y su autorización**, y que
 ninguna se pierda aunque falle una pieza del sistema.
@@ -63,9 +63,11 @@ La fase termina cuando se cumplen estas seis condiciones:
 - [ ] **Ningún contacto se pierde si falla una pieza.** Se prueba a propósito:
       con la base de datos apagada, el correo igual llega; con el correo
       caído, el contacto igual queda guardado
-- [ ] **Nadie puede leer la tabla de contactos desde el navegador.** Se
-      prueba a propósito con la clave pública, y la respuesta tiene que ser
-      vacía
+- [ ] **Nadie puede leer ni escribir la tabla de contactos desde el
+      navegador.** Se prueba a propósito con la clave pública, en local y en
+      producción, y la respuesta tiene que ser un **error de permisos**
+      (`401`, `permission denied for table contacts`), no una lista vacía.
+      Por qué el error es mejor que vacío: en el sprint 3.2
 - [ ] **El cotizador está publicado** en `/cotizador` y toma sus precios de la
       misma fuente que `/servicios`. No hay ningún precio escrito dos veces
 - [ ] **La política de privacidad está actualizada** para decir que los datos
@@ -364,6 +366,311 @@ Supabase sin cambiarla también en Vercel **tumba la plataforma**.
 - Cuánto pesó la primera copia de FixTrack Pro
 - Qué pasaría hoy si alguien borrara por error la tabla de órdenes de
   FixTrack Pro, y qué pasaría después de este sprint
+
+---
+
+## Sprint 3.2 · La tabla de contactos y el cliente de servidor
+
+**Este sprint no cambia nada que vea un visitante.** El formulario sigue
+enviando solo el correo: conectarlo a la base es el 3.3. No se tocó
+`actions.ts`, ni el formulario, ni ninguna página.
+
+### Qué se construyó
+
+- **La migración `create_contacts`**
+  (`supabase/migrations/20261120234458_create_contacts.sql`): la tabla
+  `public.contacts`, su índice, sus permisos y los comentarios de las
+  columnas cuyo porqué no es obvio
+- **`supabase/seed.sql`**: dos contactos de prueba («Prueba Local Uno» y
+  «Prueba Local Dos», con correos `@example.com`) para que el panel local
+  tenga algo que mostrar después de un `db reset`. Uno lleva los opcionales
+  en `null`
+- **`src/lib/supabase-server.ts`**: la función `insertContact`, que escribe
+  una fila con `fetch` a la API REST. Sigue el mismo patrón que `resend.ts`:
+  `server-only`, timeout, resultado con motivo de fallo y logs sin datos
+  personales. Todavía no la importa nadie
+
+La tabla, columna por columna:
+
+| Columna | Tipo | Regla en la base |
+|---|---|---|
+| `id` | `uuid` | Clave primaria, la genera la base |
+| `created_at` | `timestamptz` | La pone la base (`now()`) |
+| `channel` | `text` | Solo `'formulario'` |
+| `source_page` | `text` | Obligatoria, máximo 200 |
+| `name` | `text` | No vacío, máximo 100 |
+| `email` | `text` | No vacío, máximo 254, contiene `@` |
+| `phone` | `text` | Opcional, máximo 40 |
+| `company` | `text` | Opcional, máximo 120 |
+| `service` | `text` | Opcional, máximo 60, **sin lista de valores** |
+| `message` | `text` | No vacío, máximo 5.000 |
+| `consent_at` | `timestamptz` | Obligatoria: cuándo aceptó la política |
+| `policy_version` | `text` | Obligatoria, máximo 40: qué versión aceptó |
+
+### Las decisiones y lo que se descartó
+
+| Decisión | Alternativa descartada | Por qué |
+|---|---|---|
+| **`fetch` a la API REST** | El SDK `@supabase/supabase-js` | Solo se necesita un `POST`. El SDK es una dependencia nueva, con las suyas, que habría que mantener para una petición que cabe en unas 20 líneas; y `resend.ts` ya demostró el patrón. Si en la fase 4 llega el inicio de sesión, ahí el SDK sí se gana su sitio |
+| **La base valida integridad, Zod valida negocio** | Repetir los mínimos (nombre ≥ 2, mensaje ≥ 20) en la base | Ver el apartado siguiente |
+| **La lista de servicios fuera de la base** | Un `check (service in (...))` | Mismo principio: la lista vive en `src/content/contacto.ts`. Copiada en la base, añadir un servicio al sitio sin migrar haría que la base rechazara contactos reales |
+| **Permisos explícitos en la migración** | Confiar en `auto_expose_new_tables` | Esa opción decide qué permisos recibe una tabla nueva, y puede cambiar en `config.toml` o en el proyecto de producción. La migración tiene que dejar la tabla segura por sí misma, se aplique donde se aplique |
+| **Sin columna de IP** | Guardarla para detectar abusos | La política promete borrar la IP en 24 horas. Lo que no se guarda no hay que acordarse de borrarlo, y no hay ningún proceso que lo borre |
+
+#### Integridad en la base, negocio en Zod
+
+La base protege tres cosas: **nada vacío, nada gigante y un canal que
+existe**. Lo demás —que un nombre tenga al menos 2 letras, que un mensaje
+tenga al menos 20, qué servicios se ofrecen— son reglas de negocio, y viven
+**solo** en `src/lib/contact-schema.ts`.
+
+Por dos razones:
+
+1. **Una regla escrita en dos sitios acaba distinta en los dos.** Si mañana
+   el mínimo del mensaje baja a 10, se cambia Zod y la base sigue exigiendo
+   20: la aplicación acepta un contacto y la base lo tira.
+2. **Zod y Postgres no cuentan igual.** Zod cuenta unidades UTF-16 y
+   `char_length` cuenta caracteres. Un emoji vale 2 para Zod y 1 para la
+   base, así que un mensaje de 10 emojis pasa el mínimo de Zod (20) y no
+   pasaría el de la base (10). En los **máximos** la diferencia juega a
+   favor: la base nunca es más estricta que Zod, y nunca rechaza lo que la
+   aplicación aceptó.
+
+Es el mismo principio que la lista de servicios: **la base nunca debe
+rechazar un contacto que la aplicación ya aceptó.** Si lo hiciera, en el 3.3
+ese contacto solo quedaría en el correo.
+
+#### Cómo se envía la clave secreta
+
+Verificado en la documentación de Supabase
+(<https://supabase.com/docs/guides/api/api-keys>, apartado «Known
+limitations»): las claves nuevas se envían **solo en la cabecera `apikey`**,
+no en `Authorization: Bearer`, porque no son JWT y cualquier cosa que intente
+validarlas como JWT falla. Por eso `insertContact` no lleva `Authorization`,
+a diferencia de `resend.ts`.
+
+El mismo documento («Secret keys and elevated access») dice que la clave
+secreta actúa con el rol `service_role`, que salta la seguridad a nivel de
+fila, **pero no los permisos de la tabla**: sin `grant`, también
+`service_role` recibe un error de permisos. La CLI local (3.0.0) acepta la
+clave `sb_secret_`: no hizo falta la `service_role` antigua.
+
+### Verificación del sprint
+
+**Cerrado el 20-11-2026.**
+
+- [x] `pnpm supabase db reset` aplica la migración y el seed sin errores
+- [x] La tabla tiene RLS activado y ninguna política, y los permisos son los
+      previstos (consultado en Postgres; ver abajo)
+- [x] La clave pública no puede leer ni escribir: error de permisos
+- [x] La clave secreta inserta (`201`) y la base rechaza lo que viola un
+      check, nombrando la constraint
+- [x] `pnpm build` pasa sin errores ni avisos, y el HTML de las 19 páginas
+      pesa exactamente lo mismo que en `main`
+- [x] `git diff main` no contiene ninguna clave ni cadena de conexión
+- [ ] **Mirarla en el panel local** (`http://localhost:54323` → Table
+      Editor → `contacts`): debe verse con el candado de RLS y las dos filas
+      del seed. Esta la haces tú: el panel responde, pero lo de arriba se
+      comprobó en Postgres y no a ojo
+
+**1 · `db reset`**
+
+```text
+Applying migration 20261120234458_create_contacts.sql...
+Seeding data from supabase/seed.sql...
+Finished supabase db reset on branch feat/tabla-contactos.
+```
+
+Y lo que quedó, consultado en Postgres:
+
+```text
+rls: true
+policies: 0
+postgres: DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+service_role: INSERT, SELECT
+filas: 2
+```
+
+`anon` y `authenticated` no aparecen: no tienen ningún permiso. `postgres`
+es el dueño de la tabla, el rol con el que se aplican las migraciones.
+
+**2 · Con la clave pública.** Los comandos, con las variables de
+`.env.local` cargadas (`set -a && . ./.env.local && set +a`):
+
+```sh
+curl -s "$SUPABASE_URL/rest/v1/contacts?select=*" \
+  -H "apikey: $SUPABASE_PUBLISHABLE_KEY"
+
+curl -s -X POST "$SUPABASE_URL/rest/v1/contacts" \
+  -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+  -H 'Content-Type: application/json' -H 'Prefer: return=minimal' \
+  -d '{"channel":"formulario","source_page":"/contacto","name":"Prueba Curl","email":"curl@example.com","message":"Mensaje de prueba enviado con curl.","consent_at":"2026-11-20T18:00:00-05:00","policy_version":"2026-11-17"}'
+```
+
+a. `GET` → **`401`**:
+
+```json
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.contacts TO anon;","message":"permission denied for table contacts"}
+```
+
+b. `POST` de un contacto válido → **`401`**:
+
+```json
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.contacts TO anon;","message":"permission denied for table contacts"}
+```
+
+**No es una lista vacía: es un error de permisos, y eso es mejor.** Una
+lista vacía significaría que la petición *llegó a la tabla* y RLS filtró las
+filas. Es decir, `anon` tendría permiso sobre la tabla, y una sola política
+mal escrita expondría los contactos. Además, una lista vacía es ambigua: no
+se distingue de una tabla que todavía no tiene filas. El error dice que
+`anon` no puede ni tocar la tabla, y que RLS sigue detrás por si alguien le
+devuelve el permiso. Por eso el criterio de cierre 3 ya no dice «vacía».
+
+**3 · Con la clave secreta.** Los mismos `POST`, con
+`apikey: $SUPABASE_SECRET_KEY` y cambiando un campo cada vez (con `jq`):
+
+a. Contacto válido → **`201`**, cuerpo vacío (por `return=minimal`).
+
+b-i. Mensaje solo de espacios (`"     "`) → **`400`**:
+
+```json
+{"code":"23514","details":"Failing row contains (…, Prueba Curl, curl@example.com, null, null, null,      , …)","hint":null,"message":"new row for relation \"contacts\" violates check constraint \"contacts_message_not_blank\""}
+```
+
+b-ii. Mensaje de 5.001 caracteres → **`400`**:
+
+```json
+{"code":"23514","message":"new row for relation \"contacts\" violates check constraint \"contacts_message_length\""}
+```
+
+c. `channel` `'cotizador'` → **`400`**:
+
+```json
+{"code":"23514","message":"new row for relation \"contacts\" violates check constraint \"contacts_channel_valid\""}
+```
+
+Además, para comprobar el mínimo privilegio, `PATCH` y `DELETE` con la clave
+secreta → **`403`**, `permission denied for table contacts`, con el
+`hint` `GRANT UPDATE` y `GRANT DELETE ... TO service_role`. La clave que salta
+RLS no puede ni modificar ni borrar.
+
+> **Lo que enseñó la prueba b-i:** el campo `details` de un error repite **la
+> fila entera**: nombre, correo y mensaje. Si `insertContact` registrara la
+> respuesta completa, los logs de Vercel tendrían datos personales que la
+> política no menciona. Por eso solo lee `code` (`23514`, `42501`…).
+
+**`insertContact`, probada contra la base local** (con un script fuera del
+repositorio, no queda en Git):
+
+| Caso | Resultado | Log |
+|---|---|---|
+| Fila válida | `{ ok: true }` | — |
+| Mensaje de espacios | `rejected`, 400 | `[supabase] 400 (rejected) — Postgres 23514` |
+| Clave inválida | `auth`, 401 | `[supabase] 401 (auth) — Postgres 42501` |
+| Base inalcanzable | `network` | `[supabase] Sin respuesta: error de red` |
+| Sin `SUPABASE_URL` | `config` | `[supabase] Falta SUPABASE_URL o SUPABASE_SECRET_KEY…` |
+
+**4 · Build.** Sin errores ni avisos. El tamaño se comparó con el HTML **sin
+comprimir**, porque dos builds del mismo commit ya difieren en 1 a 12 bytes
+con Brotli: los hashes de los archivos cambian en cada build y comprimen
+distinto. Sin comprimir, las 19 páginas pesan exactamente lo mismo en `main`
+y en esta rama, y `insertContact` no aparece en `.next/static` (no llega al
+navegador).
+
+**5 · Claves.** `git diff main` no contiene la clave secreta, ni la
+pública, ni nada con forma de JWT, clave de Resend o cadena `postgres://`.
+
+### Lo que hay que llevar al 3.3
+
+- **Repetir la prueba de la clave pública contra producción.** En local, la
+  raíz `GET /rest/v1/` respondió `200` a la clave pública, cuando la
+  documentación dice que en un proyecto alojado solo la aceptan las secretas.
+  El local no se comporta igual que producción, así que la prueba del
+  criterio 3 en local no garantiza la de producción
+- **Convertir `""` en `null` al armar la fila**, en la función que arma la
+  fila y no en el esquema de Zod. Zod entrega `""` en teléfono, empresa y
+  servicio cuando no se llenan; en la tabla «no lo dijo» tiene que ser
+  `null` en todas las filas
+- **Escribir los valores ya recortados.** Zod hace `trim()` y la base no: la
+  fila tiene que salir de lo que Zod devuelve, no de lo que escribió el
+  visitante
+- **`policy_version` sale de una constante**, no escrita a mano en
+  `actions.ts`. Hoy la versión es la fecha de vigencia de
+  `src/content/privacidad.ts` en ISO: `'2026-11-17'`
+- `source_page` necesita llegar desde el formulario: hoy el formulario solo
+  vive en `/contacto`, pero el valor tiene que ser la ruta real
+
+### Para tus apuntes
+
+- Por qué la base acepta un nombre de una sola letra y la aplicación no, y
+  por qué eso es correcto
+- Qué diferencia hay entre el `401` de la clave pública y el `403` del
+  `PATCH` con la clave secreta, si los dos dicen `permission denied`
+- Qué habría que cambiar, y en cuántos sitios, para añadir un servicio nuevo
+  al formulario. ¿Y para añadir el canal del cotizador?
+- Por qué `insertContact` no registra el mensaje de error de Postgres
+
+### Conceptos nuevos
+
+#### Constraint check
+
+Una **constraint** es una regla que la base hace cumplir en cada fila; un
+`check` es una condición que tiene que ser verdadera. Esta tabla tiene
+`contacts_message_length`:
+
+```sql
+constraint contacts_message_length check (char_length(message) <= 5000)
+```
+
+Si una fila no la cumple, la base no la guarda, venga de donde venga: la
+aplicación, el panel, o alguien con la clave secreta y `curl`. Por eso cada
+constraint tiene nombre legible: el error dice **cuál** falló
+(`violates check constraint "contacts_message_length"`) en vez de un
+`contacts_check3` que obliga a abrir la migración.
+
+#### Índice
+
+Un índice es como el índice de un libro: una lista aparte, ordenada, que
+dice dónde está cada fila. Sin él, para darte los diez contactos más
+recientes la base tiene que leer la tabla entera y ordenarla. Con
+`contacts_created_at_idx`, ordenado por `created_at` descendente, los
+primeros diez ya están al principio de la lista.
+
+Con 2 filas no se nota; con 20.000 sí. Cuesta un poco en cada inserción
+(hay que mantener la lista al día) y un poco de espacio. Por eso no se
+indexan todas las columnas: solo las que se usan para buscar u ordenar.
+
+#### `grant`, `revoke` y mínimo privilegio
+
+`grant` da un permiso sobre la tabla a un rol; `revoke` se lo quita. Los
+permisos son por operación: `select` (leer), `insert` (añadir), `update`
+(cambiar), `delete` (borrar).
+
+**Mínimo privilegio** es dar a cada uno solo lo que necesita hoy. El servidor
+necesita añadir contactos y el panel, leerlos: `service_role` tiene `select` e
+`insert` y nada más. Si mañana se filtra la clave secreta, quien la tenga
+puede leer los contactos —que ya es grave— pero no borrarlos ni cambiarlos.
+El 3.5 añadirá `update` cuando haga falta marcar el seguimiento.
+
+La migración primero le quita todo a `service_role` y después le da los dos
+permisos. Sin ese `revoke`, el `grant` no quitaría lo que
+`auto_expose_new_tables` ya le hubiera dado.
+
+#### RLS sin políticas y `revoke`: por qué las dos
+
+Son **dos cerraduras distintas en dos puertas distintas**:
+
+- **`revoke`** cierra la puerta de la tabla: el rol no puede hacer la
+  operación. Es lo que dio el `401` a la clave pública
+- **RLS sin políticas** cierra la puerta de cada fila: aunque el rol pueda
+  consultar la tabla, no ve ninguna fila, porque ninguna política lo permite
+
+Con una sola bastaría hoy. Con las dos, un error en una no expone nada. Si
+alguien devuelve por error un `grant select ... to anon`, RLS sigue
+devolviendo cero filas. Si alguien desactiva RLS, `anon` sigue sin permiso.
+Y `service_role` salta RLS, pero no los `grant`: por eso es el `grant` el que
+le impide borrar.
 
 ---
 
