@@ -1,8 +1,8 @@
 # Fase 3 · Que ningún contacto se pierda
 
-**Estado:** ⏸️ **en pausa desde el 12 de noviembre de 2026** · iniciada el 6
-de noviembre · sprint 3.1 cerrado · se retoma con el 3.2, y las fechas de la
-tabla de sprints se reprograman ese día
+**Estado:** 🚧 **retomada el 20 de noviembre de 2026**, tras la pausa del 12
+de noviembre · iniciada el 6 de noviembre · sprint 3.1 cerrado · **sprint 3.2
+en curso**
 **Objetivo:** que cada persona que escribe a InnovaWebb —por el formulario o
 por el cotizador— quede **guardada, con su origen y su autorización**, y que
 ninguna se pierda aunque falle una pieza del sistema.
@@ -131,13 +131,21 @@ sitio.
 | Sprint | Qué se construye | Qué aprendes | Semana |
 |---|---|---|---|
 | **3.1** | Supabase local con Docker, migraciones en el repositorio, copia semanal de FixTrack Pro | Contenedores, migraciones, copias de seguridad | 9–15 nov |
-| **3.2** | La tabla de contactos y el cliente de base de datos que solo vive en el servidor | Modelado de datos, seguridad a nivel de fila, mínimo privilegio | 16–22 nov |
-| **3.3** | El formulario guarda en la base **y** envía el correo; si una pieza falla, la otra no se pierde | Sistemas que fallan bien | 23–29 nov |
-| **3.4** | El cotizador en `/cotizador` | Estado en el navegador, una sola fuente de verdad, coste del JavaScript | 30 nov–13 dic |
-| **3.5** | Seguimiento, aviso por correo de cada contacto, medición y cierre | Medir de dónde vienen los clientes | 14–20 dic |
+| **3.2** | La tabla de contactos y el cliente de base de datos que solo vive en el servidor | Modelado de datos, seguridad a nivel de fila, mínimo privilegio | 20–26 nov |
+| **3.3** | El formulario guarda en la base **y** envía el correo; si una pieza falla, la otra no se pierde | Sistemas que fallan bien | 27 nov–3 dic |
+| **3.4** | El cotizador en `/cotizador` | Estado en el navegador, una sola fuente de verdad, coste del JavaScript | 4–17 dic |
+| **3.5** | Seguimiento, aviso por correo de cada contacto, medición y cierre | Medir de dónde vienen los clientes | 18–24 dic |
+
+Fechas reprogramadas el 20-11-2026, al retomar la fase.
 
 **Condición para producción** (bloquea la salida del 3.3, no su código):
 política de privacidad actualizada y base de producción decidida.
+
+> **Ojo con las fechas:** el código del 3.3 se termina en su semana, pero su
+> **salida a producción sigue bloqueada**. La política espera la respuesta
+> de la SIC, que llegaría hacia el 31-12-2026, y la base de producción
+> todavía no está decidida. El 3.3 puede cerrar con el formulario
+> guardando en la base local y el sitio publicado igual que hoy.
 
 ---
 
