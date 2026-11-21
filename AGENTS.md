@@ -403,3 +403,24 @@ podría firmar.
 - Cambios pequeños y revisables antes que entregas grandes.
 - Si una decisión tiene alternativas razonables, nómbralas y recomienda una con
   su motivo, en lugar de elegir en silencio.
+
+## Flujo de Git y pull requests
+
+- **Cada sprint o cambio va en su rama**, con prefijo `feat/`, `fix/`,
+  `docs/` o `chore/`, creada desde `main` actualizado (`git switch main &&
+  git pull` antes de `git switch -c`).
+- **Al terminar y verificar:** push de la rama y `gh pr create --base main`.
+  La descripción dice qué cambió, cómo se verificó y qué casillas le tocan al
+  autor. Se devuelve la URL del PR.
+- **Nunca fusionar sin la orden explícita del autor en el chat.** Fusionar
+  en `main` despliega a producción en Vercel.
+- **Cuando el autor diga que fusiones:**
+  1. `gh pr checks <número>`: el despliegue de prueba de Vercel tiene que
+     estar en verde
+  2. `gh pr merge <número> --merge --delete-branch`
+  3. `git switch main && git pull`
+
+  Con merge commit, no squash: los commits pequeños son material de estudio,
+  igual que en los PR #1 a #15.
+- **Prohibido el push directo o forzado a `main`**, y prohibido `--admin`
+  para saltarse las comprobaciones.
