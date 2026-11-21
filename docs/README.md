@@ -21,6 +21,7 @@ recuerdes por qué tomaste una decisión.
 | [`proteccion-de-datos.md`](./proteccion-de-datos.md) | Guía de estudio de la Ley 1581: normas, qué debe tener la política y qué averiguar |
 | [`infraestructura.md`](./infraestructura.md) | Dominio, cuentas y servicios contratados |
 | [`errores-comunes.md`](./errores-comunes.md) | Cómo leer errores + catálogo de los ya resueltos |
+| [`revisar-un-pr.md`](./revisar-un-pr.md) | Cómo revisar un PR antes de fusionarlo: qué mirar en cada pestaña y cuándo parar |
 | `_plantilla-apuntes.md` | Plantilla para tus apuntes diarios |
 | `apuntes/` | Tus apuntes, uno por sesión de trabajo |
 
