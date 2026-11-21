@@ -415,10 +415,14 @@ podría firmar.
 - **Nunca fusionar sin la orden explícita del autor en el chat.** Fusionar
   en `main` despliega a producción en Vercel.
 - **Cuando el autor diga que fusiones:**
-  1. `gh pr checks <número>`: el despliegue de prueba de Vercel tiene que
+  1. `gh pr view <número> --json body`: si queda alguna casilla `- [ ]`,
+     avisar al autor de cuál es y esperar su confirmación antes de seguir.
+     La orden de fusionar no basta: una casilla abierta es una comprobación
+     que nadie ha hecho
+  2. `gh pr checks <número>`: el despliegue de prueba de Vercel tiene que
      estar en verde
-  2. `gh pr merge <número> --merge --delete-branch`
-  3. `git switch main && git pull`
+  3. `gh pr merge <número> --merge --delete-branch`
+  4. `git switch main && git pull`
 
   Con merge commit, no squash: los commits pequeños son material de estudio,
   igual que en los PR #1 a #15.
