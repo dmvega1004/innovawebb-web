@@ -468,10 +468,11 @@ clave `sb_secret_`: no hizo falta la `service_role` antigua.
 - [x] `pnpm build` pasa sin errores ni avisos, y el HTML de las 19 páginas
       pesa exactamente lo mismo que en `main`
 - [x] `git diff main` no contiene ninguna clave ni cadena de conexión
-- [ ] **Mirarla en el panel local** (`http://localhost:54323` → Table
-      Editor → `contacts`): debe verse con el candado de RLS y las dos filas
-      del seed. Esta la haces tú: el panel responde, pero lo de arriba se
-      comprobó en Postgres y no a ojo
+- [x] **Mirarla en el panel local** (`http://localhost:54323` → Table
+      Editor → `contacts`). Se ven **tres filas**: las dos del seed y
+      «Prueba Curl», la del `POST` válido de la prueba 3a. Los opcionales
+      vacíos aparecen como `NULL`, y **con el rol `anon` el panel da error
+      de permisos**, lo mismo que respondió la API a la clave pública
 
 **1 · `db reset`**
 
