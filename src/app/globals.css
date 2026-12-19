@@ -121,8 +121,13 @@ body {
   mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 85%, transparent 100%);
 }
 @media (min-width: 1024px) {
-  .hero-network-mask {
+  /* La entrada de marca (BrandIntro) usa el mismo borde para centrarse en la
+     zona de la red: un solo cálculo, los dos alineados. */
+  .hero-network-mask,
+  .brand-intro {
     --text-end: max(704px, 50% + 128px);
+  }
+  .hero-network-mask {
     mask-image: linear-gradient(
       to right,
       transparent var(--text-end),
@@ -194,6 +199,69 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .navlink::after {
     transition: transform 200ms ease-out;
+  }
+}
+
+/* Entrada de marca de la portada (src/components/BrandIntro.tsx), en la zona
+   de la red. Por defecto no existe (display: none) y la red se ve como
+   siempre: con movimiento reducido no hay entrada.
+   Tiempos desde que se pinta la portada:
+   - W del isotipo: se dibuja de 0,1 a 0,7 s (stroke-dashoffset de 1 a 0;
+     pathLength="1" en el SVG hace que 1 sea la longitud entera);
+   - flecha: sube y aparece de 0,6 a 0,95 s;
+   - eslogan: sube y aparece de 0,8 a 1,15 s;
+   - bloque: se desvanece de 1,3 a 1,7 s y termina con visibility: hidden;
+   - red: su contenedor entra con opacidad de 1,4 a 2 s y ocupa el sitio del
+     logo.
+   El trazo de la W es la única animación que no es transform ni opacity:
+   solo repinta un SVG de 79 × 59 px y no mueve nada del diseño.
+   fill-mode both mantiene cada pieza en su estado inicial mientras espera su
+   retraso, y en el final cuando termina. */
+.brand-intro {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-intro {
+    display: flex;
+    animation: brand-intro-out 0.4s 1.3s ease-in both;
+  }
+  .brand-intro-w {
+    stroke-dasharray: 1 1;
+    animation: brand-intro-draw 0.6s 0.1s ease-out both;
+  }
+  .brand-intro-arrow {
+    animation: brand-intro-rise 0.35s 0.6s ease-out both;
+  }
+  .brand-intro-slogan {
+    animation: brand-intro-rise 0.35s 0.8s ease-out both;
+  }
+  .hero-network-mask {
+    animation: hero-network-in 0.6s 1.4s ease-out both;
+  }
+}
+@keyframes brand-intro-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes brand-intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes brand-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes hero-network-in {
+  from {
+    opacity: 0;
   }
 }
 

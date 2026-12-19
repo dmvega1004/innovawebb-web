@@ -2,6 +2,7 @@ import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
+import { BrandIntro } from "@/components/BrandIntro";
 import { CountUp } from "@/components/CountUp";
 import { NodeNetwork } from "@/components/NodeNetwork";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -49,6 +50,7 @@ export default function HomePage() {
         <div className="hero-network-mask absolute inset-x-0 bottom-0 -z-10 h-60 lg:inset-0 lg:h-auto">
           <NodeNetwork />
         </div>
+        <BrandIntro />
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-52 sm:px-8 md:pt-28 lg:pb-28">
           <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
