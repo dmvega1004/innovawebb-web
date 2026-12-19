@@ -131,6 +131,43 @@ body {
   }
 }
 
+/* Subrayado del menú principal: una línea cian que se dibuja de izquierda a
+   derecha. Es un pseudo-elemento que pasa de scaleX(0) a scaleX(1), así que
+   solo se anima transform y el enlace no cambia de tamaño. En el enlace de la
+   página actual (aria-current) se queda dibujado.
+   Va aquí y no en clases de Tailwind porque el menú se pinta en todas las
+   páginas: una cadena larga de utilidades se repetiría en el HTML de cada
+   una, y alguna está a pocos bytes del umbral de los 14.600. */
+.navlink {
+  position: relative;
+}
+.navlink::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.375rem;
+  height: 2px;
+  background: var(--color-brand-cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.navlink:focus-visible::after,
+.navlink[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+/* Igual que hace Tailwind con hover:, solo donde hay un cursor que flota: en
+   una pantalla táctil el :hover se queda pegado después de tocar. */
+@media (hover: hover) {
+  .navlink:hover::after {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navlink::after {
+    transition: transform 200ms ease-out;
+  }
+}
+
 /* Foco visible en todo el sitio sin repetir clases en cada enlace.
    En claro es Cian Texto, porque el cian de marca sobre blanco (2,42:1) no
    llega al 3:1 que WCAG exige a los indicadores de foco; en oscuro, el cian de

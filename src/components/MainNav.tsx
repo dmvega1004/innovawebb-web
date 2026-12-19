@@ -50,11 +50,9 @@ export function MainNav() {
               <Link
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={
-                  isActive
-                    ? "text-fg underline decoration-brand-cyan decoration-2 underline-offset-8"
-                    : "text-fg-muted hover:text-fg"
-                }
+                // navlink (globals.css) dibuja el subrayado cian: al pasar
+                // el cursor, con el foco y, fijo, en la página actual.
+                className={isActive ? "navlink text-fg" : "navlink text-fg-muted hover:text-fg"}
               >
                 {link.label}
               </Link>
