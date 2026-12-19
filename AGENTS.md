@@ -387,6 +387,10 @@ El sitio se mueve poco y con propósito. Lo que hay:
   dibuja de izquierda a derecha y se queda fijo en la página actual.
 - En pantallas táctiles, `motion-safe:active:scale-[0.97]` en los botones y
   en las tarjetas de servicio.
+- La entrada de marca (`src/components/BrandIntro.tsx`): vive en la zona de
+  la red del encabezado, es solo CSS y aparece cada vez que se pinta la
+  portada, nunca con movimiento reducido. El isotipo se dibuja, sale el
+  eslogan y el bloque se desvanece mientras entra la red.
 
 Reglas:
 
@@ -397,7 +401,8 @@ Reglas:
 - **Sin librerías de animación** (GSAP, Framer Motion, Three.js, Spline).
   Primero CSS; JavaScript propio solo donde CSS no llega.
 - **Solo se mueve con `transform` y `opacity`** (y lo que se dibuja en un
-  canvas). Las transiciones de hover pueden además cambiar color, borde y
+  canvas, y el trazo del isotipo de la entrada de marca, un SVG pequeño que
+  solo se repinta). Las transiciones de hover pueden además cambiar color, borde y
   sombra, que solo repintan y no mueven nada. Nunca se anima algo que cambie
   el tamaño o la posición en el diseño: el CLS se queda en 0.
 - **`hover:` solo donde hay cursor.** Tailwind v4 ya envuelve `hover:` en
