@@ -194,6 +194,17 @@ export function NodeNetwork() {
       cursor = { x: event.clientX - rect.left, y: event.clientY - rect.top };
     }
 
+    // pointermove deja de llegar en cuanto el puntero sale de la ventana, así
+    // que sin esto la última posición se quedaría guardada y la red seguiría
+    // uniendo nodos a un cursor que ya no está: líneas hacia un punto vacío,
+    // sobre todo si se sale por el borde derecho, donde vive la red.
+    // pointerout salta también al pasar de un elemento a otro dentro de la
+    // página; solo cuando relatedTarget es null el puntero no ha entrado en
+    // ningún otro elemento, es decir, ha salido de la ventana.
+    function handlePointerOut(event: PointerEvent) {
+      if (event.relatedTarget === null) cursor = null;
+    }
+
     function handleThemeChange() {
       readTheme();
       if (!frameId) draw();
@@ -226,6 +237,7 @@ export function NodeNetwork() {
     darkQuery.addEventListener("change", handleThemeChange);
     if (finePointer && !reducedMotionQuery.matches) {
       window.addEventListener("pointermove", handlePointerMove, { passive: true });
+      document.addEventListener("pointerout", handlePointerOut, { passive: true });
     }
 
     // Safari todavía no tiene requestIdleCallback: ahí se espera un rato fijo.
@@ -246,6 +258,7 @@ export function NodeNetwork() {
       reducedMotionQuery.removeEventListener("change", updateLoop);
       darkQuery.removeEventListener("change", handleThemeChange);
       window.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("pointerout", handlePointerOut);
     };
   }, []);
 
