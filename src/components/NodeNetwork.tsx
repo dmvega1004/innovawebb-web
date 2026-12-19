@@ -6,7 +6,19 @@ import { useEffect, useRef } from "react";
 // JavaScript del encabezado, y por eso está hecho a mano sobre un <canvas> 2D:
 // una librería de partículas pesaría más que todo el HTML de la página.
 
-type Node = { x: number; y: number; vx: number; vy: number; radius: number };
+// pushX y pushY son el empujón de un toque: se suman a la velocidad propia
+// del nodo y se apagan solos, así el nodo vuelve a su deriva sin saltos.
+type Node = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  pushX: number;
+  pushY: number;
+  radius: number;
+};
+
+type Touch = { x: number; y: number; time: number };
 
 // Valores probados sobre la portada real en los dos temas.
 const AREA_PER_NODE = 8500; // px² por nodo
@@ -21,6 +33,12 @@ const LINK_DISTANCE = 150;
 const CURSOR_DISTANCE = 180;
 const SPEED = 15; // px por segundo
 const MAX_PIXEL_RATIO = 2;
+// Interacción táctil: radio del toque, cuánto dura su rastro y con qué fuerza
+// aparta a los nodos. El empujón pierde el 95 % de su fuerza en un segundo.
+const TOUCH_RADIUS = 120;
+const TOUCH_FADE_MS = 800;
+const TOUCH_PUSH = 60; // px por segundo, en el centro del toque
+const PUSH_DECAY = 3; // por segundo
 
 // El tema oscuro pide un poco más de opacidad: el cian sobre tinta se apaga
 // antes que Cian Texto sobre blanco.
@@ -44,6 +62,8 @@ function createNodes(width: number, height: number): Node[] {
       y: Math.random() * height,
       vx: Math.cos(angle) * SPEED,
       vy: Math.sin(angle) * SPEED,
+      pushX: 0,
+      pushY: 0,
       radius: MIN_RADIUS + Math.random() * (MAX_RADIUS - MIN_RADIUS),
     };
   });
@@ -73,6 +93,7 @@ export function NodeNetwork() {
     let color = "";
     let opacity = OPACITY.light;
     let cursor: { x: number; y: number } | null = null;
+    let touches: Touch[] = [];
     let frameId = 0;
     let lastTime = 0;
     let isVisible = false;
@@ -128,6 +149,23 @@ export function NodeNetwork() {
         }
       }
 
+      // Las líneas de un toque se apagan con su edad: a los 800 ms ya no hay
+      // nada que dibujar. lastTime es el reloj del fotograma en curso, el
+      // mismo que performance.now(), con el que se anotó el toque.
+      for (const touch of touches) {
+        const fade = 1 - (lastTime - touch.time) / TOUCH_FADE_MS;
+        if (fade <= 0) continue;
+        for (const node of nodes) {
+          const distance = Math.hypot(node.x - touch.x, node.y - touch.y);
+          if (distance > TOUCH_RADIUS) continue;
+          context.globalAlpha = opacity.line * (1 - distance / TOUCH_RADIUS) * fade;
+          context.beginPath();
+          context.moveTo(touch.x, touch.y);
+          context.lineTo(node.x, node.y);
+          context.stroke();
+        }
+      }
+
       context.globalAlpha = opacity.node;
       for (const node of nodes) {
         context.beginPath();
@@ -144,9 +182,15 @@ export function NodeNetwork() {
       // Tope de 50 ms: al volver de una pausa larga los nodos no dan un salto.
       const seconds = lastTime ? Math.min(time - lastTime, 50) / 1000 : 0;
       lastTime = time;
+      touches = touches.filter((touch) => time - touch.time < TOUCH_FADE_MS);
+      // Decaimiento exponencial: cada fotograma conserva la misma fracción del
+      // empujón por segundo transcurrido, sea la pantalla de 60 o de 120 Hz.
+      const pushLeft = Math.exp(-PUSH_DECAY * seconds);
       for (const node of nodes) {
-        node.x += node.vx * seconds;
-        node.y += node.vy * seconds;
+        node.pushX *= pushLeft;
+        node.pushY *= pushLeft;
+        node.x += (node.vx + node.pushX) * seconds;
+        node.y += (node.vy + node.pushY) * seconds;
         // Rebotan en los bordes para que la densidad se mantenga pareja. Se
         // fija el signo en vez de invertirlo: si el alto encoge (la barra del
         // celular), un nodo que quedó fuera vuelve en lugar de temblar en el
@@ -212,6 +256,31 @@ export function NodeNetwork() {
       if (event.relatedTarget === null) cursor = null;
     }
 
+    // Un toque en la franja aparta los nodos cercanos y deja un rastro de
+    // líneas. El canvas no recibe eventos (pointer-events-none), así que se
+    // escucha en la ventana y se comprueba si el toque cayó dentro de él.
+    // El listener es pasivo y nunca llama a preventDefault: tocar la red para
+    // empezar a hacer scroll tiene que hacer scroll, como en el resto de la
+    // página.
+    function handlePointerDown(event: PointerEvent) {
+      if (!canvas || event.pointerType !== "touch") return;
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      if (x < 0 || y < 0 || x > width || y > height) return;
+      touches.push({ x, y, time: performance.now() });
+      for (const node of nodes) {
+        const dx = node.x - x;
+        const dy = node.y - y;
+        const distance = Math.hypot(dx, dy);
+        if (distance > TOUCH_RADIUS || distance === 0) continue;
+        // Más fuerte cuanto más cerca, en la dirección que aleja del dedo.
+        const strength = TOUCH_PUSH * (1 - distance / TOUCH_RADIUS);
+        node.pushX += (dx / distance) * strength;
+        node.pushY += (dy / distance) * strength;
+      }
+    }
+
     function handleThemeChange() {
       readTheme();
       if (!frameId) draw();
@@ -246,6 +315,11 @@ export function NodeNetwork() {
       window.addEventListener("pointermove", handlePointerMove, { passive: true });
       document.addEventListener("pointerout", handlePointerOut, { passive: true });
     }
+    // Solo sin cursor fino: en un portátil con pantalla táctil el ratón ya
+    // tiene su propia interacción, y las dos a la vez se pisarían.
+    if (!finePointer && !reducedMotionQuery.matches) {
+      window.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    }
 
     // Safari todavía no tiene requestIdleCallback: ahí se espera un rato fijo.
     const hasIdleCallback = "requestIdleCallback" in window;
@@ -266,6 +340,7 @@ export function NodeNetwork() {
       darkQuery.removeEventListener("change", handleThemeChange);
       window.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("pointerout", handlePointerOut);
+      window.removeEventListener("pointerdown", handlePointerDown);
     };
   }, []);
 
