@@ -131,6 +131,35 @@ body {
   }
 }
 
+/* Revelado al hacer scroll: el elemento sube 24 px mientras aparece. Es CSS
+   puro, sin JavaScript: la animación avanza con la posición del elemento en
+   la pantalla (animation-timeline: view()), no con el reloj. animation-range
+   hace que esté completo cuando ha entrado el 60 % de su recorrido de entrada.
+   El estado oculto (opacity: 0) solo existe dentro de las dos condiciones: si
+   el visitante pide menos movimiento, o si el navegador no entiende
+   animation-timeline (hoy, Firefox), la regla no se aplica y el contenido se
+   ve quieto y completo. Fuera de ellas no hay nada que pueda quedar oculto.
+   Se anima transform y no la propiedad translate a propósito: las utilidades
+   de Tailwind v4 (hover:-translate-y-1) usan translate, y así el revelado y
+   el hover se suman en lugar de pisarse. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      /* El atajo animation reinicia animation-timeline: por eso la línea
+         del timeline va después. */
+      animation: reveal-on-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes reveal-on-scroll {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 /* Subrayado del menú principal: una línea cian que se dibuja de izquierda a
    derecha. Es un pseudo-elemento que pasa de scaleX(0) a scaleX(1), así que
    solo se anima transform y el enlace no cambia de tamaño. En el enlace de la
@@ -165,6 +194,66 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .navlink::after {
     transition: transform 200ms ease-out;
+  }
+}
+
+/* Piezas con hover de la portada. Son las mismas utilidades de Tailwind,
+   escritas una sola vez aquí con @apply en lugar de en cada elemento.
+   El motivo es el peso: en el HTML, una cadena de 400 caracteres se repite
+   en cada tarjeta y en cada botón, y el App Router la vuelve a repetir en los
+   datos de React al final del documento. Brotli lo absorbe casi todo, pero
+   gzip (ventana de 32 KB) no llega a ver la primera copia desde la segunda, y
+   la portada cruzaba con él los 14.600 bytes.
+   Van en la capa components para que una utilidad escrita en el elemento
+   (como bg-surface en el botón del encabezado) pueda cambiarlas.
+   hover: de Tailwind v4 ya solo actúa donde hay un cursor que flota; en una
+   pantalla táctil el gesto es active:scale, que responde al dedo. */
+@layer components {
+  /* Botón principal (src/components/ui/PrimaryButton.tsx). Con el cursor
+     sube 2 px, gana una sombra magenta suave y aparece una flecha. */
+  .btn-primary {
+    @apply relative inline-flex rounded-full bg-brand-magenta px-6 py-3 font-display text-lg font-medium text-white transition-[translate,scale,box-shadow,filter] duration-200 hover:shadow-lg hover:shadow-brand-magenta/30 hover:brightness-90 focus-visible:shadow-lg focus-visible:shadow-brand-magenta/30 motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-safe:active:scale-[0.97];
+  }
+  /* El texto se aparta 12 px para dejar sitio a la flecha (unos 16 px), que
+     va en el relleno derecho: queda un hueco de unos 10 px a cada lado y el
+     botón no cambia de ancho. Con movimiento reducido el texto no se mueve,
+     así que la flecha no aparece: no cabe sin pisar la última letra. */
+  .btn-primary-label {
+    @apply transition-transform duration-200 motion-safe:group-hover:-translate-x-3 motion-safe:group-focus-visible:-translate-x-3;
+  }
+  .btn-primary-arrow {
+    @apply absolute top-1/2 right-2.5 -translate-x-2 -translate-y-1/2 opacity-0 transition-[opacity,translate] duration-200 motion-safe:group-hover:translate-x-0 motion-safe:group-hover:opacity-100 motion-safe:group-focus-visible:translate-x-0 motion-safe:group-focus-visible:opacity-100;
+  }
+
+  /* Botón secundario: mismo tamaño que el principal, pero sin relleno, para
+     que el magenta siga siendo lo único que destaca. Con el cursor se rellena
+     de izquierda a derecha: un pseudo-elemento (before:) del color del texto
+     que pasa de scaleX(0) a scaleX(1), y el texto toma el color de la página.
+     Es el mismo par invertido, así que el contraste no cambia: 16,80:1 en los
+     dos temas. isolate y -z-10 dejan el relleno detrás del texto pero delante
+     del fondo del botón; overflow-hidden lo recorta a la forma de píldora. */
+  .btn-secondary {
+    @apply relative isolate inline-flex overflow-hidden rounded-full border-2 border-fg px-6 py-3 font-display text-lg font-medium before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-fg hover:text-surface hover:before:scale-x-100 focus-visible:text-surface focus-visible:before:scale-x-100 motion-safe:transition-[translate,scale,color] motion-safe:duration-250 motion-safe:before:transition-transform motion-safe:before:duration-250 motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-safe:active:scale-[0.97];
+  }
+
+  /* Tarjeta de servicio: sube 4 px y gana una sombra cian suave, con el
+     cursor y también con el foco de teclado. La transición se limita a lo
+     que cambia. */
+  .service-card {
+    @apply flex h-full flex-col rounded-lg border border-fg/10 border-t-4 border-t-brand-cyan p-6 transition-[translate,scale,box-shadow,border-color] duration-200 hover:border-fg/30 hover:border-t-brand-cyan-hover hover:shadow-lg hover:shadow-brand-cyan/15 focus-visible:border-fg/30 focus-visible:border-t-brand-cyan-hover focus-visible:shadow-lg focus-visible:shadow-brand-cyan/15 motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 motion-safe:active:scale-[0.97];
+  }
+
+  /* Cada palabra del titular reacciona sola al cursor; motion-safe deja todo
+     quieto con movimiento reducido. Cian sobre la página: 5,05:1 en claro y
+     6,95:1 en oscuro. */
+  .title-word {
+    @apply inline-block motion-safe:transition-[translate,color] motion-safe:duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:text-fg-accent;
+  }
+
+  /* La flecha de los enlaces de sección avanza 4 px con el cursor. Necesita
+     inline-block: transform no actúa sobre un elemento en línea. */
+  .section-arrow {
+    @apply inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1;
   }
 }
 
