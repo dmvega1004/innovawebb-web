@@ -363,6 +363,28 @@ línea. Un kilobyte de más puede no costar nada, o costar un viaje entero.
   No se le añade ni una línea sin medir antes. Es la excepción a la regla de
   que los artículos pueden cruzarlo: cuenta cómo no cruzarlo.
 
+## Movimiento
+
+El sitio se mueve poco y con propósito. Lo que hay:
+
+- La red de nodos del encabezado de la portada
+  (`src/components/NodeNetwork.tsx`).
+
+Reglas:
+
+- **`prefers-reduced-motion: reduce` siempre manda**: sin movimiento y con todo
+  el contenido visible.
+- **Nada se oculta sin red**: si el navegador no soporta la animación o el
+  JavaScript no carga, la página se ve completa.
+- **Sin librerías de animación** (GSAP, Framer Motion, Three.js, Spline).
+  Primero CSS; JavaScript propio solo donde CSS no llega.
+- **Solo se animan `transform` y `opacity`** (y lo que se dibuja en un canvas).
+  El CLS se queda en 0.
+- **Los colores salen de los tokens semánticos**, para que el movimiento
+  funcione en los dos temas sin tocarlo.
+- **Un efecto nuevo se mide antes de entrar**: la portada no baja de 97 en
+  Lighthouse móvil ni cruza los 14.600 bytes.
+
 ## Qué NO hacer
 
 - **Nunca texto de relleno tipo *lorem ipsum*.** Si falta contenido real, escribe
@@ -373,8 +395,9 @@ línea. Un kilobyte de más puede no costar nada, o costar un viaje entero.
 - **Nunca claves ni tokens en el código.** Van en `.env.local`, que Git ignora.
   Recuerda que las variables con prefijo `NEXT_PUBLIC_` acaban visibles para
   cualquier visitante.
-- No añadir animaciones llamativas ni degradados que no estén en el sistema
-  visual.
+- No añadir degradados de color que no estén en el sistema visual. Las
+  máscaras (`mask-image`) no cuentan: no pintan color, deciden qué se ve.
+- No añadir movimiento fuera de lo que permite la sección «Movimiento».
 - No tocar `docs/` salvo petición explícita: es material de estudio del autor.
 - No reformatear archivos enteros al hacer un cambio pequeño; el diff debe
   mostrar solo lo que cambió.
