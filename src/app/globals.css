@@ -118,7 +118,7 @@ body {
    que el contenedor, o en el centro + 128 px si es más ancha. Un porcentaje
    fijo dejaba pasar la red por detrás del párrafo en algunos anchos. */
 .hero-network-mask {
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 30% #000 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 85%, transparent 100%);
 }
 @media (min-width: 1024px) {
   .hero-network-mask {
