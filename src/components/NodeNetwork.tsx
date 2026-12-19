@@ -23,7 +23,7 @@ type Touch = { x: number; y: number; time: number };
 // Valores probados sobre la portada real en los dos temas.
 const AREA_PER_NODE = 8500; // px² por nodo
 const MIN_NODES = 24;
-const BAND_AREA_PER_NODE = 400; //  px² por nodo
+const BAND_AREA_PER_NODE = 4000; // px² por nodo
 const BAND_MIN_NODES = 30;
 const WIDE_QUERY = "(min-width: 1024px)";
 const MAX_NODES = 110;
@@ -49,11 +49,11 @@ const OPACITY = {
 
 function createNodes(width: number, height: number): Node[] {
   const isBand = !window.matchMedia(WIDE_QUERY).matches;
-  const areaPerNode = isBand ? 
-  BAND_AREA_PER_NODE : AREA_PER_NODE;
-  const minNodes = isBand ?
-  BAND_MIN_NODES : MIN_NODES;
-  const count = Math.round(Math.min(MAX_NODES, Math.min(minNodes, (width * height)/ areaPerNode)),
+  const areaPerNode = isBand ? BAND_AREA_PER_NODE : AREA_PER_NODE;
+  const minNodes = isBand ? BAND_MIN_NODES : MIN_NODES;
+  // Math.max impone el mínimo y Math.min el tope: el área decide entre los dos.
+  const count = Math.round(
+    Math.min(MAX_NODES, Math.max(minNodes, (width * height) / areaPerNode)),
   );
   return Array.from({ length: count }, () => {
     const angle = Math.random() * Math.PI * 2;
