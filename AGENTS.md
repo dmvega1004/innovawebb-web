@@ -389,8 +389,9 @@ El sitio se mueve poco y con propósito. Lo que hay:
   en las tarjetas de servicio.
 - La entrada de marca (`src/components/BrandIntro.tsx`): vive en la zona de
   la red del encabezado, es solo CSS y aparece cada vez que se pinta la
-  portada, nunca con movimiento reducido. El isotipo se dibuja, sale el
-  eslogan y el bloque se desvanece mientras entra la red.
+  portada, nunca con movimiento reducido. Dura unos 4 s: el isotipo se
+  dibuja, se descubren el nombre y el eslogan, todo se queda quieto para que
+  se alcance a leer y el bloque se desvanece mientras entra la red.
 
 Reglas:
 
