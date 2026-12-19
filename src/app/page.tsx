@@ -1,6 +1,7 @@
 import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { NodeNetwork } from "@/components/NodeNetwork";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { homePage } from "@/content/portada";
@@ -32,20 +33,36 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Encabezado. Sin imagen a propósito: el titular es lo primero que se
-          pinta y no espera a que baje ningún archivo pesado. */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-8 md:pt-20">
-        <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
-          {hero.title}
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed">{hero.subtitle}</p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link href={hero.primaryCta.href} className={primaryButtonClass}>
-            {hero.primaryCta.label}
-          </Link>
-          <Link href={hero.secondaryCta.href} className={secondaryButtonClass}>
-            {hero.secondaryCta.label}
-          </Link>
+          pinta y no espera a que baje ningún archivo pesado. La red de nodos
+          tampoco lo retrasa: es un <canvas> que empieza vacío y dibuja su
+          primer fotograma cuando el navegador queda libre, después del
+          titular. Por eso llega con un fundido y no está en el HTML.
+          La sección ocupa todo el ancho (isolate crea un contexto de capas
+          propio, para que -z-10 deje la red detrás del texto pero delante del
+          fondo de la página) y el contenido vuelve al contenedor de siempre,
+          alineado con el resto de secciones. */}
+      <section className="relative isolate overflow-hidden">
+        {/* La máscara (hero-network-mask, en globals.css) decide dónde se ve
+            la red: detrás del titular y del párrafo no pasa ninguna línea. */}
+        <div className="hero-network-mask absolute inset-0 -z-10">
+          <NodeNetwork />
+        </div>
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-8 md:py-28">
+          <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
+            {hero.title}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed">{hero.subtitle}</p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href={hero.primaryCta.href} className={primaryButtonClass}>
+              {hero.primaryCta.label}
+            </Link>
+            {/* Con fondo del color de la página se ve igual que transparente,
+                pero en el celular la red pasa por detrás de sus letras. */}
+            <Link href={hero.secondaryCta.href} className={`${secondaryButtonClass} bg-surface`}>
+              {hero.secondaryCta.label}
+            </Link>
+          </div>
         </div>
       </section>
 

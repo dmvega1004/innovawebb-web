@@ -103,6 +103,33 @@ body {
   font-weight: 700;
 }
 
+/* Máscara de la red de nodos del encabezado de la portada. Es una máscara,
+   no un degradado de color: no pinta nada, decide qué parte del canvas se ve
+   (el negro es «se ve», lo transparente es «no se ve»).
+   Hasta 1024 px el texto ocupa todo el ancho, así que la red se queda en la
+   franja de abajo, a la altura de los botones (que tienen fondo opaco). Empieza
+   al 70 % del alto porque el párrafo acaba cerca del 64 % a 390 y a 820 px:
+   con un 60 % asomaban líneas tenues en su última línea.
+   Desde 1024 px la red vive a la derecha y empieza donde acaba el texto. Se
+   calcula en píxeles y no en porcentaje porque el texto tiene ancho fijo: el
+   párrafo mide 672 px como máximo dentro de un contenedor de 1152 px con
+   32 px de margen, así que termina en 704 px si la ventana es más estrecha
+   que el contenedor, o en el centro + 128 px si es más ancha. Un porcentaje
+   fijo dejaba pasar la red por detrás del párrafo en algunos anchos. */
+.hero-network-mask {
+  mask-image: linear-gradient(to bottom, transparent 70%, #000 100%);
+}
+@media (min-width: 1024px) {
+  .hero-network-mask {
+    --text-end: max(704px, 50% + 128px);
+    mask-image: linear-gradient(
+      to right,
+      transparent var(--text-end),
+      #000 calc(var(--text-end) + 240px)
+    );
+  }
+}
+
 /* Foco visible en todo el sitio sin repetir clases en cada enlace.
    En claro es Cian Texto, porque el cian de marca sobre blanco (2,42:1) no
    llega al 3:1 que WCAG exige a los indicadores de foco; en oscuro, el cian de
