@@ -369,6 +369,24 @@ El sitio se mueve poco y con propósito. Lo que hay:
 
 - La red de nodos del encabezado de la portada
   (`src/components/NodeNetwork.tsx`).
+- El revelado al hacer scroll (clase `reveal-on-scroll`, solo CSS), el hover
+  de tarjetas, botones y enlaces de sección, y las cifras que se cuentan
+  (`src/components/CountUp.tsx`).
+- El botón principal (`src/components/ui/PrimaryButton.tsx`): con el cursor
+  sube 2 px, gana una sombra magenta suave y una flecha decorativa
+  (`aria-hidden`) entra desde la izquierda sin cambiar el ancho del botón.
+  Con movimiento reducido la flecha no aparece: sin apartar el texto, no
+  cabe.
+- El botón secundario se rellena de izquierda a derecha con un
+  pseudo-elemento en `bg-fg` (`scaleX`) y el texto pasa a `text-surface`: el
+  mismo par invertido, 16,80:1 en los dos temas.
+- Las palabras del `h1` de la portada: cada una en su `span` `inline-block`;
+  la que está bajo el cursor sube 4 px y pasa a `text-fg-accent`. Sin
+  animación al cargar, porque el `h1` es el LCP.
+- El subrayado del menú principal (clase `navlink` en `globals.css`): se
+  dibuja de izquierda a derecha y se queda fijo en la página actual.
+- En pantallas táctiles, `motion-safe:active:scale-[0.97]` en los botones y
+  en las tarjetas de servicio.
 
 Reglas:
 
@@ -378,8 +396,16 @@ Reglas:
   JavaScript no carga, la página se ve completa.
 - **Sin librerías de animación** (GSAP, Framer Motion, Three.js, Spline).
   Primero CSS; JavaScript propio solo donde CSS no llega.
-- **Solo se animan `transform` y `opacity`** (y lo que se dibuja en un canvas).
-  El CLS se queda en 0.
+- **Solo se mueve con `transform` y `opacity`** (y lo que se dibuja en un
+  canvas). Las transiciones de hover pueden además cambiar color, borde y
+  sombra, que solo repintan y no mueven nada. Nunca se anima algo que cambie
+  el tamaño o la posición en el diseño: el CLS se queda en 0.
+- **`hover:` solo donde hay cursor.** Tailwind v4 ya envuelve `hover:` en
+  `@media (hover: hover)`; en CSS propio hay que hacerlo a mano, o el estado
+  se queda pegado tras un toque. En pantallas táctiles, el gesto es `active:`.
+- **Un efecto de hover promete que se puede pulsar.** Solo lo llevan enlaces y
+  botones (los pilares y el testimonio no), con la excepción decorativa de las
+  palabras del `h1`.
 - **Los colores salen de los tokens semánticos**, para que el movimiento
   funcione en los dos temas sin tocarlo.
 - **Un efecto nuevo se mide antes de entrar**: la portada no baja de 97 en
