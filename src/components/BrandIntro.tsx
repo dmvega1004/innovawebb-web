@@ -1,5 +1,8 @@
-// Entrada de marca de la portada: el isotipo se dibuja, aparece el eslogan y
-// el bloque se desvanece para que la red de nodos ocupe su sitio.
+import Image from "next/image";
+
+// Entrada de marca de la portada: el isotipo se dibuja, se descubre el nombre,
+// aparece el eslogan, todo se queda quieto para que se alcance a leer y el
+// bloque se desvanece para que la red de nodos ocupe su sitio (unos 4 s).
 //
 // Vive en la zona de la red, no encima de la página: el titular, el párrafo y
 // los botones se ven desde el primer pintado. Es absoluto, así que no ocupa
@@ -26,7 +29,12 @@ export function BrandIntro() {
           como en el logo de la cabecera: es el logotipo, no texto.
           pathLength="1" permite animar el trazo de la W de 0 a 1 sin conocer
           su longitud real. */}
-      <svg viewBox="5 16 87.354 65" width="79" height="59" className="text-fg">
+      <svg
+        viewBox="5 16 87.354 65"
+        width="140"
+        height="104"
+        className="h-auto w-[100px] text-fg lg:w-[140px]"
+      >
         <g className="brand-intro-arrow" fill="var(--color-brand-cyan)">
           <path
             d="M68 74 L80.6 40.78"
@@ -48,6 +56,31 @@ export function BrandIntro() {
           strokeLinejoin="round"
         />
       </svg>
+      {/* El nombre sale de los mismos archivos del logo que la cabecera, que ya
+          los descarga los dos (eager): aquí no cuestan ni un byte de red, y en
+          el HTML solo pesan dos <img>. Poner en línea los trazos de las letras
+          costaba unos 1.000 B más de Brotli, porque las coordenadas comprimen
+          mal y el App Router las repite en sus datos. El recorte al nombre
+          está en globals.css (.brand-intro-name). dark: por el mismo motivo
+          que en la cabecera: un token de color no puede cambiar un archivo. */}
+      <div className="brand-intro-name w-[200px] lg:w-[240px]">
+        <Image
+          src="/logo-horizontal.svg"
+          alt=""
+          width={213}
+          height={28}
+          loading="eager"
+          className="dark:hidden"
+        />
+        <Image
+          src="/logo-horizontal-negativo.svg"
+          alt=""
+          width={213}
+          height={28}
+          loading="eager"
+          className="hidden dark:inline"
+        />
+      </div>
       <p className="brand-intro-slogan font-display text-lg font-medium text-fg-muted">
         Tecnología que se ve en tu web.
       </p>
