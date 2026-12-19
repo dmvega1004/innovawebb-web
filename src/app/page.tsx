@@ -42,12 +42,14 @@ export default function HomePage() {
           fondo de la página) y el contenido vuelve al contenedor de siempre,
           alineado con el resto de secciones. */}
       <section className="relative isolate overflow-hidden">
-        {/* La máscara (hero-network-mask, en globals.css) decide dónde se ve
-            la red: detrás del titular y del párrafo no pasa ninguna línea. */}
-        <div className="hero-network-mask absolute inset-0 -z-10">
+        {/* Por debajo de 1024 px la red vive en su propia franja, debajo de los botones
+        (h-60 y el pb-52 del contenido le abren el espacio): ahí se ve completa sin pasar nunca por detras del
+        texto. Desde 1024 px cubre el encabezado y la máscara (hero-network-mask, en global.css) la deja solo
+        a la derecha*/}
+        <div className="hero-network-mask absolute inset-x-0 bottom-0 -z-10 h-60 lg:inset-0 lg:h-auto">
           <NodeNetwork />
         </div>
-        <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-8 md:py-28">
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-52 sm:px-8 md:pt-28 lg:pb-28">
           <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
             {hero.title}

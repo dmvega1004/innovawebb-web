@@ -11,6 +11,9 @@ type Node = { x: number; y: number; vx: number; vy: number; radius: number };
 // Valores probados sobre la portada real en los dos temas.
 const AREA_PER_NODE = 8500; // px² por nodo
 const MIN_NODES = 24;
+const BAND_AREA_PER_NODE = 400; //  px² por nodo
+const BAND_MIN_NODES = 30;
+const WIDE_QUERY = "(min-width: 1024px)";
 const MAX_NODES = 110;
 const MIN_RADIUS = 1.8;
 const MAX_RADIUS = 3.4;
@@ -27,8 +30,12 @@ const OPACITY = {
 };
 
 function createNodes(width: number, height: number): Node[] {
-  const count = Math.round(
-    Math.min(MAX_NODES, Math.max(MIN_NODES, (width * height) / AREA_PER_NODE)),
+  const isBand = !window.matchMedia(WIDE_QUERY).matches;
+  const areaPerNode = isBand ? 
+  BAND_AREA_PER_NODE : AREA_PER_NODE;
+  const minNodes = isBand ?
+  BAND_MIN_NODES : MIN_NODES;
+  const count = Math.round(Math.min(MAX_NODES, Math.min(minNodes, (width * height)/ areaPerNode)),
   );
   return Array.from({ length: count }, () => {
     const angle = Math.random() * Math.PI * 2;
