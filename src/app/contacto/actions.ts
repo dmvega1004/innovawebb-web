@@ -28,10 +28,15 @@ const MAX_FORM_EMAILS_PER_DAY = 40;
 
 async function getRequestContext() {
   const requestHeaders = await headers();
-  // En Vercel, x-forwarded-for lo pone la plataforma y su primer valor es la IP
-  // real del visitante. Fuera de Vercel podría venir falsificado.
+  // TEMPORAL, mientras el sitio esté en Netlify: la plataforma escribe la IP real
+  // del visitante en x-nf-client-connection-ip. Esa cabecera solo es fiable ahí.
+  // En Vercel nadie la pone ni la limpia, así que un visitante podría falsificarla
+  // y saltarse el límite por IP: al volver a Vercel hay que quitarla.
+  const netlifyIp = requestHeaders.get("x-nf-client-connection-ip")?.trim();
+  // Respaldo. En Vercel, x-forwarded-for lo pone la plataforma y su primer valor
+  // es la IP real del visitante. Fuera de Vercel podría venir falsificado.
   const forwardedFor = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const ip = forwardedFor || requestHeaders.get("x-real-ip") || "desconocida";
+  const ip = netlifyIp || forwardedFor || requestHeaders.get("x-real-ip") || "desconocida";
   const page = requestHeaders.get("referer") ?? "/contacto";
   return { ip, page };
 }
