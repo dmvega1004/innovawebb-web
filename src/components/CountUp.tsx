@@ -29,6 +29,12 @@ export function CountUp({ value }: { value: string }) {
     // número una vez y no vuelve a renderizar este componente, así que no hay
     // nada que se le desincronice. Con estado serían 54 renders en 900 ms
     // para cambiar dos caracteres.
+    //
+    // En Poppins cada cifra tiene su ancho (el 1 es más estrecho que el 0) y no
+    // trae cifras de ancho fijo: sin reservar el sitio, «días» bailaría durante
+    // la cuenta. Se mide el número final antes de ponerlo en 0 y se fija ese
+    // ancho solo mientras cuenta.
+    element.style.width = `${element.getBoundingClientRect().width}px`;
     element.textContent = "0";
     let frameId = 0;
 
@@ -48,6 +54,7 @@ export function CountUp({ value }: { value: string }) {
           const eased = 1 - (1 - progress) ** 3;
           element.textContent = String(Math.round(target * eased));
           if (progress < 1) frameId = requestAnimationFrame(tick);
+          else element.style.width = "";
         };
         frameId = requestAnimationFrame(tick);
       },
@@ -61,22 +68,18 @@ export function CountUp({ value }: { value: string }) {
       observer.disconnect();
       cancelAnimationFrame(frameId);
       element.textContent = String(target);
+      element.style.width = "";
     };
   }, []);
 
   if (!match) return value;
   const [, number, suffix] = match;
 
-  // tabular-nums da a todas las cifras el mismo ancho, y el ancho mínimo
-  // reserva sitio para todas: sin eso, «días» bailaría a la izquierda y a la
-  // derecha mientras el número cuenta.
+  // Sin ancho ni alineación en el HTML: la cifra empieza en el mismo borde que
+  // su etiqueta. inline-block es lo que permite fijarle el ancho al contar.
   return (
     <>
-      <span
-        ref={numberRef}
-        className="inline-block text-right tabular-nums"
-        style={{ minWidth: `${number.length}ch` }}
-      >
+      <span ref={numberRef} className="inline-block">
         {number}
       </span>
       {suffix}
