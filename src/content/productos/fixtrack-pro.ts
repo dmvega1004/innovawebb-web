@@ -128,7 +128,7 @@ export const fixtrackPro: ProductPage = {
     title: "En cifras",
     items: [
       { value: "17 días", label: "del primer commit a producción" },
-      { value: "84", label: "órdenes reales emitidas" },
+      { value: "90+", label: "órdenes reales emitidas" },
       { value: "+35 horas", label: "recuperadas" },
       { value: "41", label: "migraciones sin pérdida de datos" },
     ],
