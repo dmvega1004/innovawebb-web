@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { BrandIntro } from "@/components/BrandIntro";
 import { CountUp } from "@/components/CountUp";
+import { FirstLoadOnly } from "@/components/FirstLoadOnly";
 import { NodeNetwork } from "@/components/NodeNetwork";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { PrimaryButton } from "@/components/ui/PrimaryButton";
@@ -33,6 +34,12 @@ export default function HomePage() {
   // sección y precios, text-lg en todo lo demás.
   return (
     <>
+      {/* Va antes que el encabezado: globals.css usa ese orden para retrasar la
+          red de nodos solo cuando hay entrada. */}
+      <FirstLoadOnly>
+        <BrandIntro />
+      </FirstLoadOnly>
+
       {/* 1. Encabezado. Sin imagen a propósito: el titular es lo primero que se
           pinta y no espera a que baje ningún archivo pesado. La red de nodos
           tampoco lo retrasa: es un <canvas> que empieza vacío y dibuja su
@@ -50,7 +57,6 @@ export default function HomePage() {
         <div className="hero-network-mask absolute inset-x-0 bottom-0 -z-10 h-60 lg:inset-0 lg:h-auto">
           <NodeNetwork />
         </div>
-        <BrandIntro />
         <div className="mx-auto max-w-6xl px-4 pt-12 pb-52 sm:px-8 md:pt-28 lg:pb-28">
           <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">

@@ -387,11 +387,21 @@ El sitio se mueve poco y con propósito. Lo que hay:
   dibuja de izquierda a derecha y se queda fijo en la página actual.
 - En pantallas táctiles, `motion-safe:active:scale-[0.97]` en los botones y
   en las tarjetas de servicio.
-- La entrada de marca (`src/components/BrandIntro.tsx`): vive en la zona de
-  la red del encabezado, es solo CSS y aparece cada vez que se pinta la
-  portada, nunca con movimiento reducido. Dura unos 4 s: el isotipo se
-  dibuja, se descubren el nombre y el eslogan, todo se queda quieto para que
-  se alcance a leer y el bloque se desvanece mientras entra la red.
+- La entrada de marca (`src/components/BrandIntro.tsx`): una capa a pantalla
+  completa sobre la portada. Dura 2,3 s: el isotipo se dibuja, se descubren el
+  nombre y el eslogan, todo se queda quieto un momento, el logo se desvanece y
+  después el fondo, que deja ver la portada mientras entra la red.
+  - La animación es solo CSS: sin JavaScript, la capa desaparece igual. Con
+    movimiento reducido no hay entrada.
+  - Sale al abrir o recargar la portada, no al volver a `/` navegando. Lo
+    decide `src/components/FirstLoadOnly.tsx`, sin script en el `<head>` ni
+    almacenamiento.
+  - El titular está debajo, en el HTML y visible: es el LCP y nunca lleva
+    `opacity: 0`. El Índice de velocidad sí sube, de 0,8 a 2,1 s en local,
+    porque mide lo que se ve: es un costo aceptado.
+  - Para medirla en local, Lighthouse necesita `--pause-after-fcp-ms=4000
+    --pause-after-load-ms=4000`. Sin eso termina a los 1,3 s, con el logo aún
+    en pantalla, y el Índice de velocidad sale mejor de lo que es.
 
 Reglas:
 
