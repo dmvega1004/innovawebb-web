@@ -493,7 +493,8 @@ en el plan gratuito. Mientras dure:
   Vercel saldrá en rojo en todos los PR.
 - **Cada fusión en `main` gasta 15 de los 300 créditos mensuales.** Por eso los
   cambios pequeños se reúnen en un solo PR en lugar de fusionarse uno a uno.
-- **Al volver a Vercel** hay que deshacer dos arreglos: el mínimo inferior de
-  5rem en `WhatsAppButton.tsx` (por el sello de Netlify) y la cabecera
+- **Al volver a Vercel** hay que deshacer tres arreglos: el mínimo inferior de
+  5rem en `WhatsAppButton.tsx` (por el sello de Netlify); la cabecera
   `x-nf-client-connection-ip` en `src/app/contacto/actions.ts`, que fuera de
-  Netlify se puede falsificar. Y borrar esta sección.
+  Netlify se puede falsificar; y el proveedor de alojamiento en
+  `src/content/privacidad.ts`, con fechas nuevas. Y borrar esta sección.

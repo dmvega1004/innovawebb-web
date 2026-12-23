@@ -11,7 +11,7 @@ El costo de una revisión es bajo comparado con una sanción de la SIC.
 
 # Política de Tratamiento de Datos Personales
 
-**Vigente desde el** 17 de noviembre de 2026 · **Última actualización:** 17 de noviembre de 2026
+**Vigente desde el** 22 de diciembre de 2026 · **Última actualización:** 22 de diciembre de 2026
 
 ---
 
@@ -92,11 +92,10 @@ sección.
 Para que el sitio funcione usamos proveedores que procesan tus datos por
 nuestra cuenta, siguiendo nuestras instrucciones. La ley los llama
 **encargados**, y el envío de datos hacia ellos es una **transmisión**. Con
-Vercel y Resend tenemos un contrato que les exige usar tus datos solo para
+Netlify y Resend tenemos un contrato que les exige usar tus datos solo para
 prestarnos el servicio, protegerlos y guardar confidencialidad:
 
-- **Vercel**, que aloja el sitio, con infraestructura principalmente en Estados
-  Unidos.
+- **Netlify**, que aloja el sitio. Es una empresa de Estados Unidos.
 - **Resend**, que envía los correos del formulario: el aviso que nos llega a
   nosotros y la confirmación que te llega a ti. Tiene servidores en Estados
   Unidos.
