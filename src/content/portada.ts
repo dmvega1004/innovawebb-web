@@ -175,7 +175,7 @@ export const homePage: HomePage = {
     title: "No solo ejecutamos proyectos. También construimos los nuestros.",
     paragraphs: [
       "FixTrack Pro es una plataforma de gestión para empresas que mandan técnicos a donde está el equipo. La construimos nosotros, la mantenemos nosotros y hay una empresa operando con ella todos los días.",
-      "Cada equipo lleva una etiqueta con código QR: el técnico la escanea, ve todo el historial y levanta o actualiza la orden en el sitio, incluso sin señal. Las fotos, repuestos y la firma del cliente se agregan cuando hay conexión.",
+      "Cada equipo lleva una etiqueta con código QR: el técnico la escanea, ve todo el historial y levanta o actualiza la orden en el sitio, incluso sin señal. Las fotos, los repuestos y la firma del cliente se agregan cuando hay conexión.",
     ],
     whyItMatters: {
       lead: "Por qué importa esto para ti:",
