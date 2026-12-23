@@ -17,7 +17,12 @@ type WhatsAppButtonProps = {
 // verde hasta #21BE5C y la tinta encima baja a 6,87:1, que sigue pasando.
 //
 // max() con env(safe-area-inset-*) lo aparta de la barra de inicio y de la
-// muesca del celular cuando el navegador las informa; si no, deja 1rem.
+// muesca del celular cuando el navegador las informa; si no, deja 1rem a la
+// derecha y 5rem abajo.
+//
+// Los 5rem de abajo son temporales: el plan gratuito de Netlify pone su sello
+// «Powered by Netlify» en esa esquina y con 1rem tapaba el botón. Al volver a
+// Vercel, el mínimo inferior regresa a 1rem.
 export function WhatsAppButton({ message }: WhatsAppButtonProps) {
   return (
     <a
@@ -25,7 +30,7 @@ export function WhatsAppButton({ message }: WhatsAppButtonProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={whatsappButtonLabel}
-      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex size-14 items-center justify-center rounded-full border-2 border-brand-ink bg-whatsapp text-brand-ink hover:brightness-90 print:hidden"
+      className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(5rem,env(safe-area-inset-bottom))] z-40 flex size-14 items-center justify-center rounded-full border-2 border-brand-ink bg-whatsapp text-brand-ink hover:brightness-90 print:hidden"
     >
       {/* Glifo de WhatsApp, de Simple Icons (dominio público). */}
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-7">
