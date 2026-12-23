@@ -14,13 +14,18 @@ import Image from "next/image";
 // se vio, se repite al volver a / navegando dentro del sitio, y es aceptable:
 // no tapa nada.
 //
+// Por debajo de 1024 px va a la izquierda, con el mismo margen del contenido, y
+// el eslogan baja a text-base: así el nombre y el eslogan terminan antes de la
+// columna del botón de WhatsApp (medido desde 360 px de ancho). Al no cruzarse
+// en horizontal, da igual a qué altura caiga el botón en cada pantalla.
+//
 // aria-hidden: es decoración; el logo con nombre ya está en la cabecera.
 // pointer-events-none: nunca bloquea un toque ni un clic sobre la red.
 export function BrandIntro() {
   return (
     <div
       aria-hidden="true"
-      className="brand-intro pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-60 flex-col items-center justify-center gap-3 lg:inset-y-0 lg:right-0 lg:left-(--text-end) lg:h-auto"
+      className="brand-intro pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-60 flex-col items-start justify-center gap-3 px-4 sm:px-8 lg:inset-y-0 lg:right-0 lg:left-(--text-end) lg:h-auto lg:items-center lg:px-0"
     >
       {/* El isotipo de public/isotipo.svg, en línea para poder animar sus
           trazos. El viewBox ya incluye la traslación y la escala que el
@@ -81,7 +86,7 @@ export function BrandIntro() {
           className="hidden dark:inline"
         />
       </div>
-      <p className="brand-intro-slogan font-display text-lg font-medium text-fg-muted">
+      <p className="brand-intro-slogan font-display text-base font-medium lg:text-lg text-fg-muted">
         Tecnología que se ve en tu web.
       </p>
     </div>
