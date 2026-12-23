@@ -112,7 +112,7 @@ export const homePage: HomePage = {
         label: "Rendimiento en Lighthouse de Google de la página más lenta de este sitio. Verifícalo ahora",
       },
       { value: "17 días", label: "Del primer commit a producción en nuestro propio producto" },
-      { value: "84", label: "Órdenes de trabajo reales emitidas por un cliente en FixTrack Pro" },
+      { value: "90+", label: "Órdenes de trabajo reales emitidas por un cliente en FixTrack Pro" },
     ],
     closing:
       "No vendemos horas ni promesas. Vendemos sistemas en producción, con números que puedes comprobar.",
@@ -175,7 +175,7 @@ export const homePage: HomePage = {
     title: "No solo ejecutamos proyectos. También construimos los nuestros.",
     paragraphs: [
       "FixTrack Pro es una plataforma de gestión para empresas que mandan técnicos a donde está el equipo. La construimos nosotros, la mantenemos nosotros y hay una empresa operando con ella todos los días.",
-      "Cada equipo lleva una etiqueta con código QR: el técnico la escanea, ve todo el historial y levanta la orden en el sitio —con fotos, repuestos y la firma del cliente— incluso sin señal.",
+      "Cada equipo lleva una etiqueta con código QR: el técnico la escanea, ve todo el historial y levanta o actualiza la orden en el sitio, incluso sin señal. Las fotos, los repuestos y la firma del cliente se agregan cuando hay conexión.",
     ],
     whyItMatters: {
       lead: "Por qué importa esto para ti:",

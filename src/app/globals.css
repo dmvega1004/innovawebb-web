@@ -103,6 +103,258 @@ body {
   font-weight: 700;
 }
 
+/* Máscara de la red de nodos del encabezado de la portada. Es una máscara,
+   no un degradado de color: no pinta nada, decide qué parte del canvas se ve
+   (el negro es «se ve», lo transparente es «no se ve»).
+   Hasta 1024 px el texto ocupa todo el ancho, así que la red no va detrás
+   de él: vive en una franja propia de 15 rem debajo de los botones
+   (page.tsx le abre el espacio). La máscara solo suaviza los bordes de esa franja 
+   entera en el primer 30 % para no contarse en seco bajo el botón , y se desvanece
+   en el ultimo 15 % antes de cifras.
+   Desde 1024 px la red vive a la derecha y empieza donde acaba el texto. Se
+   calcula en píxeles y no en porcentaje porque el texto tiene ancho fijo: el
+   párrafo mide 672 px como máximo dentro de un contenedor de 1152 px con
+   32 px de margen, así que termina en 704 px si la ventana es más estrecha
+   que el contenedor, o en el centro + 128 px si es más ancha. Un porcentaje
+   fijo dejaba pasar la red por detrás del párrafo en algunos anchos. */
+.hero-network-mask {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 85%, transparent 100%);
+}
+@media (min-width: 1024px) {
+  /* La entrada de marca (BrandIntro) usa el mismo borde para centrarse en la
+     zona de la red: un solo cálculo, los dos alineados. */
+  .hero-network-mask,
+  .brand-intro {
+    --text-end: max(704px, 50% + 128px);
+  }
+  .hero-network-mask {
+    mask-image: linear-gradient(
+      to right,
+      transparent var(--text-end),
+      #000 calc(var(--text-end) + 240px)
+    );
+  }
+}
+
+/* Revelado al hacer scroll: el elemento sube 24 px mientras aparece. Es CSS
+   puro, sin JavaScript: la animación avanza con la posición del elemento en
+   la pantalla (animation-timeline: view()), no con el reloj. animation-range
+   hace que esté completo cuando ha entrado el 60 % de su recorrido de entrada.
+   El estado oculto (opacity: 0) solo existe dentro de las dos condiciones: si
+   el visitante pide menos movimiento, o si el navegador no entiende
+   animation-timeline (hoy, Firefox), la regla no se aplica y el contenido se
+   ve quieto y completo. Fuera de ellas no hay nada que pueda quedar oculto.
+   Se anima transform y no la propiedad translate a propósito: las utilidades
+   de Tailwind v4 (hover:-translate-y-1) usan translate, y así el revelado y
+   el hover se suman en lugar de pisarse. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      /* El atajo animation reinicia animation-timeline: por eso la línea
+         del timeline va después. */
+      animation: reveal-on-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes reveal-on-scroll {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Subrayado del menú principal: una línea cian que se dibuja de izquierda a
+   derecha. Es un pseudo-elemento que pasa de scaleX(0) a scaleX(1), así que
+   solo se anima transform y el enlace no cambia de tamaño. En el enlace de la
+   página actual (aria-current) se queda dibujado.
+   Va aquí y no en clases de Tailwind porque el menú se pinta en todas las
+   páginas: una cadena larga de utilidades se repetiría en el HTML de cada
+   una, y alguna está a pocos bytes del umbral de los 14.600. */
+.navlink {
+  position: relative;
+}
+.navlink::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.375rem;
+  height: 2px;
+  background: var(--color-brand-cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.navlink:focus-visible::after,
+.navlink[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+/* Igual que hace Tailwind con hover:, solo donde hay un cursor que flota: en
+   una pantalla táctil el :hover se queda pegado después de tocar. */
+@media (hover: hover) {
+  .navlink:hover::after {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navlink::after {
+    transition: transform 200ms ease-out;
+  }
+}
+
+/* Entrada de marca de la portada (src/components/BrandIntro.tsx), en la zona
+   de la red. Por defecto no existe (display: none) y la red se ve como
+   siempre: con movimiento reducido no hay entrada.
+   Tiempos desde que se pinta la portada (unos 4 s en total):
+   - W del isotipo: se dibuja de 0,1 a 0,7 s (stroke-dashoffset de 1 a 0;
+     pathLength="1" en el SVG hace que 1 sea la longitud entera);
+   - flecha: sube y aparece de 0,6 a 1,0 s;
+   - nombre: se descubre de izquierda a derecha de 0,9 a 1,4 s (clip-path);
+   - eslogan: sube y aparece de 1,3 a 1,7 s;
+   - de 1,7 a 3,4 s todo se queda quieto, para que se alcance a leer;
+   - bloque: se desvanece de 3,4 a 4,0 s y termina con visibility: hidden;
+   - red: su contenedor entra con opacidad de 3,6 a 4,2 s y ocupa el sitio
+     del logo.
+   El trazo de la W es la única animación que no es transform ni opacity:
+   solo repinta un SVG pequeño y no mueve nada del diseño. clip-path tampoco
+   mueve nada: decide qué parte del nombre se ve.
+   fill-mode both mantiene cada pieza en su estado inicial mientras espera su
+   retraso, y en el final cuando termina. */
+.brand-intro {
+  display: none;
+}
+/* Recorte del nombre: el logo mide 1234 × 162 y el nombre ocupa de x = 270
+   a x = 1234 (965 de ancho) y de y = 30 a y = 140 (110 de alto). La caja
+   tiene la proporción del nombre y la imagen, más ancha que la caja, se
+   corre a la izquierda y arriba para que solo quede el nombre a la vista.
+   Los márgenes en % se miden siempre sobre el ancho de la caja:
+   1234 / 965 = 128 %, 270 / 965 = 28 % y 30 / 965 = 3,1 %. */
+.brand-intro-name {
+  aspect-ratio: 965 / 110;
+  overflow: hidden;
+}
+.brand-intro-name img {
+  width: 128%;
+  max-width: none;
+  height: auto;
+  margin: -3.1% 0 0 -28%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-intro {
+    display: flex;
+    animation: brand-intro-out 0.6s 3.4s ease-in both;
+  }
+  .brand-intro-w {
+    stroke-dasharray: 1 1;
+    animation: brand-intro-draw 0.6s 0.1s ease-out both;
+  }
+  .brand-intro-arrow {
+    animation: brand-intro-rise 0.4s 0.6s ease-out both;
+  }
+  .brand-intro-name {
+    animation: brand-intro-reveal 0.5s 0.9s ease-out both;
+  }
+  .brand-intro-slogan {
+    animation: brand-intro-rise 0.4s 1.3s ease-out both;
+  }
+  .hero-network-mask {
+    animation: hero-network-in 0.6s 3.6s ease-out both;
+  }
+}
+@keyframes brand-intro-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes brand-intro-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes brand-intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes brand-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes hero-network-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Piezas con hover de la portada. Son las mismas utilidades de Tailwind,
+   escritas una sola vez aquí con @apply en lugar de en cada elemento.
+   El motivo es el peso: en el HTML, una cadena de 400 caracteres se repite
+   en cada tarjeta y en cada botón, y el App Router la vuelve a repetir en los
+   datos de React al final del documento. Brotli lo absorbe casi todo, pero
+   gzip (ventana de 32 KB) no llega a ver la primera copia desde la segunda, y
+   la portada cruzaba con él los 14.600 bytes.
+   Van en la capa components para que una utilidad escrita en el elemento
+   (como bg-surface en el botón del encabezado) pueda cambiarlas.
+   hover: de Tailwind v4 ya solo actúa donde hay un cursor que flota; en una
+   pantalla táctil el gesto es active:scale, que responde al dedo. */
+@layer components {
+  /* Botón principal (src/components/ui/PrimaryButton.tsx). Con el cursor
+     sube 2 px, gana una sombra magenta suave y aparece una flecha. */
+  .btn-primary {
+    @apply relative inline-flex rounded-full bg-brand-magenta px-6 py-3 font-display text-lg font-medium text-white transition-[translate,scale,box-shadow,filter] duration-200 hover:shadow-lg hover:shadow-brand-magenta/30 hover:brightness-90 focus-visible:shadow-lg focus-visible:shadow-brand-magenta/30 motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-safe:active:scale-[0.97];
+  }
+  /* El texto se aparta 12 px para dejar sitio a la flecha (unos 16 px), que
+     va en el relleno derecho: queda un hueco de unos 10 px a cada lado y el
+     botón no cambia de ancho. Con movimiento reducido el texto no se mueve,
+     así que la flecha no aparece: no cabe sin pisar la última letra. */
+  .btn-primary-label {
+    @apply transition-transform duration-200 motion-safe:group-hover:-translate-x-3 motion-safe:group-focus-visible:-translate-x-3;
+  }
+  .btn-primary-arrow {
+    @apply absolute top-1/2 right-2.5 -translate-x-2 -translate-y-1/2 opacity-0 transition-[opacity,translate] duration-200 motion-safe:group-hover:translate-x-0 motion-safe:group-hover:opacity-100 motion-safe:group-focus-visible:translate-x-0 motion-safe:group-focus-visible:opacity-100;
+  }
+
+  /* Botón secundario: mismo tamaño que el principal, pero sin relleno, para
+     que el magenta siga siendo lo único que destaca. Con el cursor se rellena
+     de izquierda a derecha: un pseudo-elemento (before:) del color del texto
+     que pasa de scaleX(0) a scaleX(1), y el texto toma el color de la página.
+     Es el mismo par invertido, así que el contraste no cambia: 16,80:1 en los
+     dos temas. isolate y -z-10 dejan el relleno detrás del texto pero delante
+     del fondo del botón; overflow-hidden lo recorta a la forma de píldora. */
+  .btn-secondary {
+    @apply relative isolate inline-flex overflow-hidden rounded-full border-2 border-fg px-6 py-3 font-display text-lg font-medium before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-fg hover:text-surface hover:before:scale-x-100 focus-visible:text-surface focus-visible:before:scale-x-100 motion-safe:transition-[translate,scale,color] motion-safe:duration-250 motion-safe:before:transition-transform motion-safe:before:duration-250 motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-safe:active:scale-[0.97];
+  }
+
+  /* Tarjeta de servicio: sube 4 px y gana una sombra cian suave, con el
+     cursor y también con el foco de teclado. La transición se limita a lo
+     que cambia. */
+  .service-card {
+    @apply flex h-full flex-col rounded-lg border border-fg/10 border-t-4 border-t-brand-cyan p-6 transition-[translate,scale,box-shadow,border-color] duration-200 hover:border-fg/30 hover:border-t-brand-cyan-hover hover:shadow-lg hover:shadow-brand-cyan/15 focus-visible:border-fg/30 focus-visible:border-t-brand-cyan-hover focus-visible:shadow-lg focus-visible:shadow-brand-cyan/15 motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 motion-safe:active:scale-[0.97];
+  }
+
+  /* Cada palabra del titular reacciona sola al cursor; motion-safe deja todo
+     quieto con movimiento reducido. Cian sobre la página: 5,05:1 en claro y
+     6,95:1 en oscuro. */
+  .title-word {
+    @apply inline-block motion-safe:transition-[translate,color] motion-safe:duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:text-fg-accent;
+  }
+
+  /* La flecha de los enlaces de sección avanza 4 px con el cursor. Necesita
+     inline-block: transform no actúa sobre un elemento en línea. */
+  .section-arrow {
+    @apply inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1;
+  }
+}
+
 /* Foco visible en todo el sitio sin repetir clases en cada enlace.
    En claro es Cian Texto, porque el cian de marca sobre blanco (2,42:1) no
    llega al 3:1 que WCAG exige a los indicadores de foco; en oscuro, el cian de

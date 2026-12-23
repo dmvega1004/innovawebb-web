@@ -30,7 +30,7 @@ usa esa.
 | Lenguaje | TypeScript (modo estricto) |
 | Estilos | Tailwind CSS v4 (configuración en CSS con `@theme`) |
 | Paquetes | **pnpm** — nunca npm ni yarn en este repositorio |
-| Despliegue | Vercel |
+| Despliegue | Vercel · **temporalmente en Netlify** (ver «Despliegue temporal en Netlify») |
 | Node | 24 LTS (fijado en `.nvmrc`) |
 
 ## Idioma
@@ -363,6 +363,60 @@ línea. Un kilobyte de más puede no costar nada, o costar un viaje entero.
   No se le añade ni una línea sin medir antes. Es la excepción a la regla de
   que los artículos pueden cruzarlo: cuenta cómo no cruzarlo.
 
+## Movimiento
+
+El sitio se mueve poco y con propósito. Lo que hay:
+
+- La red de nodos del encabezado de la portada
+  (`src/components/NodeNetwork.tsx`).
+- El revelado al hacer scroll (clase `reveal-on-scroll`, solo CSS), el hover
+  de tarjetas, botones y enlaces de sección, y las cifras que se cuentan
+  (`src/components/CountUp.tsx`).
+- El botón principal (`src/components/ui/PrimaryButton.tsx`): con el cursor
+  sube 2 px, gana una sombra magenta suave y una flecha decorativa
+  (`aria-hidden`) entra desde la izquierda sin cambiar el ancho del botón.
+  Con movimiento reducido la flecha no aparece: sin apartar el texto, no
+  cabe.
+- El botón secundario se rellena de izquierda a derecha con un
+  pseudo-elemento en `bg-fg` (`scaleX`) y el texto pasa a `text-surface`: el
+  mismo par invertido, 16,80:1 en los dos temas.
+- Las palabras del `h1` de la portada: cada una en su `span` `inline-block`;
+  la que está bajo el cursor sube 4 px y pasa a `text-fg-accent`. Sin
+  animación al cargar, porque el `h1` es el LCP.
+- El subrayado del menú principal (clase `navlink` en `globals.css`): se
+  dibuja de izquierda a derecha y se queda fijo en la página actual.
+- En pantallas táctiles, `motion-safe:active:scale-[0.97]` en los botones y
+  en las tarjetas de servicio.
+- La entrada de marca (`src/components/BrandIntro.tsx`): vive en la zona de
+  la red del encabezado, es solo CSS y aparece cada vez que se pinta la
+  portada, nunca con movimiento reducido. Dura unos 4 s: el isotipo se
+  dibuja, se descubren el nombre y el eslogan, todo se queda quieto para que
+  se alcance a leer y el bloque se desvanece mientras entra la red.
+
+Reglas:
+
+- **`prefers-reduced-motion: reduce` siempre manda**: sin movimiento y con todo
+  el contenido visible.
+- **Nada se oculta sin red**: si el navegador no soporta la animación o el
+  JavaScript no carga, la página se ve completa.
+- **Sin librerías de animación** (GSAP, Framer Motion, Three.js, Spline).
+  Primero CSS; JavaScript propio solo donde CSS no llega.
+- **Solo se mueve con `transform` y `opacity`** (y lo que se dibuja en un
+  canvas, y el trazo del isotipo de la entrada de marca, un SVG pequeño que
+  solo se repinta). Las transiciones de hover pueden además cambiar color, borde y
+  sombra, que solo repintan y no mueven nada. Nunca se anima algo que cambie
+  el tamaño o la posición en el diseño: el CLS se queda en 0.
+- **`hover:` solo donde hay cursor.** Tailwind v4 ya envuelve `hover:` en
+  `@media (hover: hover)`; en CSS propio hay que hacerlo a mano, o el estado
+  se queda pegado tras un toque. En pantallas táctiles, el gesto es `active:`.
+- **Un efecto de hover promete que se puede pulsar.** Solo lo llevan enlaces y
+  botones (los pilares y el testimonio no), con la excepción decorativa de las
+  palabras del `h1`.
+- **Los colores salen de los tokens semánticos**, para que el movimiento
+  funcione en los dos temas sin tocarlo.
+- **Un efecto nuevo se mide antes de entrar**: la portada no baja de 97 en
+  Lighthouse móvil ni cruza los 14.600 bytes.
+
 ## Qué NO hacer
 
 - **Nunca texto de relleno tipo *lorem ipsum*.** Si falta contenido real, escribe
@@ -373,8 +427,9 @@ línea. Un kilobyte de más puede no costar nada, o costar un viaje entero.
 - **Nunca claves ni tokens en el código.** Van en `.env.local`, que Git ignora.
   Recuerda que las variables con prefijo `NEXT_PUBLIC_` acaban visibles para
   cualquier visitante.
-- No añadir animaciones llamativas ni degradados que no estén en el sistema
-  visual.
+- No añadir degradados de color que no estén en el sistema visual. Las
+  máscaras (`mask-image`) no cuentan: no pintan color, deciden qué se ve.
+- No añadir movimiento fuera de lo que permite la sección «Movimiento».
 - No tocar `docs/` salvo petición explícita: es material de estudio del autor.
 - No reformatear archivos enteros al hacer un cambio pequeño; el diff debe
   mostrar solo lo que cambió.
@@ -413,14 +468,14 @@ podría firmar.
   La descripción dice qué cambió, cómo se verificó y qué casillas le tocan al
   autor. Se devuelve la URL del PR.
 - **Nunca fusionar sin la orden explícita del autor en el chat.** Fusionar
-  en `main` despliega a producción en Vercel.
+  en `main` despliega a producción (hoy en Netlify).
 - **Cuando el autor diga que fusiones:**
   1. `gh pr view <número> --json body`: si queda alguna casilla `- [ ]`,
      avisar al autor de cuál es y esperar su confirmación antes de seguir.
      La orden de fusionar no basta: una casilla abierta es una comprobación
      que nadie ha hecho
-  2. `gh pr checks <número>`: el despliegue de prueba de Vercel tiene que
-     estar en verde
+  2. `gh pr checks <número>`: el despliegue de prueba de Netlify tiene que
+     estar en verde. El de Vercel fallará mientras siga pausado, y no cuenta
   3. `gh pr merge <número> --merge --delete-branch`
   4. `git switch main && git pull`
 
@@ -428,3 +483,18 @@ podría firmar.
   igual que en los PR #1 a #15.
 - **Prohibido el push directo o forzado a `main`**, y prohibido `--admin`
   para saltarse las comprobaciones.
+
+### Despliegue temporal en Netlify
+
+Vercel está pausado desde diciembre de 2026 y el sitio se sirve desde Netlify,
+en el plan gratuito. Mientras dure:
+
+- **La comprobación que cuenta antes de fusionar es la de Netlify.** La de
+  Vercel saldrá en rojo en todos los PR.
+- **Cada fusión en `main` gasta 15 de los 300 créditos mensuales.** Por eso los
+  cambios pequeños se reúnen en un solo PR en lugar de fusionarse uno a uno.
+- **Al volver a Vercel** hay que deshacer tres arreglos: el mínimo inferior de
+  5rem en `WhatsAppButton.tsx` (por el sello de Netlify); la cabecera
+  `x-nf-client-connection-ip` en `src/app/contacto/actions.ts`, que fuera de
+  Netlify se puede falsificar; y el proveedor de alojamiento en
+  `src/content/privacidad.ts`, con fechas nuevas. Y borrar esta sección.

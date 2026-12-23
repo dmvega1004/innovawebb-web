@@ -42,13 +42,13 @@ export const privacyPage: PrivacyPage = {
   // actualización: una corrección de erratas cambia la segunda, no la primera.
   effectiveFrom: {
     label: "Vigente desde el",
-    value: "17 de noviembre de 2026",
+    value: "22 de diciembre de 2026",
   },
   lastUpdated: {
     label: "Última actualización:",
     // La del último cambio del texto. Cambia cuando cambia la política, no con
     // cada despliegue: una fecha que se mueve sola deja de informar.
-    value: "17 de noviembre de 2026",
+    value: "22 de diciembre de 2026",
   },
 
   sections: [
@@ -177,6 +177,11 @@ export const privacyPage: PrivacyPage = {
     {
       id: "encargados",
       title: "Quién más procesa tus datos",
+      // TEMPORAL: el sitio está en Netlify mientras Vercel siga pausado. Al volver
+      // a Vercel, este texto se cambia de nuevo (el contrato y la lista) y se
+      // ponen fechas nuevas arriba. El contrato con Netlify es su Data Processing
+      // Agreement, incorporado en la sección 6.5 de su Self-Serve Subscription
+      // Agreement.
       blocks: [
         {
           type: "paragraph",
@@ -185,15 +190,15 @@ export const privacyPage: PrivacyPage = {
             { strong: "encargados" },
             ", y el envío de datos hacia ellos es una ",
             { strong: "transmisión" },
-            ". Con Vercel y Resend tenemos un contrato que les exige usar tus datos solo para prestarnos el servicio, protegerlos y guardar confidencialidad:",
+            ". Con Netlify y Resend tenemos un contrato que les exige usar tus datos solo para prestarnos el servicio, protegerlos y guardar confidencialidad:",
           ],
         },
         {
           type: "list",
           items: [
             [
-              { strong: "Vercel" },
-              ", que aloja el sitio, con infraestructura principalmente en Estados Unidos.",
+              { strong: "Netlify" },
+              ", que aloja el sitio. Es una empresa de Estados Unidos.",
             ],
             [
               { strong: "Resend" },

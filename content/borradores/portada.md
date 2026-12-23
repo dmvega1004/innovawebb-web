@@ -38,7 +38,7 @@ Colombia
 |---|---|
 | **97** | Rendimiento en Lighthouse de Google de la página más lenta de este sitio. Verifícalo ahora |
 | **17 días** | Del primer commit a producción en nuestro propio producto |
-| **84** | Órdenes de trabajo reales emitidas por un cliente en FixTrack Pro |
+| **90+** | Órdenes de trabajo reales emitidas por un cliente en FixTrack Pro |
 
 **Línea bajo las cifras:** No vendemos horas ni promesas. Vendemos sistemas en
 producción, con números que puedes comprobar.
@@ -99,8 +99,8 @@ técnicos a donde está el equipo. La construimos nosotros, la mantenemos nosotr
 y hay una empresa operando con ella todos los días.
 
 Cada equipo lleva una etiqueta con código QR: el técnico la escanea, ve todo el
-historial y levanta la orden en el sitio —con fotos, repuestos y la firma del
-cliente— incluso sin señal.
+historial y levanta o actualiza la orden en el sitio, incluso sin señal. Las
+fotos, los repuestos y la firma del cliente se agregan cuando hay conexión.
 
 **Por qué importa esto para ti:** cualquiera puede decir que sabe construir
 software. Nosotros tenemos uno funcionando, con un cliente que paga y números

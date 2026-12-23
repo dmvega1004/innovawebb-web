@@ -1,7 +1,12 @@
 import type { ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
+import { BrandIntro } from "@/components/BrandIntro";
+import { CountUp } from "@/components/CountUp";
+import { NodeNetwork } from "@/components/NodeNetwork";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { PrimaryButton } from "@/components/ui/PrimaryButton";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { homePage } from "@/content/portada";
 import { whatsappMessages } from "@/content/whatsapp";
@@ -13,16 +18,13 @@ export function generateMetadata(_props: PageProps<"/">, parent: ResolvingMetada
 
 // Cada sección de la portada termina llevando a otra página con este enlace.
 // Cian Texto (5,05:1) para el texto; el cian de marca solo en el subrayado.
+// group deja que la flecha reaccione al hover del enlace entero.
 const sectionLinkClass =
-  "inline-flex font-display text-lg font-medium text-fg-accent underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-fg";
+  "group inline-flex font-display text-lg font-medium text-fg-accent underline decoration-brand-cyan decoration-2 underline-offset-4 hover:text-fg";
 
-// Botón secundario: mismo tamaño que el principal, pero sin relleno, para que
-// el magenta siga siendo lo único que destaca.
-const secondaryButtonClass =
-  "inline-flex rounded-full border-2 border-fg px-6 py-3 font-display text-lg font-medium hover:bg-surface-muted";
-
-const primaryButtonClass =
-  "inline-flex rounded-full bg-brand-magenta px-6 py-3 font-display text-lg font-medium text-white hover:brightness-90";
+// Las piezas con hover (botones, tarjetas de servicio, palabras del titular y
+// flechas de sección) tienen sus clases en globals.css: ahí se explica cada
+// efecto y por qué van allí y no aquí.
 
 export default function HomePage() {
   const { hero, proof, difference, services, product, testimonial, process, cta } = homePage;
@@ -32,20 +34,46 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Encabezado. Sin imagen a propósito: el titular es lo primero que se
-          pinta y no espera a que baje ningún archivo pesado. */}
-      <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-8 md:pt-20">
-        <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
-          {hero.title}
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed">{hero.subtitle}</p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link href={hero.primaryCta.href} className={primaryButtonClass}>
-            {hero.primaryCta.label}
-          </Link>
-          <Link href={hero.secondaryCta.href} className={secondaryButtonClass}>
-            {hero.secondaryCta.label}
-          </Link>
+          pinta y no espera a que baje ningún archivo pesado. La red de nodos
+          tampoco lo retrasa: es un <canvas> que empieza vacío y dibuja su
+          primer fotograma cuando el navegador queda libre, después del
+          titular. Por eso llega con un fundido y no está en el HTML.
+          La sección ocupa todo el ancho (isolate crea un contexto de capas
+          propio, para que -z-10 deje la red detrás del texto pero delante del
+          fondo de la página) y el contenido vuelve al contenedor de siempre,
+          alineado con el resto de secciones. */}
+      <section className="relative isolate overflow-hidden">
+        {/* Por debajo de 1024 px la red vive en su propia franja, debajo de los botones
+        (h-60 y el pb-52 del contenido le abren el espacio): ahí se ve completa sin pasar nunca por detras del
+        texto. Desde 1024 px cubre el encabezado y la máscara (hero-network-mask, en global.css) la deja solo
+        a la derecha*/}
+        <div className="hero-network-mask absolute inset-x-0 bottom-0 -z-10 h-60 lg:inset-0 lg:h-auto">
+          <NodeNetwork />
+        </div>
+        <BrandIntro />
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-52 sm:px-8 md:pt-28 lg:pb-28">
+          <p className="font-display text-lg font-medium text-fg-muted">{hero.tag}</p>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight md:text-5xl">
+            {/* Las palabras se separan con un espacio normal entre spans, como
+                hoy: el texto sale igual de portada.ts, se parte igual al final
+                de línea y un lector de pantalla lo lee de corrido. Sin
+                animación al cargar: el h1 es el LCP. */}
+            {hero.title.split(" ").map((word, index) => (
+              <Fragment key={index}>
+                {index > 0 && " "}
+                <span className="title-word">{word}</span>
+              </Fragment>
+            ))}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed">{hero.subtitle}</p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <PrimaryButton href={hero.primaryCta.href}>{hero.primaryCta.label}</PrimaryButton>
+            {/* Con fondo del color de la página se ve igual que transparente,
+                pero en el celular la red pasa por detrás de sus letras. */}
+            <Link href={hero.secondaryCta.href} className="btn-secondary bg-surface">
+              {hero.secondaryCta.label}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -66,7 +94,9 @@ export default function HomePage() {
               className="flex flex-col-reverse justify-end border-t-4 border-brand-cyan pt-4"
             >
               <dt className="mt-2 text-lg leading-relaxed text-fg-muted">{stat.label}</dt>
-              <dd className="font-display text-4xl font-bold md:text-5xl">{stat.value}</dd>
+              <dd className="font-display text-4xl font-bold md:text-5xl">
+                <CountUp value={stat.value} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -76,7 +106,7 @@ export default function HomePage() {
       {/* 3. La diferencia */}
       <section aria-labelledby="diferencia" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-          <h2 id="diferencia" className="font-display text-3xl font-bold">
+          <h2 id="diferencia" className="reveal-on-scroll font-display text-3xl font-bold">
             {difference.title}
           </h2>
           <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed">
@@ -88,7 +118,7 @@ export default function HomePage() {
           </div>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {difference.pillars.map((pillar) => (
-              <li key={pillar.title} className="rounded-lg bg-surface p-6">
+              <li key={pillar.title} className="reveal-on-scroll rounded-lg bg-surface p-6">
                 <h3 className="font-display text-lg font-bold">{pillar.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed">{pillar.text}</p>
               </li>
@@ -104,18 +134,17 @@ export default function HomePage() {
 
       {/* 4. Servicios */}
       <section aria-labelledby="servicios" className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-        <h2 id="servicios" className="font-display text-3xl font-bold">
+        <h2 id="servicios" className="reveal-on-scroll font-display text-3xl font-bold">
           {services.title}
         </h2>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.items.map((service) => (
-            <li key={service.href}>
+            // El revelado va en el <li> y el hover en el enlace: dos elementos
+            // distintos, así una animación no interfiere con la otra.
+            <li key={service.href} className="reveal-on-scroll">
               {/* Toda la tarjeta es el enlace: es un objetivo táctil grande y
                   lleva directo a la sección del servicio en /servicios. */}
-              <Link
-                href={service.href}
-                className="flex h-full flex-col rounded-lg border border-fg/10 border-t-4 border-t-brand-cyan p-6 hover:border-fg/30 hover:border-t-brand-cyan-hover"
-              >
+              <Link href={service.href} className="service-card">
                 <h3 className="font-display text-lg font-bold">{service.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-fg-muted">
                   {service.forWhom}
@@ -132,7 +161,7 @@ export default function HomePage() {
         </ul>
         <Link href={services.link.href} className={`mt-8 ${sectionLinkClass}`}>
           {services.link.label}
-          <span aria-hidden="true">&nbsp;→</span>
+          <span aria-hidden="true" className="section-arrow">&nbsp;→</span>
         </Link>
       </section>
 
@@ -141,7 +170,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-8 md:grid-cols-2">
           <div>
             <p className="font-display text-lg font-medium text-fg-muted">{product.tag}</p>
-            <h2 id="producto" className="mt-2 font-display text-3xl font-bold">
+            <h2 id="producto" className="reveal-on-scroll mt-2 font-display text-3xl font-bold">
               {product.title}
             </h2>
             <div className="mt-6 space-y-4 text-lg leading-relaxed">
@@ -154,7 +183,7 @@ export default function HomePage() {
             </div>
             <Link href={product.link.href} className={`mt-8 ${sectionLinkClass}`}>
               {product.link.label}
-              <span aria-hidden="true">&nbsp;→</span>
+              <span aria-hidden="true" className="section-arrow">&nbsp;→</span>
             </Link>
           </div>
           {/* Está bajo el pliegue: se deja la carga diferida por defecto para
@@ -174,7 +203,7 @@ export default function HomePage() {
 
       {/* 6. Testimonio */}
       <section aria-labelledby="testimonio" className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-        <h2 id="testimonio" className="font-display text-3xl font-bold">
+        <h2 id="testimonio" className="reveal-on-scroll font-display text-3xl font-bold">
           {testimonial.title}
         </h2>
         <figure className="mt-8 max-w-4xl border-l-4 border-brand-cyan pl-6">
@@ -194,12 +223,12 @@ export default function HomePage() {
       {/* 7. Proceso */}
       <section aria-labelledby="proceso" className="border-t border-fg/10">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-          <h2 id="proceso" className="font-display text-3xl font-bold">
+          <h2 id="proceso" className="reveal-on-scroll font-display text-3xl font-bold">
             {process.title}
           </h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {process.steps.map((step, index) => (
-              <li key={step.title} className="border-t-4 border-brand-cyan pt-4">
+              <li key={step.title} className="reveal-on-scroll border-t-4 border-brand-cyan pt-4">
                 <p className="font-display text-lg font-medium text-fg-muted">
                   {String(index + 1).padStart(2, "0")}
                 </p>
@@ -210,7 +239,7 @@ export default function HomePage() {
           </ol>
           <Link href={process.link.href} className={`mt-10 ${sectionLinkClass}`}>
             {process.link.label}
-            <span aria-hidden="true">&nbsp;→</span>
+            <span aria-hidden="true" className="section-arrow">&nbsp;→</span>
           </Link>
         </div>
       </section>
@@ -218,16 +247,14 @@ export default function HomePage() {
       {/* 8. Cierre */}
       <section aria-labelledby="cta" className="bg-surface-muted">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-8">
-          <h2 id="cta" className="font-display text-3xl font-bold">
+          <h2 id="cta" className="reveal-on-scroll font-display text-3xl font-bold">
             {cta.title}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed">{cta.text}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href={cta.primary.href} className={primaryButtonClass}>
-              {cta.primary.label}
-            </Link>
+            <PrimaryButton href={cta.primary.href}>{cta.primary.label}</PrimaryButton>
             {/* Enlace externo: <a>, porque next/link es solo para rutas internas. */}
-            <a href={cta.whatsapp.href} className={secondaryButtonClass}>
+            <a href={cta.whatsapp.href} className="btn-secondary">
               {cta.whatsapp.label}
             </a>
           </div>

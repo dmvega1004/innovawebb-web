@@ -112,7 +112,7 @@ Por sprints, con entregas parciales que puedes revisar mientras se construye.
 - La infraestructura mensual, que va a tu nombre y se paga al proveedor
 
 **Cómo lo comprobamos.** FixTrack Pro: plataforma multiempresa en producción
-desde julio de 2026, con **84 órdenes de trabajo reales emitidas** y 41 cambios
+desde julio de 2026, con **más de 90 órdenes de trabajo reales emitidas** y 41 cambios
 de base de datos aplicados sin pérdida de datos.
 
 ---

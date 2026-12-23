@@ -301,7 +301,7 @@ export const servicesPage: ServicesPage = {
       ],
       proof: [
         "FixTrack Pro: plataforma multiempresa en producción desde julio de 2026, con ",
-        { strong: "84 órdenes de trabajo reales emitidas" },
+        { strong: "más de 90 órdenes de trabajo reales emitidas" },
         " y 41 cambios de base de datos aplicados sin pérdida de datos.",
       ],
     },
